@@ -1,0 +1,2967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>My Health — Admin Panel</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Lato:wght@400;700;900&family=Sora:wght@800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20100%20100%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2248%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M50%2076%20C31%2059%2021%2047%2021%2037.5%20C21%2029%2027.5%2023.5%2035%2023.5%20C41%2023.5%2046%2027.5%2050%2033.5%20C54%2027.5%2059%2023.5%2065%2023.5%20C72.5%2023.5%2079%2029%2079%2037.5%20C79%2047%2069%2059%2050%2076%20Z%22%20fill%3D%22%23EA7317%22%2F%3E%3Cpolyline%20points%3D%2227%2C49%2040%2C49%2044%2C40%2050%2C59%2055%2C35%2060%2C49%2073%2C49%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%224.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ---- Admin-only styles (storefront vars/fonts come from style.css) ---- */
+body{ background:#eef3ef; }
+.admin-wrap{ display:flex; min-height:100vh; }
+
+/* ===================== SIDEBAR (desktop) ===================== */
+.side{ width:236px; background:var(--pine); color:#c9d3db; flex:0 0 auto; display:flex; flex-direction:column;
+  position:sticky; top:0; height:100vh; z-index:20; }
+.side .brand{ display:flex; align-items:center; gap:10px; padding:20px 18px; font-family:var(--display);
+  font-weight:800; font-size:19px; color:#fff; border-bottom:1px solid rgba(255,255,255,.1); }
+.side .brand .mark{ width:42px; height:42px; flex:0 0 auto; background:url("data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20100%20100%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2248%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M50%2076%20C31%2059%2021%2047%2021%2037.5%20C21%2029%2027.5%2023.5%2035%2023.5%20C41%2023.5%2046%2027.5%2050%2033.5%20C54%2027.5%2059%2023.5%2065%2023.5%20C72.5%2023.5%2079%2029%2079%2037.5%20C79%2047%2069%2059%2050%2076%20Z%22%20fill%3D%22%23EA7317%22%2F%3E%3Cpolyline%20points%3D%2227%2C49%2040%2C49%2044%2C40%2050%2C59%2055%2C35%2060%2C49%2073%2C49%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%224.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat; }
+.side .brand .mark::after{ content:none; }
+.side .brand small{ display:block; font-family:var(--body); font-weight:500; font-size:10px; color:#9fb0bd; letter-spacing:.08em; text-transform:uppercase; }
+.side .brand .bwm{ display:flex; flex-direction:column; gap:1px; }
+.side .brand .bn{ font-family:var(--display); font-weight:800; font-size:20px; line-height:1; color:#fff; }
+.side .brand .bn .o, .login .lg .bn .o{ color:var(--leaf); }
+.login .lg .bn{ font-family:var(--display); font-weight:800; font-size:23px; }
+.side nav{ padding:12px; display:flex; flex-direction:column; gap:3px; flex:1; }
+.side nav button{ display:flex; align-items:center; gap:11px; padding:11px 14px; border-radius:10px; color:#c9d3db;
+  font-weight:600; font-size:14px; text-align:left; transition:.15s; width:100%; }
+.side nav button:hover{ background:rgba(255,255,255,.08); color:#fff; }
+.side nav button.on{ background:var(--leaf); color:#fff; }
+.side .logout{ margin:12px; padding:11px 14px; border-radius:10px; background:rgba(255,255,255,.08); color:#fff;
+  font-weight:600; font-size:14px; display:flex; align-items:center; gap:10px; justify-content:center; width:calc(100% - 24px); }
+.side .logout:hover{ background:var(--rose); }
+
+/* ===================== MAIN AREA ===================== */
+.main{ flex:1; min-width:0; }
+.topbar{ background:#fff; border-bottom:1px solid var(--line); padding:14px 24px; display:flex; align-items:center;
+  justify-content:space-between; position:sticky; top:0; z-index:10; gap:10px; }
+.topbar h1{ font-size:20px; }
+.topbar .who{ font-size:13px; color:var(--muted); white-space:nowrap; }
+.content{ padding:20px 24px; max-width:1100px; padding-bottom:32px; }
+
+/* ===================== STAT CARDS ===================== */
+.stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:22px; }
+.stat{ background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:16px 18px; }
+.stat .lbl{ font-size:12px; color:var(--muted); font-weight:600; }
+.stat .val{ font-family:var(--display); font-weight:800; font-size:26px; margin-top:5px; }
+.stat.green .val{ color:var(--leaf); } .stat.amber .val{ color:var(--amber); } .stat.rose .val{ color:var(--rose); }
+
+/* ===================== PANEL / SECTION CARD ===================== */
+.panel{ background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:0; overflow:hidden; margin-bottom:20px; }
+.panel-head{ padding:14px 18px; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.panel-head h2{ font-size:16px; }
+.panel-tools{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.panel-tools input, .panel-tools select{ height:36px; border:1.5px solid var(--line); border-radius:9px; padding:0 10px; font-size:14px; font-family:inherit; }
+
+/* ===================== BUTTONS ===================== */
+.b{ height:38px; padding:0 16px; border-radius:9px; font-weight:700; font-size:14px; display:inline-flex; align-items:center; gap:7px; cursor:pointer; }
+.b-green{ background:var(--leaf); color:#fff; } .b-green:hover{ background:var(--leaf-d); }
+.b-ghost{ background:#fff; border:1.5px solid var(--line); color:var(--ink); } .b-ghost:hover{ border-color:var(--leaf); color:var(--leaf); }
+.b-rose{ background:#fff; border:1.5px solid #f3c6cf; color:var(--rose); } .b-rose:hover{ background:var(--rose); color:#fff; }
+.b-sm{ height:32px; padding:0 11px; font-size:13px; border-radius:8px; }
+
+/* ===================== TABLE (desktop) ===================== */
+.table-wrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+table{ width:100%; border-collapse:collapse; font-size:14px; min-width:540px; }
+th{ text-align:left; padding:11px 14px; background:#f6f9f5; color:var(--muted); font-weight:700; font-size:11px;
+  text-transform:uppercase; letter-spacing:.04em; border-bottom:1px solid var(--line); }
+td{ padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:middle; }
+tr:last-child td{ border-bottom:none; }
+.t-img{ width:40px; height:40px; border-radius:9px; object-fit:cover; background:#f5ece2; }
+.t-emoji{ width:40px; height:40px; border-radius:9px; background:#f5ece2; display:grid; place-items:center; font-size:20px; }
+.pill{ display:inline-block; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:700; }
+.pill.goal{ background:#fdeede; color:var(--leaf-d); }
+.tag-mini{ font-size:11px; color:var(--muted); }
+.row-acts{ display:flex; gap:6px; }
+
+/* ===================== STATUS SELECT ===================== */
+.status{ border:1.5px solid var(--line); border-radius:8px; padding:5px 8px; font-size:13px; font-weight:600; font-family:inherit; }
+.status[data-s="pending"]{ color:var(--amber); border-color:#f6dcae; background:#fff8ee; }
+.status[data-s="confirmed"]{ color:#2563EB; border-color:#c5d8fb; background:#eff5ff; }
+.status[data-s="delivered"]{ color:var(--leaf-d); border-color:#f5d0b0; background:#fff1e6; }
+.status[data-s="cancelled"]{ color:var(--rose); border-color:#f3c6cf; background:#fff5f6; }
+
+.empty{ text-align:center; padding:40px 20px; color:var(--muted); }
+
+/* ===================== MODAL ===================== */
+.modal-bg{ position:fixed; inset:0; background:rgba(40,30,22,.5); display:none; align-items:flex-start; justify-content:center;
+  padding:20px 12px; z-index:100; overflow-y:auto; }
+.modal-bg.open{ display:flex; }
+.modal{ background:#fff; border-radius:var(--r-lg); width:100%; max-width:600px; }
+.modal-head{ padding:16px 20px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; }
+.modal-head h3{ font-size:18px; } .modal-head button{ font-size:26px; color:var(--muted); line-height:1; }
+.modal-body{ padding:18px 20px; max-height:70vh; overflow-y:auto; }
+.modal-foot{ padding:14px 20px; border-top:1px solid var(--line); display:flex; gap:10px; justify-content:flex-end; }
+.fld{ margin-bottom:13px; } .fld label{ display:block; font-size:13px; font-weight:600; margin-bottom:5px; }
+.fld input, .fld select, .fld textarea{ width:100%; border:1.5px solid var(--line); border-radius:10px; padding:10px 12px;
+  font-size:15px; font-family:inherit; outline:none; }
+.fld input:focus, .fld select:focus, .fld textarea:focus{ border-color:var(--leaf); }
+.fld textarea{ resize:vertical; min-height:64px; }
+.g2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; } 
+.g3{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+
+/* ===================== ORDER DETAILS ===================== */
+.od-row{ display:flex; justify-content:space-between; font-size:14px; padding:5px 0; }
+.od-items{ border:1px solid var(--line); border-radius:10px; margin:10px 0; }
+.od-items .it{ display:flex; justify-content:space-between; padding:9px 12px; border-bottom:1px solid var(--line); font-size:14px; }
+.od-items .it:last-child{ border-bottom:none; }
+.note-box{ background:#fff8ee; border:1px solid #f6dcae; border-radius:10px; padding:12px 14px; font-size:13px; color:#8a6d2f; margin-top:14px; }
+
+/* ===================== LOGIN ===================== */
+.login-bg{ min-height:100vh; display:grid; place-items:center; background:
+  radial-gradient(120% 120% at 100% 0%, rgba(255,255,255,.12), transparent 55%), linear-gradient(145deg,var(--leaf-d),var(--pine)); padding:16px; }
+.login{ background:#fff; border-radius:var(--r-lg); padding:30px 26px; width:100%; max-width:380px; box-shadow:var(--shadow-h); }
+.login .lg{ display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:800; font-size:22px; color:var(--pine); margin-bottom:6px; }
+.login .lg .mark{ width:48px; height:48px; flex:0 0 auto; background:url("data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20100%20100%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2248%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M50%2076%20C31%2059%2021%2047%2021%2037.5%20C21%2029%2027.5%2023.5%2035%2023.5%20C41%2023.5%2046%2027.5%2050%2033.5%20C54%2027.5%2059%2023.5%2065%2023.5%20C72.5%2023.5%2079%2029%2079%2037.5%20C79%2047%2069%2059%2050%2076%20Z%22%20fill%3D%22%23EA7317%22%2F%3E%3Cpolyline%20points%3D%2227%2C49%2040%2C49%2044%2C40%2050%2C59%2055%2C35%2060%2C49%2073%2C49%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%224.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat; }
+.login .lg .mark::after{ content:none; }
+.login p{ color:var(--muted); font-size:14px; margin:0 0 20px; }
+.login label{ font-size:13px; font-weight:600; display:block; margin-bottom:6px; }
+.login input{ width:100%; height:48px; border:1.5px solid var(--line); border-radius:12px; padding:0 16px; font-size:15px; outline:none; }
+.login input:focus{ border-color:var(--leaf); }
+.login .b-green{ width:100%; height:50px; margin-top:16px; font-size:16px; border-radius:12px; justify-content:center; }
+.login .err{ color:var(--rose); font-size:13px; margin-top:10px; min-height:18px; }
+.login .hint{ font-size:12px; color:var(--muted); margin-top:14px; text-align:center; }
+
+/* ===================== MOBILE BOTTOM NAV ===================== */
+.mob-nav{ display:none; }
+
+/* ===================== MOBILE CARD ROWS (orders/products) ===================== */
+.m-card-list{ display:none; }
+.m-card{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:10px; }
+.m-card-top{ display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+.m-card-body{ font-size:13px; }
+.m-card-row{ display:flex; justify-content:space-between; align-items:center; padding:4px 0; border-bottom:1px solid var(--line); }
+.m-card-row:last-child{ border-bottom:none; }
+.m-card-row span{ color:var(--muted); font-size:12px; }
+.m-card-acts{ display:flex; gap:8px; margin-top:12px; }
+.m-card-acts .b{ flex:1; justify-content:center; }
+
+/* ===================== CATEGORY MULTI-SELECT DROPDOWN ===================== */
+.msd{ position:relative; }
+.msd-trigger{
+  width:100%; min-height:44px; border:1.5px solid var(--line); border-radius:10px;
+  padding:6px 36px 6px 10px; display:flex; align-items:center; flex-wrap:wrap; gap:5px;
+  cursor:pointer; background:#fff; transition:.15s; text-align:left; position:relative;
+}
+.msd-trigger:hover, .msd.open .msd-trigger{ border-color:var(--leaf); }
+.msd-trigger::after{
+  content:"▾"; position:absolute; right:12px; top:50%; transform:translateY(-50%);
+  font-size:14px; color:var(--muted); transition:.2s; pointer-events:none;
+}
+.msd.open .msd-trigger::after{ transform:translateY(-50%) rotate(180deg); }
+.msd-placeholder{ font-size:14px; color:var(--muted); }
+.msd-pill{
+  display:inline-flex; align-items:center; gap:4px; padding:3px 8px 3px 8px;
+  border-radius:999px; background:#eaf5ea; color:var(--leaf-d);
+  font-size:12px; font-weight:700; white-space:nowrap;
+}
+.msd-pill .rm{
+  font-size:14px; line-height:1; cursor:pointer; color:var(--leaf-d);
+  opacity:.6; margin-left:1px; padding:0 1px;
+}
+.msd-pill .rm:hover{ opacity:1; }
+.msd-menu{
+  position:absolute; top:calc(100% + 4px); left:0; right:0; z-index:200;
+  background:#fff; border:1.5px solid var(--leaf); border-radius:12px;
+  box-shadow:0 8px 32px rgba(0,0,0,.13); overflow:hidden; display:none;
+}
+.msd.open .msd-menu{ display:block; }
+.msd-search{
+  padding:10px 12px 6px; border-bottom:1px solid var(--line);
+}
+.msd-search input{
+  width:100%; border:1.5px solid var(--line); border-radius:8px;
+  padding:7px 10px; font-size:13px; font-family:inherit; outline:none;
+}
+.msd-search input:focus{ border-color:var(--leaf); }
+.msd-list{ max-height:224px; overflow-y:auto; padding:6px; }
+.msd-item{
+  display:flex; align-items:center; gap:10px; padding:9px 10px;
+  border-radius:8px; cursor:pointer; font-size:14px; font-weight:500;
+  transition:.12s; user-select:none;
+}
+.msd-item:hover{ background:#f6faf5; }
+.msd-item.on{ background:#eaf5ea; color:var(--leaf-d); font-weight:700; }
+.msd-item .msd-cb{
+  width:18px; height:18px; border:2px solid var(--line); border-radius:5px;
+  flex:0 0 auto; display:grid; place-items:center; font-size:12px; transition:.12s;
+}
+.msd-item.on .msd-cb{ background:var(--leaf); border-color:var(--leaf); color:#fff; }
+.msd-footer{
+  padding:8px 12px; border-top:1px solid var(--line);
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:12px; color:var(--muted);
+}
+.msd-footer button{ font-size:12px; color:var(--leaf); font-weight:700; cursor:pointer; }
+
+/* ===================== STATUS BADGE (courier pickup) ===================== */
+.stock-badge{ display:inline-block; padding:4px 11px; border-radius:999px; font-size:12px; font-weight:700; white-space:nowrap; }
+.stock-badge.low{ background:#fff8ee; color:var(--amber); border:1px solid #f6dcae; }
+
+/* ===================== STOCK TOGGLE ===================== */
+.stock-toggle{ padding:6px 14px; border-radius:999px; font-size:12px; font-weight:700;
+  border:none; cursor:pointer; transition:.15s; white-space:nowrap; }
+.stock-toggle.in { background:#e6f5e9; color:#1a7a35; }
+.stock-toggle.in:hover { background:#c8eacf; }
+.stock-toggle.out{ background:#ffe4e4; color:#c0392b; }
+.stock-toggle.out:hover{ background:#ffc9c9; }
+
+/* ===================== COURIER ===================== */
+.courier-card{ background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:16px 18px;
+  display:flex; align-items:center; gap:14px; margin-bottom:10px; }
+.courier-card .cc-logo{ width:44px; height:44px; border-radius:10px; background:var(--cream);
+  display:grid; place-items:center; font-size:22px; flex:0 0 auto; }
+.courier-card .cc-info{ flex:1; min-width:0; }
+.courier-card .cc-name{ font-weight:800; font-size:15px; }
+.courier-card .cc-phone{ font-size:13px; color:var(--muted); }
+.courier-card .cc-acts{ display:flex; gap:8px; }
+.call-btn{ display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:9px;
+  background:#e6f5e9; color:#1a7a35; font-weight:700; font-size:13px; text-decoration:none;
+  border:1.5px solid #b2dfb8; transition:.12s; }
+.call-btn:hover{ background:#1a7a35; color:#fff; }
+.courier-track{ font-size:12px; margin-top:4px; color:var(--muted); }
+
+/* ===================== TABLET (700px) ===================== */
+@media (max-width:700px){
+  .stats{ grid-template-columns:repeat(2,1fr); gap:12px; }
+  .side{ width:64px; }
+  .side .brand .bwm, .side nav button span:not(.ic), .side .logout span:not(.ic){ display:none; }
+  .side .brand{ justify-content:center; padding:16px 0; }
+  .side nav button{ justify-content:center; padding:12px; }
+  .side .logout{ justify-content:center; padding:12px; }
+  .g2,.g3{ grid-template-columns:1fr 1fr; }
+  .content{ padding:16px; }
+  .topbar{ padding:12px 16px; }
+}
+
+/* ===================== MOBILE (600px) ===================== */
+@media (max-width:600px){
+  /* Hide desktop sidebar, show bottom nav */
+  .side{ display:none; }
+  .mob-nav{
+    display:flex; position:fixed; bottom:0; left:0; right:0; height:62px;
+    background:var(--pine); border-top:1px solid rgba(255,255,255,.12);
+    z-index:50; align-items:stretch; overflow-x:auto; -webkit-overflow-scrolling:touch;
+  }
+  .mob-nav button, .mob-nav a{
+    flex:1 0 auto; min-width:62px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:3px; color:#c9d3db; font-size:10px; font-weight:600; font-family:inherit;
+    border:none; background:none; cursor:pointer; transition:.15s; padding:6px 4px;
+    text-decoration:none; -webkit-tap-highlight-color:transparent;
+  }
+  .mob-nav button.on{ color:var(--leaf); }
+  .mob-nav button:active, .mob-nav a:active{ background:rgba(255,255,255,.08); }
+
+  /* Main adjustments */
+  .main{ padding-bottom:62px; }
+  .topbar{ padding:12px 14px; }
+  .topbar h1{ font-size:17px; }
+  .topbar .who{ font-size:12px; }
+  .content{ padding:12px 12px 24px; }
+
+  /* Stats — 2 columns on mobile */
+  .stats{ grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:16px; }
+  .stat{ padding:12px 14px; }
+  .stat .val{ font-size:22px; }
+  .stat .lbl{ font-size:11px; }
+
+  /* Panel head stacks on mobile */
+  .panel-head{ flex-direction:column; align-items:stretch; gap:10px; padding:12px 14px; }
+  .panel-head h2{ font-size:15px; }
+  .panel-tools{ flex-direction:column; gap:8px; }
+  .panel-tools input, .panel-tools select{ width:100%; height:42px; font-size:15px; }
+  .panel-tools .b{ width:100%; justify-content:center; height:42px; }
+
+  /* Hide desktop table, show mobile cards */
+  .table-wrap table{ display:none; }
+  .m-card-list{ display:block; padding:10px 12px 12px; }
+
+  /* Modal full screen on mobile */
+  .modal-bg{ padding:0; align-items:flex-end; }
+  .modal{ border-radius:var(--r-lg) var(--r-lg) 0 0; max-height:92vh; display:flex; flex-direction:column; }
+  .modal-body{ flex:1; overflow-y:auto; padding:14px 16px; }
+  .modal-head{ padding:14px 16px; }
+  .modal-foot{ padding:12px 16px; }
+  .modal-foot .b{ flex:1; justify-content:center; height:46px; font-size:15px; }
+
+  /* Form grids collapse */
+  .g2,.g3{ grid-template-columns:1fr; gap:0; }
+
+  /* Login */
+  .login{ padding:24px 18px; border-radius:var(--r-lg); }
+
+  /* Note box */
+  .note-box{ font-size:12px; }
+}
+
+/* ===================== v2 ADMIN ADDITIONS ===================== */
+.topbar-acts{ display:flex; align-items:center; gap:10px; }
+.bell{ height:34px; padding:0 12px; border-radius:999px; border:1.5px solid var(--line); font-size:12px; font-weight:700; color:var(--muted); background:#fff; white-space:nowrap; }
+.bell.on{ border-color:#b2dfb8; color:#1a7a35; background:#e6f5e9; }
+.stat .sub{ font-size:12px; color:var(--muted); margin-top:3px; }
+.stat .val small{ font-size:14px; font-weight:700; color:var(--muted); }
+.dash-grid{ display:grid; grid-template-columns:1.6fr 1fr; gap:20px; }
+.dash-grid .panel{ margin-bottom:0; }
+@media (max-width:980px){ .dash-grid{ grid-template-columns:1fr; } }
+.chart{ position:relative; padding:12px 14px 6px; }
+.chart svg{ display:block; width:100%; overflow:visible; }
+.chart .grid-l{ stroke:#eee5d8; stroke-width:1; }
+.chart .ax{ font-size:11px; fill:var(--muted); font-family:var(--body); }
+.chart .bar{ fill:var(--leaf); transition:fill .12s; }
+.chart .hit{ fill:transparent; cursor:pointer; }
+.chart .hit:hover + .bar, .chart .bar.hl{ fill:var(--leaf-d); }
+.chart .vlab{ font-size:11px; font-weight:700; fill:var(--ink); font-family:var(--body); }
+.chart-tip{ position:absolute; pointer-events:none; background:var(--ink); color:#fff; font-size:12px; padding:7px 10px; border-radius:8px;
+  white-space:nowrap; transform:translate(-50%,-100%); margin-top:-8px; opacity:0; transition:opacity .1s; z-index:3; }
+.chart-tip b{ display:block; font-size:13px; }
+.chart-sum{ display:flex; gap:18px; padding:0 18px 14px; font-size:12.5px; color:var(--muted); flex-wrap:wrap; }
+.chart-sum b{ color:var(--ink); font-family:var(--display); }
+.top-list{ padding:6px 18px 14px; }
+.top-row{ display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--line); font-size:13.5px; }
+.top-row:last-child{ border-bottom:none; }
+.top-row .rk{ width:22px; height:22px; border-radius:50%; background:var(--cream); display:grid; place-items:center; font-size:11px; font-weight:800; flex:0 0 auto; }
+.top-row .nm{ flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:600; }
+.top-row .q{ color:var(--muted); font-size:12px; white-space:nowrap; }
+.pill.s-pending{ background:#fff8ee; color:var(--amber); } .pill.s-confirmed{ background:#eff5ff; color:#2563EB; }
+.pill.s-shipped{ background:#f3eefe; color:#7c3aed; } .pill.s-delivered{ background:#e6f5e9; color:#1a7a35; }
+.pill.s-cancelled, .pill.s-returned{ background:#fff5f6; color:var(--rose); }
+.status[data-s="shipped"]{ color:#7c3aed; border-color:#ddd0fb; background:#f7f3ff; }
+.status[data-s="returned"]{ color:var(--rose); border-color:#f3c6cf; background:#fff5f6; }
+.pay-tag{ display:inline-block; font-size:10.5px; font-weight:800; padding:2px 7px; border-radius:6px; margin-top:3px; }
+.pay-tag.paid{ background:#e6f5e9; color:#1a7a35; } .pay-tag.unpaid{ background:#fff8ee; color:var(--amber); }
+.perm-warn{ background:#fff8ee; border:1px solid #f6dcae; border-radius:12px; padding:12px 16px; font-size:13px; color:#8a6d2f; margin-bottom:16px; }
+.od-sec{ font-size:15px; margin:18px 0 6px; }
+.od-acts{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.atoast{ position:fixed; top:16px; left:50%; transform:translate(-50%,-20px); background:var(--ink); color:#fff; padding:12px 20px; border-radius:999px;
+  font-size:14px; font-weight:700; opacity:0; visibility:hidden; transition:.25s; z-index:300; box-shadow:var(--shadow-h); cursor:pointer; }
+.atoast.show{ opacity:1; visibility:visible; transform:translate(-50%,0); }
+.cat-card{ background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:14px 16px; margin-bottom:12px; }
+.cat-card-head{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.cat-card-head h3{ font-size:16px; flex:1; min-width:140px; }
+.cat-card-head .tag-mini{ font-family:monospace; }
+.sub-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.sub-chip{ display:inline-flex; align-items:center; gap:6px; background:#f6f9f5; border:1px solid var(--line); border-radius:999px; padding:5px 6px 5px 12px; font-size:13px; font-weight:600; }
+.sub-chip .n{ font-size:11px; color:var(--muted); font-weight:600; }
+.sub-chip button{ width:22px; height:22px; border-radius:50%; font-size:12px; color:var(--muted); }
+.sub-chip button:hover{ background:var(--line); color:var(--ink); }
+.sub-chip button.x:hover{ background:var(--rose); color:#fff; }
+.rv-adm{ padding:12px 18px; border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:flex-start; }
+.rv-adm:last-child{ border-bottom:none; }
+.rv-adm .stars{ color:var(--amber); font-size:13px; letter-spacing:1px; }
+.rv-adm p{ margin:4px 0 0; font-size:14px; }
+.img-prev{ display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.img-prev img{ width:54px; height:54px; border-radius:8px; object-fit:cover; border:1px solid var(--line); background:#f5ece2; }
+.sec-note{ color:var(--muted); font-size:13px; padding:14px 18px 0; margin:0; }
+.fld .hint{ font-size:12px; color:var(--muted); margin-top:4px; }
+.form-sec{ font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:18px 0 10px; padding-top:14px; border-top:1px solid var(--line); }
+.form-sec:first-child{ margin-top:0; padding-top:0; border-top:none; }
+.chk{ display:inline-flex; gap:8px; align-items:center; font-weight:500; font-size:14px; }
+.chk input{ width:17px; height:17px; accent-color:var(--leaf); }
+.login .forgot{ display:block; margin:12px auto 0; font-size:13px; font-weight:600; color:var(--leaf); }
+.sa-row{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:12px 18px; border-bottom:1px solid var(--line); }
+.sa-row:last-child{ border-bottom:none; }
+.sa-prod{ display:flex; gap:11px; align-items:center; flex:1; min-width:220px; }
+.sa-phones{ display:flex; flex-wrap:wrap; gap:6px; }
+</style>
+</head>
+<body>
+
+<!-- ===================== LOGIN ===================== -->
+<div class="login-bg" id="loginScreen">
+  <div class="login">
+    <div class="lg"><span class="mark"></span><span class="bn" id="loginBrand"><span class="o">My</span> Health</span></div>
+    <p>Admin Panel — sign in to manage your store.</p>
+    <label for="loginEmail">Email</label>
+    <input id="loginEmail" type="email" placeholder="Admin email" autocomplete="username" />
+    <label for="loginPass" style="margin-top:12px">Password</label>
+    <input id="loginPass" type="password" placeholder="Enter password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()" />
+    <button class="b b-green" onclick="doLogin()" id="loginBtn">Sign in</button>
+    <button class="forgot" onclick="forgotPassword()">Forgot password?</button>
+    <div class="err" id="loginErr"></div>
+  </div>
+</div>
+
+<!-- ===================== APP ===================== -->
+<div class="admin-wrap" id="adminApp" style="display:none">
+  <aside class="side">
+    <div class="brand"><span class="mark"></span><span class="bwm"><span class="bn" id="sideBrand"><span class="o">My</span> Health</span><small>Admin</small></span></div>
+    <nav id="sideNav"></nav>
+    <a class="logout" href="index.html" target="_blank"><span>View store</span></a>
+    <button class="logout" onclick="logout()"><span>Logout</span></button>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <h1 id="pageTitle">Dashboard</h1>
+      <div class="topbar-acts">
+        <button class="bell" id="bellBtn" onclick="toggleAlerts()" title="Sound + notification when a new order arrives">🔔 Alerts off</button>
+        <div class="who"><span id="adminEmail">Admin</span></div>
+      </div>
+    </div>
+    <div class="content" id="content"></div>
+  </main>
+</div>
+
+<!-- ===================== MOBILE BOTTOM NAV ===================== -->
+<nav class="mob-nav" id="mobNav" style="visibility:hidden"></nav>
+
+<!-- ===================== MODAL + TOAST ===================== -->
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
+<div class="atoast" id="atoast" onclick="go('orders');this.classList.remove('show')"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="product.js"></script>
+<script>
+/* ============================ CONFIG ============================ */
+const ADMIN = { productsKey:'products', ordersKey:'orders' };
+/* Cloudflare Worker — courier proxy (Steadfast direct parcel) */
+const COURIER_WORKER = "https://myhealthcourier.mijanu443.workers.dev/";
+/* ei courier id gula Worker API support kore (key boshale live hobe) */
+const API_COURIERS = ['steadfast','pathao','redx'];
+/* Steadfast key — Settings theke, Firebase adminConfig/courierKeys e save thake */
+let COURIER_KEYS = { sfKey:'', sfSecret:'' };
+/* ImgBB image-host API key — Settings theke, Firebase adminConfig/imgbbKey e save thake */
+let IMGBB_KEY = '';
+/* ⚠️ fallback domain — admin > Settings > Store Settings > "Website URL" e boshale oita-i use hoy */
+const SITE_BASE_URL = 'https://gronthokanonshop.github.io/Myhealth';
+
+/* Default category tree — app.js er CATEGORIES er sathe mil. Admin > Categories
+   e edit korle Firebase 'categories' node e save hoy, storefront oita-i pore. */
+const DEFAULT_CATEGORIES = [
+  { id:"supplements", label:"Vitamins & Supplements", subs:[
+      { id:"immunity", label:"Immunity", note:"Vit C · Zinc" }, { id:"energy", label:"Energy", note:"B-Complex" },
+      { id:"muscle", label:"Muscle", note:"Whey · BCAA" }, { id:"brain", label:"Brain", note:"Omega-3" },
+      { id:"sleep", label:"Sleep", note:"Magnesium" }, { id:"bones", label:"Bones", note:"Calcium · D3" },
+      { id:"weight", label:"Weight", note:"Fat burner" }, { id:"skin", label:"Skin & Hair", note:"Biotin" } ]},
+  { id:"facecare", label:"Face Care", subs:[
+      { id:"cleanser", label:"Cleanser", note:"Face wash" }, { id:"moisturizer", label:"Moisturizer", note:"Cream · Lotion" },
+      { id:"sunscreen", label:"Sunscreen", note:"SPF protection" }, { id:"serum", label:"Serum", note:"Targeted care" } ]},
+  { id:"haircare", label:"Hair Care", subs:[
+      { id:"shampoo", label:"Shampoo", note:"Cleanse & nourish" }, { id:"hairoil", label:"Hair Oil", note:"Growth · Shine" },
+      { id:"conditioner", label:"Conditioner", note:"Smooth & soft" } ]},
+  { id:"bodycare", label:"Body Care", subs:[
+      { id:"bodywash", label:"Body Wash", note:"Cleanse" }, { id:"bodylotion", label:"Body Lotion", note:"Moisturize" },
+      { id:"deodorant", label:"Deodorant", note:"Fresh all day" } ]},
+  { id:"makeup", label:"Makeup", subs:[
+      { id:"face-makeup", label:"Face", note:"Foundation · Powder" }, { id:"lips", label:"Lips", note:"Lipstick · Gloss" },
+      { id:"eyes", label:"Eyes", note:"Mascara · Liner" } ]},
+  { id:"motherbaby", label:"Mother & Baby", subs:[
+      { id:"babycare", label:"Baby Care", note:"Gentle & safe" }, { id:"maternity", label:"Maternity", note:"Pre & post natal" } ]},
+  { id:"menscare", label:"Men's Care", subs:[
+      { id:"beardcare", label:"Beard Care", note:"Oil · Wax" }, { id:"shaving", label:"Shaving", note:"Razor · Foam" } ]},
+  { id:"foods", label:"Foods", subs:[
+      { id:"honey", label:"Honey", note:"Natural sweetener" }, { id:"drygoods", label:"Dry Goods", note:"Nuts · Seeds" } ]},
+];
+/* Store settings default — app.js er CONFIG er sathe mil */
+const DEFAULT_SETTINGS = {
+  brand:'My Health', tagline:'Health, Beauty & Wellness', siteUrl:'https://gronthokanonshop.github.io/Myhealth',
+  hotline:'16XXX', whatsapp:'8801XXXXXXXXX', email:'support@YOUR-DOMAIN.com', address:'Dhaka, Bangladesh', tradeLicense:'', themeColor:'#3BB77E',
+  announcement:'', footerAbout:"Bangladesh's trusted store for authentic health, beauty & wellness products. Delivered to all 64 districts.",
+  bkash:'', bkashType:'Personal', nagad:'', nagadType:'Personal',
+  facebook:'', instagram:'', youtube:'', tiktok:'', gaId:'', fbPixel:'',
+  deliveryFee:60, deliveryFeeOuter:120, freeDeliveryOver:5000, usdRate:0, socialProof:'on'
+};
+const TAGS = ["flash","best","new","import","wholesale"];
+const TAG_LABELS = { flash:'On sale / Flash', best:'Best seller', new:'New arrival', import:'Imported', wholesale:'Wholesale' };
+const STATUSES = ['pending','confirmed','shipped','delivered','cancelled','returned'];
+const TABS = [
+  ['dashboard','Dashboard'], ['orders','Orders'], ['products','Products'], ['categories','Categories'],
+  ['banners','Banners'], ['coupons','Coupons'], ['customers','Customers'], ['reviews','Reviews'],
+  ['ai','AI Assistant'], ['messages','Messages'], ['blog','Blog'], ['courier','Courier'], ['settings','Settings']
+];
+/* AI assistant default — ai.js er AI_DEFAULTS er sathe mil */
+const AI_DEFAULTS = {
+  enabled: true, mode: 'basic', workerUrl: '', model: 'claude-opus-5-5', floatingButton: true,
+  assistantName: 'Health Assistant',
+  title: 'Tell us your problem — get the right products',
+  subtitle: "Describe what's bothering you in Bangla or English. Our assistant suggests suitable products and simple tips in seconds.",
+  welcome: "Hi! 👋 Tell me what's bothering you — for example hair fall, low energy, acne or trouble sleeping. You can write in Bangla or English.",
+  placeholder: 'Describe your problem… e.g. চুল পড়ছে / low energy',
+  disclaimer: 'Suggestions are general wellness guidance, not medical advice. For serious or ongoing symptoms, please see a doctor.',
+  chips: ['Hair fall', 'Low energy', 'ঘুম হয় না', 'Acne / pimples', 'Weak immunity', 'ওজন বাড়াতে চাই'],
+  maxProducts: 4, instructions: '', rules: []
+};
+const AI_MODELS = [
+  ['claude-opus-5-5',   'Claude Opus 5.5 — best answers (default)'],
+  ['claude-sonnet-5-5', 'Claude Sonnet 5.5 — faster, ~2× cheaper'],
+];
+/* purono save kora model (Opus 5 / Sonnet 5 / Haiku 4.5) → notun model */
+const AI_LEGACY_MODELS = { 'claude-opus-5':'claude-opus-5-5', 'claude-sonnet-5':'claude-sonnet-5-5', 'claude-haiku-4-5':'claude-sonnet-5-5' };
+
+/* ============================ HELPERS ============================ */
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* onclick="fn(${jsq(x)})" — jekono string ke safe JS string literal banay (order key customer-er deya, tai dorkar) */
+const jsq = s => esc(JSON.stringify(String(s==null?'':s)));
+const num = v => { const n = Number(v); return isFinite(n) ? n : 0; };
+const money = n => '৳' + num(n).toLocaleString('en-IN');
+const moneyShort = n => { n = num(n); return n >= 100000 ? '৳'+(n/100000).toFixed(n>=1000000?0:1)+'L' : n >= 1000 ? '৳'+(n/1000).toFixed(n>=10000?0:1)+'K' : '৳'+n; };
+const itemCount = o => (o.items||[]).reduce((s,i)=> s + num(i.qty), 0);
+const isLive = o => !['cancelled','returned'].includes(o.status);
+const dayKey = d => { const x = new Date(d); return isNaN(x) ? '' : x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); };
+const slugify = s => String(s||'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
+const normPhone = s => { let d = String(s||'').replace(/\D/g,''); if(d.startsWith('880')) d = d.slice(2); return d; };
+
+let CATEGORY_TREE = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+let CATS = [], TOP_CATEGORIES = [];
+/* product form-e selectable category: sub thakle "Parent · Sub", na thakle shudhu parent */
+function rebuildCats(){
+  TOP_CATEGORIES = CATEGORY_TREE.map(c=>({ id:c.id, label:c.label }));
+  CATS = CATEGORY_TREE.flatMap(c => (c.subs||[]).length
+    ? c.subs.map(s=>({ id:s.id, label:c.label.replace('Vitamins & ','')+' · '+s.label }))
+    : [{ id:c.id, label:c.label }]);
+}
+rebuildCats();
+
+const getCats = p => (Array.isArray(p.cats) && p.cats.length) ? p.cats : (p.goal ? [p.goal] : []);
+const catLabel = id => { const c = CATS.find(x=>x.id===id); return c ? c.label : id; };
+const inStockP = p => p.stock !== false && !(typeof p.qty === 'number' && p.qty <= 0);   // field na thakle in-stock
+
+let products = [], orders = [], banners = [], coupons = [], subscribers = [], reviewsFlat = null;
+let aiCfg = { ...AI_DEFAULTS }, aiLogs = [];
+let messages = [], posts = [], notices = [], stockAlerts = {};
+let categoryImages = {}, heroImage = '', storeSettings = {...DEFAULT_SETTINGS};
+let curTab = 'dashboard';
+let seeded = false;
+const permIssue = {};   // kon node-e rules permission nai (rules publish hoyni)
+
+/* ============================ AUTH ============================ */
+function doLogin(){
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass  = document.getElementById('loginPass').value;
+  const err   = document.getElementById('loginErr');
+  if(!window.fauth){ err.textContent = 'Could not connect to Firebase — check your internet.'; return; }
+  if(!email || !pass){ err.textContent = 'Enter your email and password.'; return; }
+  err.style.color = 'var(--muted)'; err.textContent = 'Signing in…';
+  window.fauth.signInWithEmailAndPassword(email, pass)
+    .catch(e=>{ err.style.color = ''; err.textContent = ({
+      'auth/invalid-credential':'Incorrect email or password.',
+      'auth/wrong-password':'Incorrect password.',
+      'auth/user-not-found':'No user with this email.',
+      'auth/invalid-email':'Invalid email address.',
+      'auth/too-many-requests':'Too many attempts — try again in a few minutes.',
+    })[e.code] || e.message; });
+}
+function forgotPassword(){
+  const email = document.getElementById('loginEmail').value.trim();
+  const err = document.getElementById('loginErr');
+  if(!email){ err.textContent = 'Type your admin email above first, then tap "Forgot password?".'; return; }
+  window.fauth.sendPasswordResetEmail(email)
+    .then(()=>{ err.style.color = '#1a7a35'; err.textContent = 'Password reset email sent — check your inbox.'; })
+    .catch(e=>{ err.style.color = ''; err.textContent = e.message; });
+}
+function logout(){ if(window.fauth) window.fauth.signOut(); }
+
+/* gate: only the admin email gets in */
+if(window.fauth){
+  window.fauth.onAuthStateChanged(user=>{
+    if(user && user.email === window.ADMIN_EMAIL){ startApp(); }
+    else if(user){ window.fauth.signOut(); document.getElementById('loginErr').textContent='This account does not have admin access.'; }
+    else { showLogin(); }
+  });
+} else {
+  document.getElementById('loginErr').textContent = 'Firebase did not load. Check your internet / hosting.';
+}
+
+function showLogin(){
+  document.getElementById('adminApp').style.display='none';
+  document.getElementById('mobNav').style.visibility='hidden';
+  document.getElementById('loginScreen').style.display='grid';
+}
+let appStarted = false;
+function startApp(){
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('adminApp').style.display='flex';
+  document.getElementById('mobNav').style.visibility='';
+  document.getElementById('adminEmail').textContent = window.ADMIN_EMAIL;
+  const navBtns = TABS.map(([id,label])=>`<button data-tab="${id}" onclick="go('${id}')"><span>${label}</span></button>`).join('');
+  document.getElementById('sideNav').innerHTML = navBtns;
+  document.getElementById('mobNav').innerHTML = navBtns + `<a href="index.html" target="_blank">Store</a><button onclick="logout()">Logout</button>`;
+  syncBell();
+  if(appStarted) return;
+  appStarted = true;
+  attachListeners();
+  attachCourierListeners();
+  loadCourierKeys();
+  loadImgbbKey();
+  const h = location.hash.slice(1);
+  go(TABS.some(t=>t[0]===h) ? h : 'dashboard');
+}
+
+function loadCourierKeys(){
+  window.fdb.ref('adminConfig/courierKeys').once('value').then(snap=>{
+    const d = snap.val() || {};
+    COURIER_KEYS.sfKey    = d.sfKey    || '';
+    COURIER_KEYS.sfSecret = d.sfSecret || '';
+  }).catch(e=> console.warn('courierKeys load failed:', e.message));
+}
+function loadImgbbKey(){
+  window.fdb.ref('adminConfig/imgbbKey').once('value').then(snap=>{
+    IMGBB_KEY = snap.val() || '';
+  }).catch(e=> console.warn('imgbbKey load failed:', e.message));
+}
+
+/* ============================ FIREBASE DATA (realtime) ============================ */
+function listen(path, onVal, tabs){
+  window.fdb.ref(path).on('value', snap=>{
+    delete permIssue[path];
+    onVal(snap.val());
+    if(!tabs || tabs.includes(curTab)) renderCurrent();
+  }, err=>{
+    console.warn(path+' listener failed:', err.message);
+    permIssue[path] = true;
+    if(!tabs || tabs.includes(curTab)) renderCurrent();
+  });
+}
+function attachListeners(){
+  listen(ADMIN.productsKey, val=>{
+    products = val ? Object.values(val).filter(Boolean) : [];
+    products.sort((a,b)=>(b.id||0)-(a.id||0));
+    if(!products.length && !seeded && typeof PRODUCTS!=='undefined' && PRODUCTS.length){ seeded = true; seedProducts(); }
+  }, ['dashboard','products','categories']);
+  listen(ADMIN.ordersKey, val=>{
+    orders = val ? Object.entries(val).map(([k,v])=>({_key:k, ...v})) : [];
+    orders.sort((a,b)=> new Date(b.placedAt||0) - new Date(a.placedAt||0));
+    checkNewOrders();
+  }, ['dashboard','orders','customers','courier']);
+  listen('banners', val=>{
+    banners = val ? Object.entries(val).map(([k,v])=>({_key:k, ...v})) : [];
+    banners.sort((a,b)=> (a.order||0)-(b.order||0));
+  }, ['banners']);
+  listen('categoryImages', val=>{ categoryImages = val || {}; }, ['banners']);
+  listen('heroImage', val=>{ heroImage = val || ''; }, ['banners']);
+  listen('categories', val=>{
+    const list = Array.isArray(val) ? val : (val && typeof val==='object' ? Object.values(val) : null);
+    CATEGORY_TREE = (list && list.length)
+      ? list.filter(c=>c && c.id).map(c=>({ id:c.id, label:c.label||c.id, subs: (Array.isArray(c.subs)?c.subs:Object.values(c.subs||{})).filter(s=>s&&s.id) }))
+      : JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+    rebuildCats();
+  }, ['categories','products','banners']);
+  listen('settings', val=>{
+    storeSettings = {...DEFAULT_SETTINGS, ...(val||{})};
+    applyAdminTheme(storeSettings.themeColor);
+    const parts = (storeSettings.brand||'My Health').split(' ');
+    const bn = `<span class="o">${esc(parts[0])}</span>${parts.length>1?' '+esc(parts.slice(1).join(' ')):''}`;
+    document.getElementById('sideBrand').innerHTML = bn;
+    document.title = (storeSettings.brand||'My Health') + ' — Admin Panel';
+  }, ['settings']);
+  listen('coupons', val=>{
+    coupons = val ? Object.entries(val).map(([k,v])=>({ _key:k, ...v })) : [];
+    coupons.sort((a,b)=> (b.createdAt||0)-(a.createdAt||0));
+  }, ['coupons']);
+  listen('subscribers', val=>{
+    subscribers = val ? Object.entries(val).map(([k,v])=>({ _key:k, ...v })) : [];
+    subscribers.sort((a,b)=> (b.ts||0)-(a.ts||0));
+  }, ['customers']);
+  listen('aiConfig', val=>{
+    const arr = v => Array.isArray(v) ? v : (v && typeof v==='object' ? Object.values(v) : []);
+    aiCfg = { ...AI_DEFAULTS, ...(val||{}) };
+    aiCfg.chips = arr(aiCfg.chips);
+    aiCfg.rules = arr(aiCfg.rules).filter(Boolean).map(r=>({ ...r, products: arr(r.products).map(Number) }));
+  }, ['ai']);
+  listen('messages', val=>{
+    messages = val ? Object.entries(val).map(([k,v])=>({ _key:k, ...v })) : [];
+    messages.sort((a,b)=> num(b.ts)-num(a.ts));
+    const unread = messages.filter(m=>!m.read).length;
+    document.querySelectorAll('[data-tab="messages"] span').forEach(s=> s.textContent = unread ? `Messages (${unread})` : 'Messages');
+  }, ['messages']);
+  listen('stockAlerts', val=>{ stockAlerts = val || {}; }, ['products']);
+  listen('posts', val=>{
+    posts = val ? Object.entries(val).map(([k,v])=>({ _key:k, ...v })) : [];
+    posts.sort((a,b)=> num(b.ts)-num(a.ts));
+  }, ['blog']);
+  listen('notices', val=>{
+    notices = val ? Object.entries(val).map(([k,v])=>({ _key:k, ...v })) : [];
+    notices.sort((a,b)=> num(b.ts)-num(a.ts));
+  }, ['banners']);
+  /* shudhu shesh 500 ta prosno (purono gulo Firebase-e thake, export e ase na) */
+  window.fdb.ref('aiLogs').limitToLast(500).on('value', snap=>{
+    delete permIssue.aiLogs;
+    const val = snap.val();
+    aiLogs = val ? Object.entries(val).map(([k,v])=>({ _key:k, ...v })) : [];
+    aiLogs.sort((a,b)=> num(b.ts)-num(a.ts));
+    if(curTab==='ai') renderCurrent();
+  }, err=>{ permIssue.aiLogs = true; if(curTab==='ai') renderCurrent(); });
+}
+function seedProducts(){
+  const obj = {};
+  PRODUCTS.forEach(p=>{ obj[p.id] = p; });
+  window.fdb.ref(ADMIN.productsKey).set(obj)
+    .then(()=>console.log('Seeded', PRODUCTS.length, 'products to Firebase'))
+    .catch(e=>alert('Seed failed: '+e.message));
+}
+/* product.js e ache kintu Firebase-e nei — shudhu oigula add kore (existing touch kore na) */
+function addMissingProducts(){
+  const liveIds = new Set(products.map(p=>p.id));
+  const missing = PRODUCTS.filter(p=>!liveIds.has(p.id));
+  if(!missing.length){ alert('product.js-এর সব প্রোডাক্ট ইতিমধ্যে Firebase-এ আছে — নতুন কিছু যোগ করার নেই।'); return; }
+  if(!confirm(`${missing.length}টা নতুন প্রোডাক্ট যোগ করা হবে:\n\n${missing.map(p=>'• '+p.name).join('\n')}\n\nযোগ করব?`)) return;
+  const updates = {};
+  missing.forEach(p=>{ updates[ADMIN.productsKey+'/'+p.id] = p; });
+  window.fdb.ref().update(updates)
+    .then(()=> alert(`${missing.length}টা প্রোডাক্ট যোগ হয়েছে! সাইটে গিয়ে দেখুন।`))
+    .catch(e=> alert('Failed: '+e.message));
+}
+/* Firebase-কে product.js-এর সাথে EXACTLY মিলিয়ে দেয় (delete + add + update) */
+function syncWithProductJs(){
+  if(typeof PRODUCTS==='undefined'){ alert('product.js load হয়নি।'); return; }
+  const jsIds = new Set(PRODUCTS.map(p=>p.id));
+  const liveIds = new Set(products.map(p=>p.id));
+  const toDelete = products.filter(p=>!jsIds.has(p.id));
+  const toAdd = PRODUCTS.filter(p=>!liveIds.has(p.id));
+  const toUpdate = PRODUCTS.filter(p=>liveIds.has(p.id));
+  if(!toDelete.length && !toAdd.length && !toUpdate.length){ alert('Firebase আর product.js ইতিমধ্যে সিঙ্ক করা আছে।'); return; }
+  const msg = `${toDelete.length}টা প্রোডাক্ট DELETE হবে:\n${toDelete.map(p=>'• '+p.name).join('\n')||'(কিছু নেই)'}\n\n`
+            + `${toAdd.length}টা প্রোডাক্ট ADD হবে:\n${toAdd.map(p=>'• '+p.name).join('\n')||'(কিছু নেই)'}\n\n`
+            + `${toUpdate.length}টা প্রোডাক্ট UPDATE হবে (product.js-এর latest ডেটা দিয়ে)\n\nএগিয়ে যাব?`;
+  if(!confirm(msg)) return;
+  const updates = {};
+  toDelete.forEach(p=>{ updates[ADMIN.productsKey+'/'+p.id] = null; });
+  toAdd.forEach(p=>{ updates[ADMIN.productsKey+'/'+p.id] = p; });
+  toUpdate.forEach(p=>{ updates[ADMIN.productsKey+'/'+p.id] = p; });
+  window.fdb.ref().update(updates)
+    .then(()=> alert(`Sync সম্পূর্ণ! ${toDelete.length}টা মুছে গেছে, ${toAdd.length}টা যোগ হয়েছে, ${toUpdate.length}টা আপডেট হয়েছে।`))
+    .catch(e=> alert('Failed: '+e.message));
+}
+
+function thumb(p){
+  const initial = esc((p.name||'?').trim().charAt(0).toUpperCase());
+  return p.img ? `<img class="t-img" src="${esc(p.img)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=\\'t-emoji\\'>${initial}</div>'">`
+               : `<div class="t-emoji">${initial}</div>`;
+}
+function fmtDate(iso){ const d = new Date(iso); if(isNaN(d)) return '-'; return d.toLocaleDateString()+' '+d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); }
+function permWarn(path){
+  return permIssue[path] ? `<div class="perm-warn">⚠️ <b>Firebase rules update দরকার।</b> এই ফিচারটা চালু করতে নতুন <code>firebase-rules.json</code> Firebase Console → Realtime Database → Rules-এ বসিয়ে Publish করুন (SETUP-GUIDE.md দেখুন)।</div>` : '';
+}
+function statusPill(s){ s = s || 'pending'; return `<span class="pill s-${esc(s)}">${esc(s)}</span>`; }
+function payTag(o){
+  if(o.payment === 'cod' || !o.payment) return '';
+  return o.paymentStatus === 'paid' ? `<span class="pay-tag paid">PAID</span>` : `<span class="pay-tag unpaid">VERIFY</span>`;
+}
+
+/* ============================ ROUTER ============================ */
+function renderCurrent(){
+  ({dashboard:renderDashboard, orders:renderOrders, products:renderProducts, categories:renderCategories, banners:renderBanners,
+    coupons:renderCoupons, customers:renderCustomers, reviews:renderReviews, ai:renderAI, messages:renderMessages, blog:renderBlog, courier:renderCourier, settings:renderSettings}[curTab] || renderDashboard)();
+}
+function go(tab){
+  curTab = tab;
+  document.querySelectorAll('.side nav button, .mob-nav button').forEach(b=>b.classList.toggle('on', b.dataset.tab===tab));
+  document.getElementById('pageTitle').textContent = (TABS.find(t=>t[0]===tab)||[])[1] || 'Dashboard';
+  if(location.hash.slice(1) !== tab) history.replaceState(null,'','#'+tab);
+  window.scrollTo(0,0);
+  renderCurrent();
+  if(tab==='reviews' && reviewsFlat===null) loadAllReviews();   // prothom bar khulle load
+}
+
+/* ============================ NEW ORDER ALERTS ============================ */
+let knownOrderKeys = null;
+let alertsOn = (()=>{ try{ return localStorage.getItem('mh_admin_alerts')==='1'; }catch(e){ return false; } })();
+function syncBell(){
+  const b = document.getElementById('bellBtn');
+  b.classList.toggle('on', alertsOn);
+  b.textContent = alertsOn ? '🔔 Alerts on' : '🔕 Alerts off';
+}
+function toggleAlerts(){
+  alertsOn = !alertsOn;
+  try{ localStorage.setItem('mh_admin_alerts', alertsOn?'1':'0'); }catch(e){}
+  if(alertsOn && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission();
+  if(alertsOn) beep();
+  syncBell();
+}
+function beep(){
+  try{
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [0, .18].forEach((t,i)=>{
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = i ? 1046 : 784;
+      g.gain.setValueAtTime(.0001, ctx.currentTime+t);
+      g.gain.exponentialRampToValueAtTime(.25, ctx.currentTime+t+.02);
+      g.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime+t+.16);
+      o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime+t); o.stop(ctx.currentTime+t+.18);
+    });
+  }catch(e){}
+}
+function atoast(msg){
+  const t = document.getElementById('atoast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(atoast._t); atoast._t = setTimeout(()=>t.classList.remove('show'), 6000);
+}
+function checkNewOrders(){
+  const pending = orders.filter(o=>o.status==='pending').length;
+  document.title = (pending ? `(${pending}) ` : '') + (storeSettings.brand||'My Health') + ' — Admin Panel';
+  if(knownOrderKeys){
+    const fresh = orders.filter(o=>!knownOrderKeys.has(o._key));
+    if(fresh.length){
+      const o = fresh[0];
+      atoast(`🛒 New order${fresh.length>1?'s':''}: ${fresh.length>1 ? fresh.length+' orders' : (o.customer?.name||'')+' · '+money(o.total)} — tap to view`);
+      if(alertsOn){
+        beep();
+        if('Notification' in window && Notification.permission === 'granted'){
+          try{ new Notification('New order — '+money(o.total), { body: (o.customer?.name||'') + ' · ' + (o.customer?.district||''), tag:'mh-order' }); }catch(e){}
+        }
+      }
+    }
+  }
+  knownOrderKeys = new Set(orders.map(o=>o._key));
+}
+
+/* ============================ DASHBOARD ============================ */
+function renderDashboard(){
+  const now = new Date();
+  const todayK = dayKey(now);
+  const monthK = todayK.slice(0,7);
+  const live = orders.filter(isLive);
+  const today = live.filter(o=>dayKey(o.placedAt)===todayK);
+  const month = live.filter(o=>dayKey(o.placedAt).slice(0,7)===monthK);
+  const sum = list => list.reduce((s,o)=>s+num(o.total),0);
+  const pending = orders.filter(o=>o.status==='pending').length;
+  const d30 = Date.now() - 30*864e5;
+  const last30 = live.filter(o=> new Date(o.placedAt).getTime() >= d30);
+  const aov = last30.length ? Math.round(sum(last30)/last30.length) : 0;
+  const oos = products.filter(p=>!inStockP(p));
+  const customers = new Set(orders.map(o=>normPhone(o.customer?.phone)).filter(Boolean)).size;
+
+  // top products (30 din)
+  const agg = {};
+  last30.forEach(o=> (o.items||[]).forEach(i=>{
+    const k = String(i.id||i.name);
+    agg[k] = agg[k] || { name:i.name, qty:0, rev:0 };
+    agg[k].qty += num(i.qty); agg[k].rev += num(i.qty)*num(i.price);
+  }));
+  const top = Object.values(agg).sort((a,b)=>b.qty-a.qty).slice(0,6);
+  const recent = orders.slice(0,8);
+
+  document.getElementById('content').innerHTML = `
+    <div class="stats">
+      <div class="stat green"><div class="lbl">Today's sales</div><div class="val">${money(sum(today))}</div><div class="sub">${today.length} order${today.length!==1?'s':''} today</div></div>
+      <div class="stat"><div class="lbl">This month</div><div class="val">${money(sum(month))}</div><div class="sub">${month.length} orders</div></div>
+      <div class="stat amber"><div class="lbl">Pending orders</div><div class="val">${pending}</div><div class="sub">${pending ? '<a href="#orders" onclick="orderFilter=\'pending\';go(\'orders\');return false" style="color:var(--amber);font-weight:700">Confirm now →</a>' : 'All caught up'}</div></div>
+      <div class="stat"><div class="lbl">Avg. order value</div><div class="val">${money(aov)}</div><div class="sub">last 30 days</div></div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="panel">
+        <div class="panel-head"><h2>Daily sales — last 14 days</h2><span class="tag-mini">excludes cancelled / returned</span></div>
+        <div class="chart" id="salesChart"></div>
+        <div class="chart-sum" id="chartSum"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Top products (30 days)</h2></div>
+        ${top.length ? `<div class="top-list">${top.map((t,i)=>`
+          <div class="top-row"><span class="rk">${i+1}</span><span class="nm">${esc(t.name)}</span><span class="q">${t.qty} sold · ${money(t.rev)}</span></div>`).join('')}</div>`
+          : `<div class="empty">No sales in the last 30 days yet.</div>`}
+      </div>
+    </div>
+
+    <div class="stats" style="margin-top:20px">
+      <div class="stat"><div class="lbl">Total orders</div><div class="val">${orders.length}</div><div class="sub">${orders.filter(o=>o.status==='delivered').length} delivered</div></div>
+      <div class="stat"><div class="lbl">Customers</div><div class="val">${customers}</div><div class="sub">unique phone numbers</div></div>
+      <div class="stat green"><div class="lbl">Products</div><div class="val">${products.length}</div><div class="sub">${products.length - oos.length} in stock</div></div>
+      <div class="stat rose"><div class="lbl">Out of stock</div><div class="val">${oos.length}</div><div class="sub">${oos.length ? '<a href="#products" onclick="stockFilter=\'out\';go(\'products\');return false" style="color:var(--rose);font-weight:700">View →</a>' : 'Everything available'}</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>Recent orders</h2><button class="b b-ghost b-sm" onclick="go('orders')">View all →</button></div>
+      ${recent.length ? `
+      <div class="table-wrap">
+        <table><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th><th>Date</th></tr></thead><tbody>
+          ${recent.map(o=>`<tr style="cursor:pointer" onclick="viewOrder(${jsq(o._key)})">
+            <td><b>${esc(o.id)}</b></td>
+            <td>${esc(o.customer?.name||'-')}<div class="tag-mini">${esc(o.customer?.phone||'')}</div></td>
+            <td><b>${money(o.total)}</b><div>${payTag(o)}</div></td>
+            <td>${statusPill(o.status)}</td>
+            <td class="tag-mini">${fmtDate(o.placedAt)}</td>
+          </tr>`).join('')}
+        </tbody></table>
+      </div>
+      <div class="m-card-list">
+        ${recent.map(o=>`<div class="m-card" onclick="viewOrder(${jsq(o._key)})">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:800;font-size:14px;font-family:var(--display)">${esc(o.id)}</div>
+              <div style="font-weight:600;font-size:13px">${esc(o.customer?.name||'-')}</div>
+              <div class="tag-mini">${fmtDate(o.placedAt)}</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-weight:800;font-size:16px;font-family:var(--display)">${money(o.total)}</div>
+              ${statusPill(o.status)}
+            </div>
+          </div>
+        </div>`).join('')}
+      </div>
+      ` : `<div class="empty">No orders yet. Orders from checkout will appear here.</div>`}
+    </div>`;
+  drawSalesChart();
+}
+
+/* single-series column chart — hover tooltip, rounded data-end, hairline grid */
+function drawSalesChart(){
+  const box = document.getElementById('salesChart'); if(!box) return;
+  const days = [];
+  for(let i=13;i>=0;i--){
+    const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-i);
+    days.push({ key:dayKey(d), label:d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}), total:0, count:0 });
+  }
+  const idx = Object.fromEntries(days.map((d,i)=>[d.key,i]));
+  orders.filter(isLive).forEach(o=>{ const i = idx[dayKey(o.placedAt)]; if(i!=null){ days[i].total += num(o.total); days[i].count++; } });
+
+  const W = Math.max(280, box.clientWidth - 28), H = 210, padL = 46, padR = 6, padT = 20, padB = 24;
+  const max = Math.max(...days.map(d=>d.total));
+  const niceMax = (()=>{ if(!max) return 1000; const m = Math.pow(10, Math.floor(Math.log10(max))); return [1,2,2.5,5,10].map(s=>s*m).find(v=>v>=max); })();
+  const plotW = W-padL-padR, plotH = H-padT-padB;
+  const slot = plotW/days.length, bw = Math.min(24, slot-6);
+  const y = v => padT + plotH - (v/niceMax)*plotH;
+  const ticks = [0, .25, .5, .75, 1].map(f=>f*niceMax);
+  const maxI = max ? days.findIndex(d=>d.total===max) : -1;
+  const step = slot < 34 ? 2 : 1;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Daily sales for the last 14 days">`;
+  ticks.forEach(t=>{ svg += `<line class="grid-l" x1="${padL}" x2="${W-padR}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${padL-8}" y="${y(t)+4}" text-anchor="end">${moneyShort(t)}</text>`; });
+  days.forEach((d,i)=>{
+    const x = padL + i*slot + (slot-bw)/2;
+    const h = (d.total/niceMax)*plotH, top = padT + plotH - h, r = Math.min(4, h, bw/2);
+    svg += `<rect class="hit" x="${padL+i*slot}" y="${padT}" width="${slot}" height="${plotH}" data-i="${i}"/>`;
+    svg += h > 0
+      ? `<path class="bar" data-b="${i}" d="M${x},${padT+plotH} V${top+r} Q${x},${top} ${x+r},${top} H${x+bw-r} Q${x+bw},${top} ${x+bw},${top+r} V${padT+plotH} Z"/>`
+      : `<rect class="bar" data-b="${i}" x="${x}" y="${padT+plotH-1}" width="${bw}" height="1" style="opacity:.35"/>`;
+    if(i===maxI) svg += `<text class="vlab" x="${x+bw/2}" y="${top-6}" text-anchor="middle">${moneyShort(d.total)}</text>`;
+    if((days.length-1-i) % step === 0) svg += `<text class="ax" x="${x+bw/2}" y="${H-6}" text-anchor="middle">${esc(d.label)}</text>`;
+  });
+  svg += `</svg><div class="chart-tip" id="chartTip"></div>`;
+  box.innerHTML = svg;
+
+  const tip = document.getElementById('chartTip');
+  box.querySelectorAll('.hit').forEach(el=>{
+    const show = ()=>{
+      const i = Number(el.dataset.i), d = days[i];
+      box.querySelectorAll('.bar').forEach(b=>b.classList.toggle('hl', b.dataset.b==el.dataset.i));
+      tip.innerHTML = `<b>${money(d.total)}</b>${esc(d.label)} · ${d.count} order${d.count!==1?'s':''}`;
+      const scale = box.querySelector('svg').getBoundingClientRect().width / W;
+      tip.style.left = (14 + (padL + i*slot + slot/2)*scale) + 'px';
+      tip.style.top = (12 + Math.max(padT, y(d.total))*scale) + 'px';
+      tip.style.opacity = 1;
+    };
+    el.addEventListener('mouseenter', show); el.addEventListener('click', show);
+    el.addEventListener('mouseleave', ()=>{ tip.style.opacity = 0; box.querySelectorAll('.bar').forEach(b=>b.classList.remove('hl')); });
+  });
+  const tot = days.reduce((s,d)=>s+d.total,0), cnt = days.reduce((s,d)=>s+d.count,0);
+  document.getElementById('chartSum').innerHTML = `<span>14-day sales <b>${money(tot)}</b></span><span>Orders <b>${cnt}</b></span><span>Best day <b>${max ? esc(days[maxI].label)+' · '+money(max) : '—'}</b></span>`;
+}
+let chartResizeT;
+window.addEventListener('resize', ()=>{ clearTimeout(chartResizeT); chartResizeT = setTimeout(()=>{ if(curTab==='dashboard') drawSalesChart(); }, 200); });
+
+/* ============================ PRODUCTS ============================ */
+let prodSearch = '', catFilter = 'all', stockFilter = 'all';
+function renderProducts(){
+  const list = products.filter(p => {
+    const hay = ((p.name||'')+' '+(p.brand||'')+' '+getCats(p).map(catLabel).join(' ')).toLowerCase();
+    const matchSearch = !prodSearch || hay.includes(prodSearch);
+    const matchCat = catFilter==='all' || getCats(p).includes(catFilter);
+    const matchStock = stockFilter==='all' || (stockFilter==='in' ? inStockP(p) : !inStockP(p));
+    return matchSearch && matchCat && matchStock;
+  });
+  const catOpts = `<option value="all">All categories</option>`
+    + CATS.map(c=>`<option value="${esc(c.id)}" ${catFilter===c.id?'selected':''}>${esc(c.label)}</option>`).join('');
+  const catPills = p => getCats(p).map(id=>`<span class="pill goal">${esc(catLabel(id))}</span>`).join('') || '<span class="tag-mini">—</span>';
+  document.getElementById('content').innerHTML = `${stockAlertsHTML()}
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Products (${list.length}${list.length!==products.length?' of '+products.length:''})</h2>
+        <div class="panel-tools">
+          <input placeholder="Search name, brand…" value="${esc(prodSearch)}" oninput="prodSearch=this.value.toLowerCase();renderProducts();const i=document.getElementById('prodSearchBox');i.focus();i.setSelectionRange(i.value.length,i.value.length)" id="prodSearchBox">
+          <select onchange="catFilter=this.value;renderProducts()">${catOpts}</select>
+          <select onchange="stockFilter=this.value;renderProducts()">
+            <option value="all">All stock</option>
+            <option value="in" ${stockFilter==='in'?'selected':''}>In stock</option>
+            <option value="out" ${stockFilter==='out'?'selected':''}>Out of stock</option>
+          </select>
+          <button class="b b-green b-sm" onclick="openProduct()">+ Add Product</button>
+        </div>
+      </div>
+      ${list.length ? `
+      <div class="table-wrap">
+        <table><thead><tr><th>Product</th><th>Categories</th><th>Price</th><th>Stock</th><th>Tags</th><th></th></tr></thead><tbody>
+          ${list.map(p=>`<tr>
+            <td><div style="display:flex;gap:11px;align-items:center">${thumb(p)}<div><b>${esc(p.name)}</b><div class="tag-mini">#${p.id} · ${esc(p.brand||'')} ${p.size?'· '+esc(p.size):''}</div></div></div></td>
+            <td><div style="display:flex;flex-wrap:wrap;gap:4px">${catPills(p)}</div></td>
+            <td><b>${money(p.price)}</b>${p.oldPrice>p.price?`<div class="tag-mini" style="text-decoration:line-through">${money(p.oldPrice)}</div>`:''}</td>
+            <td>${stockCell(p)}</td>
+            <td class="tag-mini">${esc((p.tags||[]).join(', ')||'—')}</td>
+            <td><div class="row-acts">
+              <button class="b b-ghost b-sm" onclick="openProduct(${p.id})">Edit</button>
+              <button class="b b-ghost b-sm" onclick="openProduct(null, ${p.id})" title="Duplicate">Copy</button>
+              <a class="b b-ghost b-sm" href="product.html?id=${p.id}" target="_blank" title="View on store">View</a>
+              <button class="b b-rose b-sm" onclick="delProduct(${p.id})">Delete</button>
+            </div></td>
+          </tr>`).join('')}
+        </tbody></table>
+      </div>
+      <div class="m-card-list">
+        ${list.map(p=>`<div class="m-card">
+          <div class="m-card-top">
+            ${thumb(p)}
+            <div style="flex:1;min-width:0">
+              <div style="font-weight:700;font-size:15px">${esc(p.name)}</div>
+              <div class="tag-mini">#${p.id} · ${esc(p.brand||'')}${p.size?' · '+esc(p.size):''}</div>
+              <div style="margin-top:5px;display:flex;flex-wrap:wrap;gap:4px">${catPills(p)}</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-weight:800;font-size:16px;font-family:var(--display)">${money(p.price)}</div>
+              ${p.oldPrice>p.price?`<div class="tag-mini" style="text-decoration:line-through">${money(p.oldPrice)}</div>`:''}
+            </div>
+          </div>
+          <div style="margin:8px 0 10px">${stockCell(p)}</div>
+          <div class="m-card-acts">
+            <button class="b b-ghost b-sm" onclick="openProduct(${p.id})">Edit</button>
+            <button class="b b-ghost b-sm" onclick="openProduct(null, ${p.id})">Copy</button>
+            <button class="b b-rose b-sm" onclick="delProduct(${p.id})">Delete</button>
+          </div>
+        </div>`).join('')}
+      </div>
+      ` : `<div class="empty">No products found.</div>`}
+    </div>
+    <div class="note-box"><b>Live:</b> add/edit/delete saves straight to <b>Firebase</b> — the website updates instantly on every device.</div>`;
+}
+
+function openProduct(id, copyFrom){
+  const src = id!=null ? products.find(x=>x.id===id) : (copyFrom!=null ? products.find(x=>x.id===copyFrom) : null);
+  const isEdit = id!=null && !!src;
+  const p = src ? { ...src, name: isEdit ? src.name : src.name + ' (copy)' } : null;
+  const selCats = getCats(p || {});
+  const tagChecks = TAGS.map(t=>`<label class="chk" style="margin-right:16px"><input type="checkbox" id="pt_${t}" ${p&&(p.tags||[]).includes(t)?'checked':''}> ${TAG_LABELS[t]}</label>`).join('');
+  document.getElementById('modal').innerHTML = `
+    <div class="modal-head"><h3>${isEdit?'Edit':(copyFrom!=null?'Duplicate':'Add')} Product</h3><button onclick="closeModal()">×</button></div>
+    <div class="modal-body">
+      <div class="form-sec">Basic info</div>
+      <div class="fld"><label>Product name *</label><input id="p_name" value="${esc(p?.name||'')}" placeholder="e.g. Whey Protein Isolate 2kg" maxlength="200"></div>
+      <div class="g2">
+        <div class="fld"><label>Brand</label><input id="p_brand" value="${esc(p?.brand||'')}" placeholder="e.g. Optimum Nutrition"></div>
+        <div class="fld"><label>Size / pack</label><input id="p_size" value="${esc(p?.size||'')}" placeholder="e.g. 60 capsules"></div>
+      </div>
+      <div class="fld">
+        <label>Categories * <span style="color:var(--muted);font-weight:400;font-size:12px">(একাধিক select করা যাবে)</span></label>
+        <div class="msd" id="msd">
+          <button type="button" class="msd-trigger" id="msd-trigger" onclick="msdToggle()">
+            <span class="msd-placeholder" id="msd-placeholder">Choose categories…</span>
+          </button>
+          <div class="msd-menu" id="msd-menu">
+            <div class="msd-search"><input id="msd-search" placeholder="Search category…" oninput="msdFilter(this.value)" onclick="event.stopPropagation()"></div>
+            <div class="msd-list" id="msd-list"></div>
+            <div class="msd-footer"><span id="msd-count">0 selected</span><button onclick="msdClear()">Clear all</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-sec">Price &amp; stock</div>
+      <div class="g3">
+        <div class="fld"><label>Selling price (৳) *</label><input id="p_price" type="number" min="1" value="${p?.price||''}"></div>
+        <div class="fld"><label>Regular price (৳)</label><input id="p_old" type="number" min="0" value="${p?.oldPrice||''}" placeholder="for "% OFF" badge"></div>
+        <div class="fld"><label>Availability</label><select id="p_stock">
+          <option value="1" ${!p || inStockP(p) ? 'selected':''}>In stock</option>
+          <option value="0" ${p && !inStockP(p) ? 'selected':''}>Out of stock</option>
+        </select></div>
+      </div>
+      <div class="g3">
+        <div class="fld"><label>Stock quantity (optional)</label><input id="p_qty" type="number" min="0" value="${typeof p?.qty==='number' ? p.qty : ''}" placeholder="e.g. 25">
+          <div class="hint">Order "confirmed" করলে নিজে কমবে, cancel হলে ফিরে আসবে। খালি = হিসাব রাখা হবে না।</div></div>
+        <div class="fld"><label>SKU (optional)</label><input id="p_sku" value="${esc(p?.sku||'')}" placeholder="auto: MH-00012" maxlength="30"></div>
+      </div>
+      <div class="fld"><label>Tags</label><div>${tagChecks}</div></div>
+
+      <div class="form-sec">Images</div>
+      <div class="fld"><label>Main image</label>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <input id="p_img" value="${esc(p?.img||'')}" placeholder="https://… (or Upload)" style="flex:1;min-width:180px" oninput="previewImgs()">
+          <input type="file" id="p_img_file" accept="image/*" style="display:none" onchange="uploadInto('p_img_file','p_img','p_img_status')">
+          <button type="button" class="b b-ghost b-sm" onclick="document.getElementById('p_img_file').click()">Upload</button>
+        </div>
+        <div id="p_img_status" style="font-size:12px;margin-top:6px"></div>
+      </div>
+      <div class="fld"><label>Extra gallery images <span style="color:var(--muted);font-weight:400;font-size:12px">(one URL per line)</span></label>
+        <textarea id="p_imgs" placeholder="https://…" oninput="previewImgs()" style="min-height:56px">${esc((p?.imgs||[]).join('\n'))}</textarea>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:6px">
+          <input type="file" id="p_imgs_file" accept="image/*" style="display:none" onchange="uploadInto('p_imgs_file','p_imgs','p_imgs_status',true)">
+          <button type="button" class="b b-ghost b-sm" onclick="document.getElementById('p_imgs_file').click()">Upload gallery image</button>
+          <span id="p_imgs_status" style="font-size:12px"></span>
+        </div>
+        <div class="img-prev" id="imgPrev"></div>
+      </div>
+
+      <div class="form-sec">Details</div>
+      <div class="fld"><label>Description</label><textarea id="p_desc" placeholder="Short product description…">${esc(p?.desc||'')}</textarea></div>
+      <div class="fld"><label>Key benefits (one per line)</label><textarea id="p_benefits" placeholder="Boosts immunity">${esc((p?.benefits||[]).join('\n'))}</textarea></div>
+      <div class="g3">
+        <div class="fld"><label>How to use — dosage</label><input id="p_dose" value="${esc(p?.use?.dose||'')}" placeholder="1 capsule daily"></div>
+        <div class="fld"><label>Best time</label><input id="p_when" value="${esc(p?.use?.when||'')}" placeholder="After breakfast"></div>
+        <div class="fld"><label>Duration</label><input id="p_duration" value="${esc(p?.use?.duration||'')}" placeholder="8–12 weeks"></div>
+      </div>
+      <div class="g3">
+        <div class="fld"><label>Timing badge</label><select id="p_timing">
+          ${[['morning','Morning'],['postworkout','Post-workout'],['night','Before bed'],['anytime','Anytime']].map(([t,l])=>`<option value="${t}" ${(p?.timing||'anytime')===t?'selected':''}>${l}</option>`).join('')}
+        </select></div>
+        <div class="fld"><label>Rating (0–5)</label><input id="p_rating" type="number" step="0.1" min="0" max="5" value="${p?.rating ?? 4.7}"></div>
+        <div class="fld"><label>Review count</label><input id="p_reviews" type="number" min="0" value="${p?.reviews||0}"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="b b-ghost" onclick="closeModal()">Cancel</button>
+      <button class="b b-green" id="saveProdBtn" onclick="saveProduct(${isEdit?p.id:'null'}, ${copyFrom!=null && !isEdit ? copyFrom : 'null'})">${isEdit?'Save changes':'Add product'}</button>
+    </div>`;
+  openModal();
+  msdInit(selCats);
+  previewImgs();
+}
+function previewImgs(){
+  const box = document.getElementById('imgPrev'); if(!box) return;
+  const urls = [document.getElementById('p_img').value.trim(), ...document.getElementById('p_imgs').value.split('\n').map(s=>s.trim())].filter(Boolean);
+  box.innerHTML = urls.map(u=>`<img src="${esc(u)}" alt="" onerror="this.style.opacity=.3">`).join('');
+}
+function saveProduct(id, copyFrom){
+  const v = i => document.getElementById(i).value.trim();
+  const name = v('p_name'), price = parseInt(v('p_price'),10);
+  if(!name || !(price > 0)){ alert('Name আর Price দিতে হবে।'); return; }
+  const selCats = msdGetSelected();
+  if(!selCats.length){ alert('অন্তত একটা Category select করতে হবে।'); return; }
+  const rating = parseFloat(v('p_rating'));
+  /* existing product-er sob field rakhi (stock, onno custom field) — shudhu form-er field update */
+  const existing = id!=null ? products.find(x=>x.id===id) : (copyFrom!=null ? products.find(x=>x.id===copyFrom) : null);
+  const newId = id!=null ? id : (products.reduce((m,p)=>Math.max(m,num(p.id)),0)+1);
+  const data = {
+    ...(existing||{}),
+    id: newId, name, cats: selCats,
+    goal: selCats[0], /* backward compat */
+    brand: v('p_brand'),
+    price, oldPrice: Math.max(parseInt(v('p_old'),10) || price, price),
+    img: v('p_img'),
+    imgs: v('p_imgs').split('\n').map(s=>s.trim()).filter(Boolean),
+    stock: v('p_stock') === '1',
+    qty: v('p_qty') === '' ? null : Math.max(0, parseInt(v('p_qty'),10) || 0),
+    sku: v('p_sku'),
+    timing: v('p_timing'),
+    rating: isFinite(rating) ? Math.max(0, Math.min(5, rating)) : 4.7,
+    reviews: Math.max(0, parseInt(v('p_reviews'),10)||0),
+    size: v('p_size'), desc: v('p_desc'),
+    benefits: v('p_benefits').split('\n').map(s=>s.trim()).filter(Boolean),
+    tags: TAGS.filter(t=>document.getElementById('pt_'+t).checked),
+    use: { dose: v('p_dose'), when: v('p_when'), duration: v('p_duration') }
+  };
+  const btn = document.getElementById('saveProdBtn'); btn.disabled = true; btn.textContent = 'Saving…';
+  window.fdb.ref(ADMIN.productsKey+'/'+newId).set(data)
+    .then(()=>{ closeModal(); })
+    .catch(e=>{ btn.disabled = false; btn.textContent = 'Save'; alert('Save failed: '+e.message); });
+}
+
+/* ImgBB upload — sob jaygay ekta-i function (product / gallery / banner / hero / category) */
+function imgbbUpload(file, statusEl){
+  const set = (t,c)=>{ if(statusEl){ statusEl.style.color = c; statusEl.textContent = t; } };
+  if(!file) return Promise.reject(new Error('No file'));
+  if(!IMGBB_KEY){
+    set('ImgBB API key set kora nei — Settings > Image Upload (ImgBB) e key boshao.', '#c0392b');
+    return Promise.reject(new Error('no key'));
+  }
+  if(file.size > 16*1024*1024){ set('File too large (max 16 MB).', '#c0392b'); return Promise.reject(new Error('too large')); }
+  set('Uploading…', 'var(--muted)');
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = () => {
+      const form = new FormData();
+      form.append('image', reader.result.split(',')[1]);
+      fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(IMGBB_KEY)}`, { method:'POST', body:form })
+        .then(r=>r.json())
+        .then(j=>{
+          if(j.success && j.data && j.data.url){ set('Uploaded ✓', '#1a7a35'); resolve(j.data.url); }
+          else { set('Upload failed: ' + (j.error?.message || 'unknown error'), '#c0392b'); reject(new Error('upload failed')); }
+        })
+        .catch(e=>{ set('Upload failed: ' + e.message, '#c0392b'); reject(e); });
+    };
+    reader.onerror = () => { set('File read failed.', '#c0392b'); reject(new Error('read failed')); };
+    reader.readAsDataURL(file);
+  });
+}
+function uploadInto(fileId, inputId, statusId, append){
+  const fileEl = document.getElementById(fileId);
+  imgbbUpload(fileEl.files[0], document.getElementById(statusId)).then(url=>{
+    const inp = document.getElementById(inputId);
+    inp.value = append && inp.value.trim() ? inp.value.trim() + '\n' + url : url;
+    previewImgs();
+  }).catch(()=>{}).finally(()=>{ fileEl.value = ''; });
+}
+
+/* ================================================================
+   MSD — Multi-Select Dropdown engine
+   ================================================================ */
+let _msdSel = [];
+function msdInit(initSel = []) {
+  _msdSel = [...initSel];
+  msdRenderList('');
+  msdRenderTrigger();
+  setTimeout(()=>{ document.addEventListener('click', msdOutside); }, 50);
+}
+function msdOutside(e){
+  const msd = document.getElementById('msd');
+  if(msd && !msd.contains(e.target)) msdClose();
+}
+function msdToggle(){
+  const msd = document.getElementById('msd');
+  if(!msd) return;
+  if(msd.classList.contains('open')){ msdClose(); }
+  else {
+    msd.classList.add('open');
+    setTimeout(()=>document.getElementById('msd-search')?.focus(), 60);
+  }
+}
+function msdClose(){ document.getElementById('msd')?.classList.remove('open'); }
+function msdFilter(q){ msdRenderList(q.toLowerCase()); }
+function msdRenderList(q){
+  const list = document.getElementById('msd-list');
+  if(!list) return;
+  const filtered = q ? CATS.filter(c=>c.label.toLowerCase().includes(q)) : CATS;
+  list.innerHTML = filtered.map(c=>{
+    const on = _msdSel.includes(c.id);
+    return `<div class="msd-item ${on?'on':''}" onclick="msdToggleItem(${jsq(c.id)})">
+      <div class="msd-cb">${on?'✓':''}</div>
+      <span>${esc(c.label)}</span>
+    </div>`;
+  }).join('') || `<div style="padding:14px;text-align:center;color:var(--muted);font-size:13px">Nothing found</div>`;
+}
+function msdToggleItem(id){
+  if(_msdSel.includes(id)) _msdSel = _msdSel.filter(x=>x!==id);
+  else _msdSel.push(id);
+  const q = document.getElementById('msd-search')?.value || '';
+  msdRenderList(q.toLowerCase());
+  msdRenderTrigger();
+}
+function msdRenderTrigger(){
+  const trigger = document.getElementById('msd-trigger');
+  const count   = document.getElementById('msd-count');
+  if(!trigger) return;
+  trigger.innerHTML = '';
+  if(_msdSel.length === 0){
+    trigger.innerHTML = `<span class="msd-placeholder">Choose categories…</span>`;
+  } else {
+    _msdSel.forEach(id=>{
+      const pill = document.createElement('span');
+      pill.className = 'msd-pill';
+      pill.innerHTML = `${esc(catLabel(id))}<span class="rm" onclick="event.stopPropagation();msdRemove(${jsq(id)})">×</span>`;
+      trigger.appendChild(pill);
+    });
+  }
+  if(count) count.textContent = `${_msdSel.length} selected`;
+}
+function msdRemove(id){
+  _msdSel = _msdSel.filter(x=>x!==id);
+  msdRenderTrigger();
+  msdRenderList((document.getElementById('msd-search')?.value || '').toLowerCase());
+}
+function msdClear(){
+  _msdSel = [];
+  msdRenderTrigger();
+  msdRenderList((document.getElementById('msd-search')?.value || '').toLowerCase());
+}
+function msdGetSelected(){ return [..._msdSel]; }
+function delProduct(id){
+  const p = products.find(x=>x.id===id);
+  if(!confirm(`Delete "${p?.name}"?\nThis cannot be undone.`)) return;
+  window.fdb.ref(ADMIN.productsKey+'/'+id).remove().catch(e=>alert('Delete failed: '+e.message));
+}
+
+/* ========================= STOCK (stock:false = out, na thakle in) ========================= */
+function stockCell(p){
+  const ins = inStockP(p);
+  return `<button class="stock-toggle ${ins?'in':'out'}" onclick="stockToggle(${p.id})" title="Click to toggle">${ins ? 'In Stock' : 'Out of Stock'}${typeof p.qty==='number' ? ' · '+p.qty : ''}</button>`;
+}
+function stockToggle(id){
+  const p = products.find(x=>x.id===id); if(!p) return;
+  // quantity 0 hoye stock-out hole — notun quantity chai
+  if(!inStockP(p) && typeof p.qty === 'number' && p.qty <= 0){
+    const v = prompt(`"${p.name}" — new stock quantity?`, '10');
+    if(v == null) return;
+    const n = Math.max(0, parseInt(v,10) || 0);
+    window.fdb.ref(ADMIN.productsKey+'/'+id).update({ qty:n, stock:true }).catch(e=>alert('Stock update failed: '+e.message));
+    return;
+  }
+  window.fdb.ref(ADMIN.productsKey+'/'+id+'/stock').set(!inStockP(p))
+    .catch(e=>alert('Stock update failed: '+e.message));
+}
+
+/* ============================ CATEGORIES ============================ */
+function productsInCat(id){ return products.filter(p=>getCats(p).includes(id)).length; }
+function allCatIds(){ return new Set(CATEGORY_TREE.flatMap(c=>[c.id, ...(c.subs||[]).map(s=>s.id)])); }
+function uniqueId(label){
+  const ids = allCatIds();
+  let base = slugify(label) || 'cat', id = base, n = 2;
+  while(ids.has(id)) id = base + '-' + (n++);
+  return id;
+}
+function saveCategories(tree, msg){
+  return window.fdb.ref('categories').set(tree).then(()=>{ if(msg) atoast(msg); })
+    .catch(e=> alert('Save failed: '+e.message + (e.code==='PERMISSION_DENIED' ? '\n\nনতুন firebase-rules.json Publish করুন (SETUP-GUIDE.md দেখুন)।' : '')));
+}
+function renderCategories(){
+  document.getElementById('content').innerHTML = `
+    ${permWarn('categories')}
+    <div class="panel">
+      <div class="panel-head"><h2>Categories (${CATEGORY_TREE.length})</h2>
+        <div class="panel-tools"><button class="b b-green b-sm" onclick="editCategory()">+ Add Category</button></div></div>
+      <p class="sec-note">এখানে ক্যাটাগরি / সাব-ক্যাটাগরি যোগ, নাম বদল, ক্রম বদল বা মুছে ফেলা যায় — ওয়েবসাইটের মেনু, হোমপেজ ও ফিল্টার সাথে সাথে আপডেট হয়।
+        Product-কে সাব-ক্যাটাগরিতে রাখা হয় (Products → Edit → Categories)।</p>
+      <div style="padding:14px 18px">
+        ${CATEGORY_TREE.map((c,i)=>`
+          <div class="cat-card">
+            <div class="cat-card-head">
+              <h3>${esc(c.label)} <span class="tag-mini">${esc(c.id)}</span></h3>
+              <span class="tag-mini">${products.filter(p=>getCats(p).some(id=>id===c.id || (c.subs||[]).some(s=>s.id===id))).length} products</span>
+              <div class="row-acts">
+                <button class="b b-ghost b-sm" ${i===0?'disabled style="opacity:.4"':''} onclick="moveCategory(${i},-1)" title="Move up">↑</button>
+                <button class="b b-ghost b-sm" ${i===CATEGORY_TREE.length-1?'disabled style="opacity:.4"':''} onclick="moveCategory(${i},1)" title="Move down">↓</button>
+                <button class="b b-ghost b-sm" onclick="editCategory(${i})">Rename</button>
+                <button class="b b-green b-sm" onclick="editSub(${i})">+ Sub</button>
+                <button class="b b-rose b-sm" onclick="deleteCategory(${i})">Delete</button>
+              </div>
+            </div>
+            <div class="sub-chips">
+              ${(c.subs||[]).map((s,j)=>`<span class="sub-chip">${esc(s.label)} <span class="n">${productsInCat(s.id)}</span>
+                <button onclick="editSub(${i},${j})" title="Edit">✎</button><button class="x" onclick="deleteSub(${i},${j})" title="Delete">✕</button></span>`).join('')
+                || '<span class="tag-mini">No subcategories — products can be assigned to this category directly.</span>'}
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>
+    <div class="note-box">Tip: Category-র ছবি (হোমপেজ chip) <b>Banners → Category Images</b> থেকে আপলোড করুন। <button class="b b-ghost b-sm" style="margin-left:8px" onclick="restoreDefaultCategories()">Restore default categories</button></div>`;
+}
+const treeCopy = () => JSON.parse(JSON.stringify(CATEGORY_TREE));
+function moveCategory(i, d){
+  const t = treeCopy(); const [c] = t.splice(i,1); t.splice(i+d,0,c);
+  saveCategories(t);
+}
+function editCategory(i){
+  const c = i!=null ? CATEGORY_TREE[i] : null;
+  const label = prompt(c ? 'Category name:' : 'New category name (e.g. "Skin Care"):', c ? c.label : '');
+  if(label==null || !label.trim()) return;
+  const t = treeCopy();
+  if(c) t[i].label = label.trim();
+  else t.push({ id: uniqueId(label), label: label.trim(), subs: [] });
+  saveCategories(t, c ? 'Category renamed ✓' : 'Category added ✓ — now add subcategories');
+}
+function deleteCategory(i){
+  const c = CATEGORY_TREE[i];
+  const n = products.filter(p=>getCats(p).some(id=>id===c.id || (c.subs||[]).some(s=>s.id===id))).length;
+  if(!confirm(`Delete category "${c.label}"${(c.subs||[]).length?` and its ${c.subs.length} subcategories`:''}?` + (n ? `\n\n⚠️ ${n} product(s) use it — they will stay in the store but won't appear under this category. Re-assign them from Products.` : ''))) return;
+  const t = treeCopy(); t.splice(i,1);
+  if(!t.length){ alert('At least one category is required.'); return; }
+  saveCategories(t, 'Category deleted');
+}
+function editSub(i, j){
+  const s = j!=null ? CATEGORY_TREE[i].subs[j] : null;
+  document.getElementById('modal').innerHTML = `
+    <div class="modal-head"><h3>${s?'Edit':'Add'} subcategory — ${esc(CATEGORY_TREE[i].label)}</h3><button onclick="closeModal()">×</button></div>
+    <div class="modal-body">
+      <div class="fld"><label>Name *</label><input id="sub_label" value="${esc(s?.label||'')}" placeholder="e.g. Toner" maxlength="40"></div>
+      <div class="fld"><label>Short note (optional)</label><input id="sub_note" value="${esc(s?.note||'')}" placeholder="e.g. Balance & refresh" maxlength="40"><div class="hint">Shown in the menu dropdown under the name.</div></div>
+      ${s ? `<div class="tag-mini">ID: ${esc(s.id)} (stays the same so products keep their category)</div>` : ''}
+    </div>
+    <div class="modal-foot"><button class="b b-ghost" onclick="closeModal()">Cancel</button><button class="b b-green" onclick="saveSub(${i},${j==null?'null':j})">Save</button></div>`;
+  openModal();
+  setTimeout(()=>document.getElementById('sub_label').focus(), 50);
+}
+function saveSub(i, j){
+  const label = document.getElementById('sub_label').value.trim();
+  const note = document.getElementById('sub_note').value.trim();
+  if(!label){ alert('Name দিতে হবে।'); return; }
+  const t = treeCopy();
+  t[i].subs = t[i].subs || [];
+  if(j!=null){ t[i].subs[j].label = label; t[i].subs[j].note = note; }
+  else t[i].subs.push({ id: uniqueId(label), label, note });
+  saveCategories(t, 'Saved ✓').then(closeModal);
+}
+function deleteSub(i, j){
+  const s = CATEGORY_TREE[i].subs[j];
+  const n = productsInCat(s.id);
+  if(!confirm(`Delete subcategory "${s.label}"?` + (n ? `\n\n⚠️ ${n} product(s) use it — re-assign them from Products, otherwise they won't show under any category.` : ''))) return;
+  const t = treeCopy(); t[i].subs.splice(j,1);
+  saveCategories(t, 'Subcategory deleted');
+}
+function restoreDefaultCategories(){
+  if(!confirm('Restore the original 8 default categories? Your custom category changes will be lost.')) return;
+  window.fdb.ref('categories').remove().then(()=>atoast('Default categories restored')).catch(e=>alert(e.message));
+}
+
+/* ============================ BANNERS ============================ */
+function renderBanners(){
+  document.getElementById('content').innerHTML = `
+    <div class="panel">
+      <div class="panel-head"><h2>Hero Banner Image</h2></div>
+      <p class="sec-note">হোমপেজের সবচেয়ে উপরের বড় ব্যানার ছবি। ছবি দিলে পুরো ছবিটাই দেখাবে (লেখা ছবির মধ্যেই রাখুন); না দিলে সাধারণ রঙিন ব্যাকগ্রাউন্ড + লেখা দেখাবে।</p>
+      <div class="note-box" style="margin:12px 18px 0">
+        <b>প্রস্তাবিত সাইজ:</b> ১৬০০ × ৬০০ পিক্সেল (চওড়া/landscape)। ফাইল সাইজ ৫০০KB-এর কম রাখলে পেজ দ্রুত লোড হবে।
+      </div>
+      <div style="padding:14px 18px">
+        <div class="courier-card">
+          <div class="cc-logo" style="overflow:hidden;width:64px;height:64px">${heroImage?`<img src="${esc(heroImage)}" alt="" style="width:100%;height:100%;object-fit:cover">`:'—'}</div>
+          <div class="cc-info"><div class="cc-name">${heroImage?'ছবি সেট করা আছে':'এখনো কোনো ছবি নেই'}</div></div>
+          <div class="cc-acts">
+            <input type="file" id="hero_img_file" accept="image/*" style="display:none" onchange="uploadHeroImage()">
+            <button class="b b-ghost b-sm" onclick="document.getElementById('hero_img_file').click()">Upload</button>
+            ${heroImage?`<button class="b b-rose b-sm" onclick="removeHeroImage()">Remove</button>`:''}
+          </div>
+        </div>
+        <div id="hero_img_status" style="font-size:12px;margin-top:6px"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Promo Banners (${banners.length})</h2>
+        <div class="panel-tools"><button class="b b-green b-sm" onclick="openBanner()">+ Add Banner</button></div>
+      </div>
+      ${banners.length ? `
+      <div class="table-wrap">
+        <table><thead><tr><th>Order</th><th>Banner</th><th>Link</th><th>Status</th><th></th></tr></thead><tbody>
+          ${banners.map(b=>`<tr>
+            <td><b>${num(b.order)}</b></td>
+            <td><div style="display:flex;gap:11px;align-items:center">
+              ${b.img?`<img class="t-img" src="${esc(b.img)}" alt="">`:`<div class="t-emoji">—</div>`}
+              <div><b>${esc(b.title)}</b><div class="tag-mini">${b.placement==='hero'?'<b style="color:var(--leaf)">Hero slider</b> · ':'Promo row · '}${b.img?'Custom image':esc(b.subtitle||'')+' · '+esc(b.bigText||'')}</div></div>
+            </div></td>
+            <td class="tag-mini">${b.link?esc(b.link):'—'}</td>
+            <td><button class="stock-toggle ${b.active!==false?'in':'out'}" onclick="toggleBannerActive(${jsq(b._key)},${b.active===false})">${b.active!==false?'Active':'Hidden'}</button></td>
+            <td><div class="row-acts">
+              <button class="b b-ghost b-sm" onclick="openBanner(${jsq(b._key)})">Edit</button>
+              <button class="b b-rose b-sm" onclick="delBanner(${jsq(b._key)})">Delete</button>
+            </div></td>
+          </tr>`).join('')}
+        </tbody></table>
+      </div>
+      <div class="m-card-list">
+        ${banners.map(b=>`<div class="m-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+            <div>
+              <div style="font-weight:700;font-size:15px">${esc(b.title)}</div>
+              <div class="tag-mini">${esc(b.subtitle||'')} · ${esc(b.bigText||'')}</div>
+              <div class="tag-mini">Order ${num(b.order)}${b.link?' · '+esc(b.link):''}</div>
+            </div>
+            <button class="stock-toggle ${b.active!==false?'in':'out'}" onclick="toggleBannerActive(${jsq(b._key)},${b.active===false})">${b.active!==false?'Active':'Hidden'}</button>
+          </div>
+          <div class="m-card-acts">
+            <button class="b b-ghost b-sm" onclick="openBanner(${jsq(b._key)})">Edit</button>
+            <button class="b b-rose b-sm" onclick="delBanner(${jsq(b._key)})">Delete</button>
+          </div>
+        </div>`).join('')}
+      </div>
+      ` : `<div class="empty">No banners yet — the homepage shows 2 default banners until you add your own.</div>`}
+    </div>
+    <div class="note-box"><b>Hero slider</b> banners (image required, ~1600×500) rotate at the top of the homepage together with the Hero Banner Image. <b>Promo row</b> shows the first 3 active promo banners (sorted by Order) — text banners automatically get a matching product photo.</div>
+
+    ${noticesPanelHTML()}
+
+    <div class="panel" style="margin-top:20px">
+      <div class="panel-head"><h2>Category Images</h2></div>
+      <p class="sec-note">হোমপেজের "Shop by Category" গোল chip-এ প্রতিটা ক্যাটাগরির ছবি। ছবি না দিলে প্রথম অক্ষর দেখাবে।</p>
+      <div style="padding:14px 18px;display:flex;flex-direction:column;gap:10px">
+        ${TOP_CATEGORIES.map(c=>`
+          <div class="courier-card">
+            <div class="cc-logo" style="overflow:hidden">${categoryImages[c.id]?`<img src="${esc(categoryImages[c.id])}" alt="" style="width:100%;height:100%;object-fit:cover">`:'—'}</div>
+            <div class="cc-info"><div class="cc-name">${esc(c.label)}</div></div>
+            <div class="cc-acts">
+              <input type="file" id="ci_file_${esc(c.id)}" accept="image/*" style="display:none" onchange="uploadCategoryImage(${jsq(c.id)})">
+              <button class="b b-ghost b-sm" onclick="document.getElementById(${jsq('ci_file_'+c.id)}).click()">Upload</button>
+              ${categoryImages[c.id]?`<button class="b b-rose b-sm" onclick="removeCategoryImage(${jsq(c.id)})">Remove</button>`:''}
+            </div>
+          </div>
+          <div id="ci_status_${esc(c.id)}" style="font-size:12px;margin-top:-4px"></div>`).join('')}
+      </div>
+    </div>`;
+}
+function uploadCategoryImage(catId){
+  const status = document.getElementById('ci_status_'+catId);
+  imgbbUpload(document.getElementById('ci_file_'+catId).files[0], status).then(url=>
+    window.fdb.ref('categoryImages/'+catId).set(url)
+      .then(()=>{ status.style.color = '#1a7a35'; status.textContent = 'Upload হয়ে গেছে ✓'; })
+      .catch(e=>{ status.style.color = '#c0392b'; status.textContent = 'Save failed: '+e.message; })
+  ).catch(()=>{});
+}
+function removeCategoryImage(catId){
+  if(!confirm('এই ক্যাটাগরির ছবি সরিয়ে দেবো?')) return;
+  window.fdb.ref('categoryImages/'+catId).remove().catch(e=>alert(e.message));
+}
+function uploadHeroImage(){
+  const status = document.getElementById('hero_img_status');
+  imgbbUpload(document.getElementById('hero_img_file').files[0], status).then(url=>
+    window.fdb.ref('heroImage').set(url)
+      .then(()=>{ status.style.color = '#1a7a35'; status.textContent = 'Upload হয়ে গেছে ✓'; })
+      .catch(e=>{ status.style.color = '#c0392b'; status.textContent = 'Save failed: '+e.message; })
+  ).catch(()=>{});
+}
+function removeHeroImage(){
+  if(!confirm('Hero banner-এর ছবি সরিয়ে দেবো?')) return;
+  window.fdb.ref('heroImage').remove().catch(e=>alert(e.message));
+}
+function openBanner(key){
+  const b = key!=null ? banners.find(x=>x._key===key) : null;
+  const isEdit = !!b;
+  document.getElementById('modal').innerHTML = `
+    <div class="modal-head"><h3>${isEdit?'Edit':'Add'} Banner</h3><button onclick="closeModal()">×</button></div>
+    <div class="modal-body">
+      <div class="fld"><label>Banner image (optional)</label>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <input id="bn_img" value="${esc(b?.img||'')}" placeholder="https://… (or Upload)" style="flex:1;min-width:180px">
+          <input type="file" id="bn_img_file" accept="image/*" style="display:none" onchange="uploadInto('bn_img_file','bn_img','bn_img_status')">
+          <button type="button" class="b b-ghost b-sm" onclick="document.getElementById('bn_img_file').click()">Upload</button>
+        </div>
+        <div id="bn_img_status" style="font-size:12px;margin-top:6px"></div>
+        <p style="color:var(--muted);font-size:12px;margin:6px 0 0">নিজের বানানো ব্যানার ছবি দিলে সেটাই দেখাবে (Title/Subtitle তখন দেখাবে না — শুধু ছবি + লিংক)। ছবি না দিলে নিচের লেখা দিয়ে রঙিন ব্যানার তৈরি হবে।</p>
+      </div>
+      <div class="fld"><label>Title *</label><input id="bn_title" value="${esc(b?.title||'')}" placeholder="e.g. Protein Festival"></div>
+      <div class="fld"><label>Subtitle</label><input id="bn_subtitle" value="${esc(b?.subtitle||'')}" placeholder="e.g. Whey, mass gainer & BCAA"></div>
+      <div class="fld"><label>Big text</label><input id="bn_big" value="${esc(b?.bigText||'')}" placeholder="e.g. Up to 35% OFF"></div>
+      <div class="fld"><label>Link (optional)</label><input id="bn_link" value="${esc(b?.link||'')}" placeholder="e.g. category.html?goal=muscle"></div>
+      <div class="g2">
+        <div class="fld"><label>Where to show</label><select id="bn_placement">
+          <option value="promo" ${b?.placement!=='hero'?'selected':''}>Promo row (3 banners under categories)</option>
+          <option value="hero" ${b?.placement==='hero'?'selected':''}>Hero slider (big banner at top — image required)</option>
+        </select></div>
+        <div class="fld"><label>Order</label><input id="bn_order" type="number" value="${b ? num(b.order) : banners.length}"></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="bn_active" ${!b||b.active!==false?'checked':''}> Active (show on homepage)</label>
+    </div>
+    <div class="modal-foot">
+      <button class="b b-ghost" onclick="closeModal()">Cancel</button>
+      <button class="b b-green" onclick="saveBanner(${isEdit?jsq(key):'null'})">${isEdit?'Save changes':'Add banner'}</button>
+    </div>`;
+  openModal();
+}
+function saveBanner(key){
+  const v = id => document.getElementById(id).value.trim();
+  const title = v('bn_title');
+  if(!title){ alert('Title দিতে হবে।'); return; }
+  const link = v('bn_link');
+  if(/^\s*javascript:/i.test(link)){ alert('Invalid link.'); return; }
+  const placement = v('bn_placement') === 'hero' ? 'hero' : 'promo';
+  if(placement === 'hero' && !v('bn_img')){ alert('Hero slider banner-er jonno chobi (image) lagbe — Upload korun.'); return; }
+  const old = key ? banners.find(x=>x._key===key) : null;
+  const data = {
+    title, subtitle: v('bn_subtitle'), bigText: v('bn_big'), link, img: v('bn_img'),
+    placement, theme: old?.theme || 'a', order: parseInt(v('bn_order'),10)||0,
+    active: document.getElementById('bn_active').checked
+  };
+  const ref = key ? window.fdb.ref('banners/'+key) : window.fdb.ref('banners').push();
+  ref.set(data).then(()=> closeModal()).catch(e=> alert('Save failed: '+e.message));
+}
+function toggleBannerActive(key, nextActive){
+  window.fdb.ref('banners/'+key+'/active').set(nextActive).catch(e=>alert(e.message));
+}
+function delBanner(key){
+  const b = banners.find(x=>x._key===key);
+  if(!confirm(`Delete banner "${b?.title}"?`)) return;
+  window.fdb.ref('banners/'+key).remove().catch(e=>alert('Delete failed: '+e.message));
+}
+
+/* ============================ COUPONS ============================ */
+function couponState(c){
+  if(c.active === false) return ['Off','out'];
+  if(c.expires && new Date().toISOString().slice(0,10) > c.expires) return ['Expired','out'];
+  return ['Active','in'];
+}
+function renderCoupons(){
+  const usage = {};
+  orders.filter(isLive).forEach(o=>{ if(o.coupon){ usage[o.coupon] = usage[o.coupon] || {n:0, disc:0}; usage[o.coupon].n++; usage[o.coupon].disc += num(o.discount); } });
+  document.getElementById('content').innerHTML = `
+    ${permWarn('coupons')}
+    <div class="panel">
+      <div class="panel-head"><h2>Coupons (${coupons.length})</h2>
+        <div class="panel-tools"><button class="b b-green b-sm" onclick="openCoupon()">+ Add Coupon</button></div></div>
+      ${coupons.length ? `
+      <div class="table-wrap">
+        <table><thead><tr><th>Code</th><th>Discount</th><th>Min order</th><th>Expires</th><th>Used</th><th>Status</th><th></th></tr></thead><tbody>
+          ${coupons.map(c=>{ const [st,cls] = couponState(c); const u = usage[c._key]||{n:0,disc:0}; return `<tr>
+            <td><b style="font-family:monospace;font-size:15px">${esc(c._key)}</b>${c.note?`<div class="tag-mini">${esc(c.note)}</div>`:''}</td>
+            <td><b>${c.type==='flat' ? money(c.value) : num(c.value)+'%'}</b> off</td>
+            <td>${num(c.minOrder) ? money(c.minOrder) : '—'}</td>
+            <td class="tag-mini">${esc(c.expires||'Never')}</td>
+            <td class="tag-mini">${u.n} order${u.n!==1?'s':''}${u.disc?' · '+money(u.disc):''}</td>
+            <td><button class="stock-toggle ${cls}" onclick="toggleCoupon(${jsq(c._key)})">${st}</button></td>
+            <td><div class="row-acts">
+              <button class="b b-ghost b-sm" onclick="openCoupon(${jsq(c._key)})">Edit</button>
+              <button class="b b-rose b-sm" onclick="delCoupon(${jsq(c._key)})">Delete</button>
+            </div></td>
+          </tr>`; }).join('')}
+        </tbody></table>
+      </div>
+      <div class="m-card-list">
+        ${coupons.map(c=>{ const [st,cls] = couponState(c); return `<div class="m-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+            <div><div style="font-weight:800;font-size:16px;font-family:monospace">${esc(c._key)}</div>
+              <div class="tag-mini">${c.type==='flat' ? money(c.value) : num(c.value)+'%'} off${num(c.minOrder)?' · min '+money(c.minOrder):''}${c.expires?' · until '+esc(c.expires):''}</div></div>
+            <button class="stock-toggle ${cls}" onclick="toggleCoupon(${jsq(c._key)})">${st}</button>
+          </div>
+          <div class="m-card-acts"><button class="b b-ghost b-sm" onclick="openCoupon(${jsq(c._key)})">Edit</button><button class="b b-rose b-sm" onclick="delCoupon(${jsq(c._key)})">Delete</button></div>
+        </div>`; }).join('')}
+      </div>` : `<div class="empty">No coupons yet. Create one (e.g. <b>EID20</b> — 20% off) and share it on Facebook.</div>`}
+    </div>
+    <div class="note-box">Customers type the code in the cart or at checkout. Coupons are checked live — turning one <b>Off</b> stops it immediately.
+      Built-in fallback codes in <code>app.js</code> (HEALTH10, FIT15) keep working unless you create the same code here and turn it off.</div>`;
+}
+function openCoupon(code){
+  const c = code ? coupons.find(x=>x._key===code) : null;
+  document.getElementById('modal').innerHTML = `
+    <div class="modal-head"><h3>${c?'Edit':'Add'} Coupon</h3><button onclick="closeModal()">×</button></div>
+    <div class="modal-body">
+      <div class="fld"><label>Coupon code *</label><input id="cp_code" value="${esc(c?._key||'')}" placeholder="e.g. EID20" maxlength="30" style="text-transform:uppercase;font-family:monospace" ${c?'disabled':''}>
+        <div class="hint">Letters, numbers, - or _ only. ${c?'Code can\'t be changed — delete and create a new one instead.':''}</div></div>
+      <div class="g2">
+        <div class="fld"><label>Discount type</label><select id="cp_type">
+          <option value="percent" ${c?.type!=='flat'?'selected':''}>Percent (%)</option>
+          <option value="flat" ${c?.type==='flat'?'selected':''}>Fixed amount (৳)</option>
+        </select></div>
+        <div class="fld"><label>Discount value *</label><input id="cp_value" type="number" min="1" value="${c?num(c.value):''}" placeholder="e.g. 20"></div>
+      </div>
+      <div class="g2">
+        <div class="fld"><label>Minimum order (৳)</label><input id="cp_min" type="number" min="0" value="${c?num(c.minOrder)||'':''}" placeholder="0 = no minimum"></div>
+        <div class="fld"><label>Expiry date</label><input id="cp_exp" type="date" value="${esc(c?.expires||'')}"><div class="hint">Leave empty = never expires</div></div>
+      </div>
+      <div class="fld"><label>Internal note</label><input id="cp_note" value="${esc(c?.note||'')}" placeholder="e.g. Eid campaign on Facebook" maxlength="100"></div>
+      <label class="chk"><input type="checkbox" id="cp_active" ${!c || c.active!==false ? 'checked':''}> Active</label>
+    </div>
+    <div class="modal-foot"><button class="b b-ghost" onclick="closeModal()">Cancel</button><button class="b b-green" onclick="saveCoupon(${c?jsq(c._key):'null'})">${c?'Save changes':'Create coupon'}</button></div>`;
+  openModal();
+}
+function saveCoupon(existing){
+  const code = existing || document.getElementById('cp_code').value.trim().toUpperCase();
+  const type = document.getElementById('cp_type').value;
+  const value = num(document.getElementById('cp_value').value);
+  if(!/^[A-Z0-9_-]{2,30}$/.test(code)){ alert('Code must be 2–30 letters/numbers (- and _ allowed).'); return; }
+  if(!(value > 0) || (type==='percent' && value > 90)){ alert(type==='percent' ? 'Percent must be between 1 and 90.' : 'Enter a discount amount.'); return; }
+  if(!existing && coupons.some(c=>c._key===code)){ alert('This code already exists.'); return; }
+  const prev = existing ? coupons.find(c=>c._key===existing) : null;
+  const data = {
+    type, value, minOrder: num(document.getElementById('cp_min').value),
+    expires: document.getElementById('cp_exp').value || '',
+    note: document.getElementById('cp_note').value.trim(),
+    active: document.getElementById('cp_active').checked,
+    createdAt: prev?.createdAt || Date.now()
+  };
+  window.fdb.ref('coupons/'+code).set(data).then(()=>{ closeModal(); atoast('Coupon saved ✓'); })
+    .catch(e=> alert('Save failed: '+e.message + (e.code==='PERMISSION_DENIED' ? '\n\nনতুন firebase-rules.json Publish করুন।' : '')));
+}
+function toggleCoupon(code){
+  const c = coupons.find(x=>x._key===code); if(!c) return;
+  window.fdb.ref('coupons/'+code+'/active').set(c.active===false).catch(e=>alert(e.message));
+}
+function delCoupon(code){
+  if(!confirm(`Delete coupon ${code}?`)) return;
+  window.fdb.ref('coupons/'+code).remove().catch(e=>alert(e.message));
+}
+
+/* ============================ CUSTOMERS (orders theke) + SUBSCRIBERS ============================ */
+let custSearch = '';
+function customerList(){
+  const map = {};
+  orders.forEach(o=>{
+    const ph = normPhone(o.customer?.phone); if(!ph) return;
+    const c = map[ph] = map[ph] || { phone:ph, name:'', email:'', district:'', orders:0, spent:0, last:'' };
+    c.orders++;
+    if(isLive(o)) c.spent += num(o.total);
+    if(!c.last || new Date(o.placedAt) > new Date(c.last)){
+      c.last = o.placedAt; c.name = o.customer?.name || c.name; c.district = o.customer?.district || c.district; c.email = o.customer?.email || c.email;
+    }
+  });
+  return Object.values(map).sort((a,b)=> b.spent - a.spent);
+}
+function renderCustomers(){
+  const all = customerList();
+  const q = custSearch.toLowerCase();
+  const list = q ? all.filter(c=> (c.name+' '+c.phone+' '+c.district+' '+c.email).toLowerCase().includes(q)) : all;
+  const repeat = all.filter(c=>c.orders>1).length;
+  document.getElementById('content').innerHTML = `
+    <div class="stats">
+      <div class="stat"><div class="lbl">Customers</div><div class="val">${all.length}</div></div>
+      <div class="stat green"><div class="lbl">Repeat customers</div><div class="val">${repeat}</div><div class="sub">${all.length ? Math.round(repeat/all.length*100) : 0}% came back</div></div>
+      <div class="stat"><div class="lbl">Newsletter subscribers</div><div class="val">${subscribers.length}</div></div>
+      <div class="stat"><div class="lbl">Avg. spend / customer</div><div class="val">${money(all.length ? Math.round(all.reduce((s,c)=>s+c.spent,0)/all.length) : 0)}</div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Customers (${list.length})</h2>
+        <div class="panel-tools">
+          <input placeholder="Search name, phone, district…" value="${esc(custSearch)}" oninput="custSearch=this.value;renderCustomers();const i=document.getElementById('custSearchBox');i.focus();i.setSelectionRange(i.value.length,i.value.length)" id="custSearchBox">
+          <button class="b b-ghost b-sm" onclick="exportCustomers()">Export CSV</button>
+        </div></div>
+      ${list.length ? `
+      <div class="table-wrap">
+        <table><thead><tr><th>Customer</th><th>Phone</th><th>District</th><th>Orders</th><th>Total spent</th><th>Last order</th><th></th></tr></thead><tbody>
+          ${list.slice(0,300).map(c=>`<tr>
+            <td><b>${esc(c.name||'-')}</b>${c.email?`<div class="tag-mini">${esc(c.email)}</div>`:''}</td>
+            <td><a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></td>
+            <td class="tag-mini">${esc(c.district||'-')}</td>
+            <td>${c.orders}${c.orders>1?' <span class="pill goal">repeat</span>':''}</td>
+            <td><b>${money(c.spent)}</b></td>
+            <td class="tag-mini">${fmtDate(c.last)}</td>
+            <td><button class="b b-ghost b-sm" onclick="orderSearch=${jsq(c.phone)};orderFilter='all';go('orders')">Orders</button></td>
+          </tr>`).join('')}
+        </tbody></table>
+      </div>
+      <div class="m-card-list">
+        ${list.slice(0,300).map(c=>`<div class="m-card" onclick="orderSearch=${jsq(c.phone)};orderFilter='all';go('orders')">
+          <div style="display:flex;justify-content:space-between;gap:10px">
+            <div><b>${esc(c.name||'-')}</b><div class="tag-mini">${esc(c.phone)} · ${esc(c.district||'')}</div></div>
+            <div style="text-align:right"><b>${money(c.spent)}</b><div class="tag-mini">${c.orders} order${c.orders!==1?'s':''}</div></div>
+          </div></div>`).join('')}
+      </div>` : `<div class="empty">No customers yet.</div>`}
+    </div>
+
+    ${permWarn('subscribers')}
+    <div class="panel">
+      <div class="panel-head"><h2>Newsletter subscribers (${subscribers.length})</h2>
+        <div class="panel-tools"><button class="b b-ghost b-sm" onclick="exportSubscribers()">Export CSV</button></div></div>
+      ${subscribers.length ? `<div class="table-wrap"><table><thead><tr><th>Email</th><th>Subscribed</th><th></th></tr></thead><tbody>
+        ${subscribers.map(s=>`<tr><td>${esc(s.email)}</td><td class="tag-mini">${fmtDate(s.ts)}</td><td><button class="b b-rose b-sm" onclick="delSubscriber(${jsq(s._key)})">✕</button></td></tr>`).join('')}
+      </tbody></table></div>
+      <div class="m-card-list">${subscribers.map(s=>`<div class="m-card" style="display:flex;justify-content:space-between;align-items:center"><div>${esc(s.email)}<div class="tag-mini">${fmtDate(s.ts)}</div></div><button class="b b-rose b-sm" onclick="delSubscriber(${jsq(s._key)})">✕</button></div>`).join('')}</div>`
+      : `<div class="empty">No subscribers yet — the homepage newsletter form saves emails here.</div>`}
+    </div>`;
+}
+function delSubscriber(key){ if(confirm('Remove this subscriber?')) window.fdb.ref('subscribers/'+key).remove().catch(e=>alert(e.message)); }
+
+/* ============================ REVIEWS (moderation) ============================ */
+function loadAllReviews(){
+  reviewsFlat = null; if(curTab==='reviews') renderReviews();
+  window.fdb.ref('reviews').once('value').then(snap=>{
+    const val = snap.val() || {};
+    reviewsFlat = [];
+    Object.entries(val).forEach(([pid, list])=> Object.entries(list||{}).forEach(([rid, r])=>{
+      if(r) reviewsFlat.push({ pid, rid, ...r });
+    }));
+    reviewsFlat.sort((a,b)=> num(b.ts)-num(a.ts));
+    if(curTab==='reviews') renderReviews();
+  }).catch(e=>{ reviewsFlat = []; alert('Could not load reviews: '+e.message); });
+}
+function renderReviews(){
+  const list = reviewsFlat || [];
+  const avg = list.length ? (list.reduce((s,r)=>s+num(r.rating),0)/list.length).toFixed(1) : '—';
+  document.getElementById('content').innerHTML = `
+    <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+      <div class="stat"><div class="lbl">Total reviews</div><div class="val">${reviewsFlat===null?'…':list.length}</div></div>
+      <div class="stat amber"><div class="lbl">Average rating</div><div class="val">${avg}</div></div>
+      <div class="stat rose"><div class="lbl">Low ratings (1–2★)</div><div class="val">${list.filter(r=>num(r.rating)<=2).length}</div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Product reviews</h2><div class="panel-tools"><button class="b b-ghost b-sm" onclick="loadAllReviews()">Refresh</button></div></div>
+      ${reviewsFlat===null ? `<div class="empty">Loading reviews…</div>` : list.length ? list.map(r=>{
+        const p = products.find(x=>String(x.id)===String(r.pid));
+        const n = Math.max(0, Math.min(5, Math.round(num(r.rating))));
+        return `<div class="rv-adm">
+          <div style="flex:1;min-width:0">
+            <div><b>${esc(r.name||'Anonymous')}</b> <span class="stars">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span> <span class="tag-mini">· ${fmtDate(r.ts)}</span></div>
+            <div class="tag-mini">on <a href="product.html?id=${encodeURIComponent(r.pid)}" target="_blank" style="text-decoration:underline">${esc(p ? p.name : 'Product #'+r.pid)}</a></div>
+            <p>${esc(r.text||'')}</p>
+          </div>
+          <button class="b b-rose b-sm" onclick="delReview(${jsq(r.pid)},${jsq(r.rid)})">Delete</button>
+        </div>`; }).join('') : `<div class="empty">No reviews yet.</div>`}
+    </div>
+    <div class="note-box">Customers' reviews appear on the product page instantly. Delete spam or abusive reviews here.</div>`;
+}
+function delReview(pid, rid){
+  if(!confirm('Delete this review?')) return;
+  window.fdb.ref('reviews/'+pid+'/'+rid).remove()
+    .then(()=>{ reviewsFlat = (reviewsFlat||[]).filter(r=>!(r.pid===pid && r.rid===rid)); renderReviews(); })
+    .catch(e=>alert(e.message));
+}
+
+/* ============================ MESSAGES (contact form) ============================ */
+let msgFilter = 'all';
+function renderMessages(){
+  const unread = messages.filter(m=>!m.read).length;
+  const list = msgFilter === 'unread' ? messages.filter(m=>!m.read) : messages;
+  document.getElementById('content').innerHTML = `
+    ${permWarn('messages')}
+    <div class="panel">
+      <div class="panel-head"><h2>Messages (${messages.length}${unread ? ` · <span style="color:var(--rose)">${unread} unread</span>` : ''})</h2>
+        <div class="panel-tools">
+          <select onchange="msgFilter=this.value;renderMessages()"><option value="all">All messages</option><option value="unread" ${msgFilter==='unread'?'selected':''}>Unread only</option></select>
+          ${unread ? `<button class="b b-ghost b-sm" onclick="markAllRead()">Mark all read</button>` : ''}
+        </div></div>
+      ${list.length ? list.map(m=>{
+        const ph = normPhone(m.phone);
+        return `<div class="rv-adm" style="${m.read?'':'background:var(--leaf-ll)'}">
+          <div style="flex:1;min-width:0">
+            <div>${m.read ? '' : '<span class="pill" style="background:var(--rose);color:#fff;margin-right:6px">NEW</span>'}<b>${esc(m.name)}</b> <span class="tag-mini">· ${esc(m.phone)}${m.email?' · '+esc(m.email):''} · ${fmtDate(m.ts)}</span></div>
+            <div class="tag-mini" style="margin-top:2px"><b>${esc(m.subject||'Message')}</b></div>
+            <p style="white-space:pre-wrap">${esc(m.message)}</p>
+            <div class="od-acts">
+              <a class="b b-ghost b-sm" href="tel:${esc(ph)}">📞 Call</a>
+              <a class="b b-ghost b-sm" target="_blank" rel="noopener" href="https://wa.me/88${encodeURIComponent(ph)}?text=${encodeURIComponent('Hi '+(m.name||'')+', this is '+(storeSettings.brand||'My Health')+' replying to your message: ')}">WhatsApp</a>
+              ${m.email ? `<a class="b b-ghost b-sm" href="mailto:${esc(m.email)}?subject=${encodeURIComponent('Re: '+(m.subject||'Your message'))}">✉ Email</a>` : ''}
+              <button class="b b-ghost b-sm" onclick="setMsgRead(${jsq(m._key)}, ${!m.read})">${m.read ? 'Mark unread' : '✓ Mark read'}</button>
+            </div>
+          </div>
+          <button class="b b-rose b-sm" onclick="delMessage(${jsq(m._key)})">Delete</button>
+        </div>`; }).join('') : `<div class="empty">${msgFilter==='unread' ? 'No unread messages 🎉' : 'No messages yet — the Contact page form sends messages here.'}</div>`}
+    </div>`;
+}
+function setMsgRead(key, read){ window.fdb.ref('messages/'+key+'/read').set(read).catch(e=>alert(e.message)); }
+function markAllRead(){
+  const upd = {}; messages.filter(m=>!m.read).forEach(m=>{ upd['messages/'+m._key+'/read'] = true; });
+  window.fdb.ref().update(upd).catch(e=>alert(e.message));
+}
+function delMessage(key){ if(confirm('Delete this message?')) window.fdb.ref('messages/'+key).remove().catch(e=>alert(e.message)); }
+
+
+/* ============================ BACK-IN-STOCK REQUESTS ============================
+   Customer out-of-stock product page-e number dey → stockAlerts/{productId}/{key}
+   Restock korar por WhatsApp e janan, tarpor Clear. */
+function stockAlertsHTML(){
+  const rows = Object.entries(stockAlerts||{}).map(([pid, v])=>({
+    pid: Number(pid), p: products.find(x=>x.id===Number(pid)),
+    list: Object.values(v||{}).filter(a=>a && a.phone).sort((a,b)=>num(b.ts)-num(a.ts))
+  })).filter(r=>r.list.length).sort((a,b)=> (b.p && inStockP(b.p)) - (a.p && inStockP(a.p)) || b.list.length - a.list.length);
+  if(!rows.length) return '';
+  const total = rows.reduce((s,r)=>s+r.list.length, 0);
+  const site = (storeSettings.siteUrl||'').replace(/\/$/,'');
+  return `<div class="panel">
+    <div class="panel-head"><h2>Back-in-stock requests (${total})</h2>
+      <span class="tag-mini">Customers asked to be told when these are back. Restock → tap a number to send WhatsApp → Clear.</span></div>
+    ${rows.map(r=>{
+      const name = r.p ? r.p.name : 'Product #'+r.pid, back = r.p && inStockP(r.p);
+      const msg = `Good news! "${name}" is back in stock at ${storeSettings.brand||'My Health'}. Order now: ${site}/product.html?id=${r.pid}`;
+      return `<div class="sa-row">
+        <div class="sa-prod">${r.p ? thumb(r.p) : ''}<div><b>${esc(name)}</b>
+          <div class="tag-mini">${r.list.length} request${r.list.length>1?'s':''} · ${back ? '<b style="color:var(--ok)">● Back in stock — notify now</b>' : '<span style="color:var(--rose)">● Still out of stock</span>'}</div></div></div>
+        <div class="sa-phones">${r.list.map(a=>`<a class="b b-ghost b-sm" target="_blank" rel="noopener" title="${esc(fmtDate(a.ts))}"
+          href="https://wa.me/88${encodeURIComponent(a.phone)}?text=${encodeURIComponent(msg)}">${esc(a.phone)}</a>`).join('')}</div>
+        <button class="b b-ghost b-sm" onclick="clearStockAlerts(${r.pid})">Clear</button>
+      </div>`; }).join('')}
+  </div>`;
+}
+function clearStockAlerts(pid){
+  if(!confirm('Remove all requests for this product? (Do this after you have messaged them.)')) return;
+  window.fdb.ref('stockAlerts/'+pid).remove().catch(e=>alert(e.message));
+}
+/* ============================ BLOG ============================ */
+function renderBlog(){
+  document.getElementById('content').innerHTML = `
+    ${permWarn('posts')}
+    <div class="panel">
+      <div class="panel-head"><h2>Blog posts (${posts.length})</h2>
+        <div class="panel-tools"><a class="b b-ghost b-sm" href="blog.html" target="_blank">View blog →</a><button class="b b-green b-sm" onclick="openPost()">+ New post</button></div></div>
+      ${posts.length ? `<div class="table-wrap"><table><thead><tr><th>Post</th><th>Status</th><th>Date</th><th></th></tr></thead><tbody>
+        ${posts.map(p=>`<tr>
+          <td><div style="display:flex;gap:11px;align-items:center">${p.cover?`<img class="t-img" src="${esc(p.cover)}" alt="">`:'<div class="t-emoji">✎</div>'}<div><b>${esc(p.title)}</b><div class="tag-mini">${esc(p.tag||'')}</div></div></div></td>
+          <td><button class="stock-toggle ${p.published!==false?'in':'out'}" onclick="togglePost(${jsq(p._key)})">${p.published!==false?'Published':'Draft'}</button></td>
+          <td class="tag-mini">${fmtDate(p.ts)}</td>
+          <td><div class="row-acts"><a class="b b-ghost b-sm" href="blog.html?id=${encodeURIComponent(p._key)}" target="_blank">View</a><button class="b b-ghost b-sm" onclick="openPost(${jsq(p._key)})">Edit</button><button class="b b-rose b-sm" onclick="delPost(${jsq(p._key)})">Delete</button></div></td>
+        </tr>`).join('')}
+      </tbody></table></div>
+      <div class="m-card-list">${posts.map(p=>`<div class="m-card"><b>${esc(p.title)}</b><div class="tag-mini">${p.published!==false?'Published':'Draft'} · ${fmtDate(p.ts)}</div>
+        <div class="m-card-acts"><button class="b b-ghost b-sm" onclick="openPost(${jsq(p._key)})">Edit</button><button class="b b-rose b-sm" onclick="delPost(${jsq(p._key)})">Delete</button></div></div>`).join('')}</div>`
+      : `<div class="empty">No posts yet. Health tips & product guides bring free visitors from Google — write your first post!</div>`}
+    </div>
+    <div class="note-box">Formatting tips: blank line = new paragraph · <code>## Heading</code> · <code>**bold**</code> · lines starting with <code>- </code> become a list · <code>[link text](https://...)</code>. Products whose name matches the post title/tag are shown under the post automatically.</div>`;
+}
+function openPost(key){
+  const p = key ? posts.find(x=>x._key===key) : null;
+  document.getElementById('modal').innerHTML = `
+    <div class="modal-head"><h3>${p?'Edit':'New'} blog post</h3><button onclick="closeModal()">×</button></div>
+    <div class="modal-body">
+      <div class="fld"><label>Title *</label><input id="bp_title" value="${esc(p?.title||'')}" placeholder="e.g. 5 vitamins that help with hair fall" maxlength="140"></div>
+      <div class="g2">
+        <div class="fld"><label>Tag / topic</label><input id="bp_tag" value="${esc(p?.tag||'')}" placeholder="e.g. Hair care" maxlength="30"></div>
+        <div class="fld"><label>Status</label><select id="bp_pub"><option value="1" ${p?.published!==false?'selected':''}>Published</option><option value="0" ${p?.published===false?'selected':''}>Draft (hidden)</option></select></div>
+      </div>
+      <div class="fld"><label>Cover image</label>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <input id="bp_cover" value="${esc(p?.cover||'')}" placeholder="https://… (or Upload)" style="flex:1;min-width:180px">
+          <input type="file" id="bp_cover_file" accept="image/*" style="display:none" onchange="uploadInto('bp_cover_file','bp_cover','bp_cover_status')">
+          <button type="button" class="b b-ghost b-sm" onclick="document.getElementById('bp_cover_file').click()">Upload</button>
+        </div><div id="bp_cover_status" style="font-size:12px;margin-top:6px"></div></div>
+      <div class="fld"><label>Short summary (shown on the blog list)</label><textarea id="bp_ex" style="min-height:52px" maxlength="300">${esc(p?.excerpt||'')}</textarea></div>
+      <div class="fld"><label>Article *</label><textarea id="bp_body" style="min-height:260px" placeholder="## Why hair falls&#10;&#10;Write your article here…">${esc(p?.body||'')}</textarea></div>
+    </div>
+    <div class="modal-foot"><button class="b b-ghost" onclick="closeModal()">Cancel</button><button class="b b-green" onclick="savePost(${p?jsq(p._key):'null'})">${p?'Save changes':'Publish post'}</button></div>`;
+  openModal();
+}
+function savePost(key){
+  const v = id => document.getElementById(id).value.trim();
+  const title = v('bp_title'), body = v('bp_body');
+  if(!title || body.length < 30){ alert('Title আর অন্তত কয়েক লাইনের লেখা দিন।'); return; }
+  const old = key ? posts.find(x=>x._key===key) : null;
+  const data = { title: title.slice(0,140), tag: v('bp_tag').slice(0,30), cover: v('bp_cover'), excerpt: v('bp_ex').slice(0,300),
+    body: body.slice(0,30000), published: v('bp_pub') === '1', ts: old?.ts || Date.now(), updatedAt: Date.now() };
+  const ref = key ? window.fdb.ref('posts/'+key) : window.fdb.ref('posts').push();
+  ref.set(data).then(()=>{ closeModal(); atoast(data.published ? 'Post published ✓' : 'Draft saved ✓'); })
+    .catch(e=> alert('Save failed: '+e.message + (e.code==='PERMISSION_DENIED' ? '\n\nনতুন firebase-rules.json Publish করুন।' : '')));
+}
+function togglePost(key){ const p = posts.find(x=>x._key===key); if(p) window.fdb.ref('posts/'+key+'/published').set(p.published===false).catch(e=>alert(e.message)); }
+function delPost(key){ if(confirm('Delete this post permanently?')) window.fdb.ref('posts/'+key).remove().catch(e=>alert(e.message)); }
+
+/* ============================ NOTIFICATIONS (header bell) ============================ */
+function noticesPanelHTML(){
+  return `
+    ${permWarn('notices')}
+    <div class="panel" style="margin-top:20px">
+      <div class="panel-head"><h2>🔔 Notifications (${notices.length})</h2>
+        <div class="panel-tools"><button class="b b-green b-sm" onclick="openNotice()">+ New notification</button></div></div>
+      <p class="sec-note">ওয়েবসাইটের উপরের 🔔 bell-এ দেখাবে (নতুন হলে লাল সংখ্যা)। অফার, নতুন প্রোডাক্ট, ছুটির নোটিশ ইত্যাদির জন্য।</p>
+      <div style="padding:12px 18px 16px">
+        ${notices.length ? notices.map(n=>`
+          <div class="courier-card">
+            <div class="cc-info"><div class="cc-name">${esc(n.title)}</div><div class="cc-phone">${esc(n.text||'')}${n.link?' · '+esc(n.link):''} · ${fmtDate(n.ts)}</div></div>
+            <div class="cc-acts">
+              <button class="stock-toggle ${n.active!==false?'in':'out'}" onclick="toggleNotice(${jsq(n._key)})">${n.active!==false?'Showing':'Hidden'}</button>
+              <button class="b b-ghost b-sm" onclick="openNotice(${jsq(n._key)})">Edit</button>
+              <button class="b b-rose b-sm" onclick="delNotice(${jsq(n._key)})">✕</button>
+            </div>
+          </div>`).join('') : '<div class="empty" style="padding:16px">No notifications yet.</div>'}
+      </div>
+    </div>`;
+}
+function openNotice(key){
+  const n = key ? notices.find(x=>x._key===key) : null;
+  document.getElementById('modal').innerHTML = `
+    <div class="modal-head"><h3>${n?'Edit':'New'} notification</h3><button onclick="closeModal()">×</button></div>
+    <div class="modal-body">
+      <div class="fld"><label>Title *</label><input id="nt_title" value="${esc(n?.title||'')}" placeholder="e.g. 🎉 Eid sale — 20% off" maxlength="80"></div>
+      <div class="fld"><label>Details</label><input id="nt_text" value="${esc(n?.text||'')}" placeholder="e.g. Use code EID20 on all supplements" maxlength="160"></div>
+      <div class="fld"><label>Link (optional)</label><input id="nt_link" value="${esc(n?.link||'')}" placeholder="e.g. category.html?goal=all&tag=flash"><div class="hint">Page name (…html) or full https:// link.</div></div>
+      ${n ? '' : `<label class="chk"><input type="checkbox" id="nt_fresh" checked> Show as new (red badge) to everyone</label>`}
+    </div>
+    <div class="modal-foot"><button class="b b-ghost" onclick="closeModal()">Cancel</button><button class="b b-green" onclick="saveNotice(${n?jsq(n._key):'null'})">Save</button></div>`;
+  openModal();
+}
+function saveNotice(key){
+  const v = id => document.getElementById(id).value.trim();
+  const title = v('nt_title'); if(!title){ alert('Title দিন।'); return; }
+  const link = v('nt_link');
+  if(link && !/^(https?:\/\/|[a-z0-9_-]+\.html)/i.test(link)){ alert('Link must be a page like "category.html?..." or start with https://'); return; }
+  const old = key ? notices.find(x=>x._key===key) : null;
+  const data = { title, text: v('nt_text'), link, active: old ? old.active !== false : true, ts: old ? old.ts : Date.now() };
+  const ref = key ? window.fdb.ref('notices/'+key) : window.fdb.ref('notices').push();
+  ref.set(data).then(()=>{ closeModal(); atoast('Notification saved ✓'); }).catch(e=>alert('Save failed: '+e.message));
+}
+function toggleNotice(key){ const n = notices.find(x=>x._key===key); if(n) window.fdb.ref('notices/'+key+'/active').set(n.active===false).catch(e=>alert(e.message)); }
+function delNotice(key){ if(confirm('Delete this notification?')) window.fdb.ref('notices/'+key).remove().catch(e=>alert(e.message)); }
+
+/* ============================ AI ASSISTANT ============================
+   Firebase 'aiConfig' (website pore) + 'aiLogs' (customer-er prosno, naam/phone chara).
+   Mode 'basic' = free keyword matcher, 'ai' = Cloudflare Worker -> Claude API. */
+function renderAI(){
+  const c = aiCfg;
+  const dayAgo = Date.now() - 864e5, weekAgo = Date.now() - 7*864e5;
+  const today = aiLogs.filter(l=>num(l.ts) >= dayAgo).length;
+  const week = aiLogs.filter(l=>num(l.ts) >= weekAgo);
+  const aiCount = week.filter(l=>l.mode==='ai').length;
+  const fallbackCount = week.filter(l=>l.mode==='basic-fallback').length;
+  const sugg = {};
+  aiLogs.forEach(l=> String(l.products||'').split(',').filter(Boolean).forEach(id=>{ sugg[id] = (sugg[id]||0)+1; }));
+  const topSugg = Object.entries(sugg).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const pname = id => products.find(p=>String(p.id)===String(id))?.name || ('#'+id);
+  const modeLabel = m => ({ai:'AI', basic:'Basic', 'basic-fallback':'Basic (AI failed)'})[m] || esc(m||'-');
+  const sel = (id, opts, v) => `<select id="${id}">${opts.map(([val,l])=>`<option value="${esc(val)}" ${String(v)===String(val)?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
+  const f = (id, label, ph, hint) => `<div class="fld"><label for="ai_${id}">${label}</label><input id="ai_${id}" value="${esc(c[id]??'')}" placeholder="${esc(ph||'')}">${hint?`<div class="hint">${hint}</div>`:''}</div>`;
+
+  document.getElementById('content').innerHTML = `
+    ${permWarn('aiConfig')}
+    <div class="stats">
+      <div class="stat"><div class="lbl">Questions (24h)</div><div class="val">${today}</div></div>
+      <div class="stat"><div class="lbl">Questions (7 days)</div><div class="val">${week.length}</div></div>
+      <div class="stat ${c.mode==='ai'?'green':''}"><div class="lbl">Mode</div><div class="val" style="font-size:20px">${c.enabled===false ? 'Off' : c.mode==='ai' ? 'AI (Claude)' : 'Basic'}</div>
+        <div class="sub">${c.mode==='ai' ? `${aiCount} AI answers this week${fallbackCount?` · <span style="color:var(--rose)">${fallbackCount} fell back</span>`:''}` : 'free keyword matching'}</div></div>
+      <div class="stat"><div class="lbl">Most suggested</div><div class="val" style="font-size:15px;line-height:1.3">${topSugg.length ? esc(pname(topSugg[0][0])).slice(0,48) : '—'}</div><div class="sub">${topSugg.length ? topSugg[0][1]+(topSugg[0][1]===1?' time':' times') : ''}</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>Assistant settings</h2><a class="b b-ghost b-sm" href="index.html#aiSection" target="_blank">Open on store →</a></div>
+      <div style="padding:20px">
+        <div class="form-sec">Status</div>
+        <div style="display:flex;gap:22px;flex-wrap:wrap;margin-bottom:14px">
+          <label class="chk"><input type="checkbox" id="ai_enabled" ${c.enabled!==false?'checked':''}> Show AI assistant on the website</label>
+          <label class="chk"><input type="checkbox" id="ai_floatingButton" ${c.floatingButton!==false?'checked':''}> Floating "Ask AI" button on other pages</label>
+        </div>
+
+        <div class="form-sec">Brain</div>
+        <div class="g2">
+          <div class="fld"><label for="ai_mode">Answer mode</label>${sel('ai_mode', [['basic','Basic — free, built-in keyword matching'],['ai','AI — real Claude AI (needs Cloudflare Worker)']], c.mode)}
+            <div class="hint">Basic works now with no setup. AI understands any wording, Bangla/Banglish/English, and follow-up questions.</div></div>
+          <div class="fld"><label for="ai_model">AI model</label>${sel('ai_model', AI_MODELS, AI_LEGACY_MODELS[c.model] || c.model)}
+            <div class="hint">Used only in AI mode. Cost is per question from your Anthropic account.</div></div>
+        </div>
+        <div class="fld"><label for="ai_workerUrl">Cloudflare Worker URL</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input id="ai_workerUrl" value="${esc(c.workerUrl||'')}" placeholder="https://myhealth-ai.yourname.workers.dev" style="flex:1;min-width:220px">
+            <button type="button" class="b b-ghost b-sm" onclick="aiTestConnection()">Test connection</button>
+          </div>
+          <div class="hint">Setup steps: SETUP-GUIDE.md section 7 (file <code>ai-worker.js</code>). If the AI ever fails, the website automatically answers in Basic mode.</div>
+          <div id="aiTestMsg" style="font-size:13px;margin-top:6px"></div>
+        </div>
+        <div class="g2">
+          <div class="fld"><label for="ai_maxProducts">Products per answer</label>${sel('ai_maxProducts', [2,3,4,5,6].map(n=>[n, n+' products']), c.maxProducts)}</div>
+          ${f('assistantName','Assistant name','Health Assistant')}
+        </div>
+        <div class="fld"><label for="ai_instructions">Extra instructions for the AI <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+          <textarea id="ai_instructions" placeholder="e.g. Always mention our Eid offer: 15% off with code EID15. Prefer local brands when possible. Reply in Bangla if the customer writes Banglish.">${esc(c.instructions||'')}</textarea>
+          <div class="hint">AI mode only. Write it like you'd brief a new shop assistant.</div></div>
+
+        <div class="form-sec">Text on the website</div>
+        ${f('title','Section title','Tell us your problem — get the right products','The part after " — " is highlighted.')}
+        <div class="fld"><label for="ai_subtitle">Section subtitle</label><textarea id="ai_subtitle" style="min-height:52px">${esc(c.subtitle||'')}</textarea></div>
+        <div class="fld"><label for="ai_welcome">Welcome message (first chat bubble)</label><textarea id="ai_welcome" style="min-height:52px">${esc(c.welcome||'')}</textarea></div>
+        ${f('placeholder','Input placeholder','Describe your problem…')}
+        <div class="fld"><label for="ai_chips">Quick problem buttons <span style="font-weight:400;color:var(--muted)">(one per line, max 8)</span></label>
+          <textarea id="ai_chips" style="min-height:96px">${esc((c.chips||[]).join('\n'))}</textarea></div>
+        ${f('disclaimer','Disclaimer (small text under the chat)','Suggestions are not medical advice…')}
+
+        <div id="aiSaveMsg" style="display:none;font-size:13px;margin:6px 0 12px"></div>
+        <button class="b b-green" id="aiSaveBtn" onclick="saveAISettings()">Save AI settings</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>Try it — ask a test question</h2></div>
+      <div style="padding:16px 20px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input id="aiTestQ" value="amar chul onek pore, ki khabo?" style="flex:1;min-width:220px;height:40px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font-family:inherit;font-size:14px">
+          <button class="b b-green b-sm" onclick="aiTestQuestion()">Ask the AI</button>
+        </div>
+        <div class="hint" style="font-size:12px;color:var(--muted);margin-top:6px">Sends one real question to your Worker (uses a little API credit). For Basic mode, just try the chat on the homepage.</div>
+        <div id="aiTestOut" style="margin-top:12px;font-size:14px"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>Problem → product rules (${(c.rules||[]).length})</h2>
+        <div class="panel-tools"><button class="b b-green b-sm" onclick="openAIRule()">+ Add rule</button></div></div>
+      <p class="sec-note">নির্দিষ্ট সমস্যার কথা বললে কোন প্রোডাক্টগুলো আগে দেখাবে, তা এখানে ঠিক করুন। যেমন keyword: <i>chul pore, hair fall, চুল পড়া</i> → আপনার পছন্দের ৩টা প্রোডাক্ট। Basic ও AI দুই মোডেই কাজ করে।</p>
+      <div style="padding:12px 18px 16px">
+        ${(c.rules||[]).length ? c.rules.map((r,i)=>`
+          <div class="cat-card">
+            <div class="cat-card-head">
+              <h3 style="font-size:14.5px">${esc(r.keywords)}</h3>
+              <div class="row-acts">
+                <button class="b b-ghost b-sm" onclick="openAIRule(${i})">Edit</button>
+                <button class="b b-rose b-sm" onclick="delAIRule(${i})">Delete</button>
+              </div>
+            </div>
+            ${r.note ? `<div class="tag-mini" style="margin-top:6px">💡 ${esc(r.note)}</div>` : ''}
+            <div class="sub-chips">${(r.products||[]).map(id=>`<span class="sub-chip" style="padding-right:12px">${esc(pname(id))}</span>`).join('') || '<span class="tag-mini">No products</span>'}</div>
+          </div>`).join('') : `<div class="empty" style="padding:20px">No rules yet — the assistant picks products automatically from categories and descriptions.</div>`}
+      </div>
+    </div>
+
+    ${permWarn('aiLogs')}
+    <div class="panel">
+      <div class="panel-head"><h2>What customers are asking (${aiLogs.length})</h2>
+        <div class="panel-tools">
+          <button class="b b-ghost b-sm" onclick="exportAILogs()">Export CSV</button>
+          ${aiLogs.length ? `<button class="b b-rose b-sm" onclick="clearAILogs()">Clear all</button>` : ''}
+        </div></div>
+      ${topSugg.length ? `<p class="sec-note"><b>Most suggested:</b> ${topSugg.map(([id,n])=>`${esc(pname(id))} (${n})`).join(' · ')}</p>` : ''}
+      ${aiLogs.length ? `
+      <div class="table-wrap"><table><thead><tr><th>When</th><th>Question</th><th>Mode</th><th>Suggested</th></tr></thead><tbody>
+        ${aiLogs.slice(0,150).map(l=>`<tr>
+          <td class="tag-mini" style="white-space:nowrap">${fmtDate(l.ts)}</td>
+          <td style="max-width:380px">${esc(l.q)}</td>
+          <td class="tag-mini">${modeLabel(l.mode)}</td>
+          <td class="tag-mini" style="max-width:280px">${String(l.products||'').split(',').filter(Boolean).map(id=>esc(pname(id))).join(', ') || '—'}</td>
+        </tr>`).join('')}
+      </tbody></table></div>
+      <div class="m-card-list">${aiLogs.slice(0,150).map(l=>`<div class="m-card"><div style="font-weight:600">${esc(l.q)}</div>
+        <div class="tag-mini" style="margin-top:4px">${fmtDate(l.ts)} · ${modeLabel(l.mode)}</div></div>`).join('')}</div>`
+      : `<div class="empty">No questions yet. When customers use the assistant, their questions appear here (without names or phone numbers) — great for knowing what to stock.</div>`}
+    </div>`;
+}
+async function saveAISettings(){
+  const v = id => (document.getElementById('ai_'+id)?.value || '').trim();
+  const msg = document.getElementById('aiSaveMsg');
+  const show = (t,ok)=>{ msg.style.display='block'; msg.style.color=ok?'#1a7a35':'#c0392b'; msg.textContent=t; };
+  const workerUrl = v('workerUrl').replace(/\/+$/,'');
+  const mode = v('mode');
+  if(workerUrl && !/^https:\/\/[^\s/]+\.[^\s]+$/i.test(workerUrl)){ show('Worker URL must start with https://', false); return; }
+  if(mode==='ai' && !workerUrl){ show('AI mode needs the Cloudflare Worker URL (or choose Basic mode).', false); return; }
+  const data = {
+    enabled: document.getElementById('ai_enabled').checked,
+    floatingButton: document.getElementById('ai_floatingButton').checked,
+    mode: mode==='ai' ? 'ai' : 'basic',
+    model: AI_MODELS.some(m=>m[0]===v('model')) ? v('model') : AI_DEFAULTS.model,
+    workerUrl,
+    maxProducts: Math.max(2, Math.min(6, num(v('maxProducts'))||4)),
+    assistantName: v('assistantName').slice(0,40),
+    instructions: v('instructions').slice(0,3000),
+    title: v('title').slice(0,120),
+    subtitle: v('subtitle').slice(0,300),
+    welcome: v('welcome').slice(0,400),
+    placeholder: v('placeholder').slice(0,100),
+    disclaimer: v('disclaimer').slice(0,300),
+    chips: v('chips').split('\n').map(s=>s.trim()).filter(Boolean).slice(0,8).map(s=>s.slice(0,40))
+  };
+  const btn = document.getElementById('aiSaveBtn'); btn.disabled = true;
+  try{
+    await window.fdb.ref('aiConfig').update(data);   // update — rules ager motoi thake
+    atoast('AI settings saved ✓ — live on the website');
+  }catch(e){
+    show('Save failed: '+e.message + (e.code==='PERMISSION_DENIED' ? ' — publish the new firebase-rules.json first (SETUP-GUIDE.md).' : ''), false);
+  }finally{ btn.disabled = false; }
+}
+async function aiTestConnection(){
+  const url = (document.getElementById('ai_workerUrl').value||'').trim();
+  const out = document.getElementById('aiTestMsg');
+  const show = (t,ok)=>{ out.style.color = ok ? '#1a7a35' : '#c0392b'; out.textContent = t; };
+  if(!/^https:\/\//i.test(url)){ show('Enter the Worker URL first (starts with https://).', false); return; }
+  show('Checking…', true); out.style.color = 'var(--muted)';
+  try{
+    const r = await fetch(url, { method:'GET' });
+    const j = await r.json().catch(()=>({}));
+    if(j.ok && j.configured) show('✓ Connected — Worker is running and the API key + Firebase URL are set. Choose "AI" mode and Save.', true);
+    else if(j.ok) show('Worker is running, but ANTHROPIC_API_KEY or FIREBASE_DB_URL is missing in its Settings → Variables and Secrets.', false);
+    else show('Reached the URL but it did not answer like the AI Worker (HTTP '+r.status+'). Did you paste ai-worker.js?', false);
+  }catch(e){ show('Could not reach the Worker: '+e.message+'. Check the URL, or set ALLOWED_ORIGINS correctly.', false); }
+}
+async function aiTestQuestion(){
+  const url = (document.getElementById('ai_workerUrl').value||'').trim() || aiCfg.workerUrl;
+  const q = document.getElementById('aiTestQ').value.trim();
+  const out = document.getElementById('aiTestOut');
+  if(!/^https:\/\//i.test(url)){ out.innerHTML = '<span style="color:#c0392b">Set the Worker URL above first.</span>'; return; }
+  if(!q) return;
+  out.innerHTML = '<span style="color:var(--muted)">Thinking…</span>';
+  try{
+    const r = await fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ messages:[{ role:'user', content:q }] }) });
+    const j = await r.json().catch(()=>({}));
+    if(!r.ok || !j.reply){
+      const why = { not_configured:'API key / Firebase URL missing in the Worker settings', bad_api_key:'The Anthropic API key is wrong or has no credit', busy:'Anthropic is busy or your rate limit was hit — try again', rate_limited:'Too many test questions from this IP — wait 10 minutes', disabled:'The assistant is turned off (Status above) — enable and Save first', origin_not_allowed:'This admin page\'s domain is not in ALLOWED_ORIGINS' }[j.error] || (j.error || ('HTTP '+r.status));
+      out.innerHTML = `<span style="color:#c0392b">AI error: ${esc(why)}</span>`; return;
+    }
+    out.innerHTML = `<div style="background:#fdfaf6;border:1px solid var(--line);border-radius:12px;padding:12px 14px">
+      <div>${esc(j.reply).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}</div>
+      ${(j.products||[]).length ? `<div class="sub-chips">${j.products.map(id=>`<span class="sub-chip" style="padding-right:12px">${esc(products.find(p=>p.id===id)?.name || '#'+id)}</span>`).join('')}</div>` : ''}
+      ${j.seeDoctor ? '<div class="tag-mini" style="margin-top:8px;color:#9a3412">⚠️ Marked "see a doctor"</div>' : ''}
+      ${(j.followups||[]).length ? `<div class="tag-mini" style="margin-top:8px">Follow-ups: ${j.followups.map(esc).join(' · ')}</div>` : ''}
+    </div>`;
+  }catch(e){ out.innerHTML = `<span style="color:#c0392b">Could not reach the Worker: ${esc(e.message)}</span>`; }
+}
+
+/* ---- rules: keyword -> pochonder product ---- */
+let _rulePick = new Set();
+function openAIRule(i){
+  const r = i!=null ? aiCfg.rules[i] : null;
+  _rulePick = new Set((r?.products||[]).map(Number));
+  document.getElementById('modal').innerHTML = `
+    <div class="modal-head"><h3>${r?'Edit':'Add'} problem rule</h3><button onclick="closeModal()">×</button></div>
+    <div class="modal-body">
+      <div class="fld"><label>Keywords * <span style="font-weight:400;color:var(--muted)">(comma separated — Bangla, Banglish, English)</span></label>
+        <input id="rl_kw" value="${esc(r?.keywords||'')}" placeholder="e.g. chul pore, hair fall, চুল পড়া"></div>
+      <div class="fld"><label>Advice to show (optional)</label>
+        <input id="rl_note" value="${esc(r?.note||'')}" placeholder="e.g. Use the oil 3 times a week for at least 2 months" maxlength="300"></div>
+      <div class="fld"><label>Products to recommend first <span id="rl_count" style="font-weight:400;color:var(--muted)"></span></label>
+        <input id="rl_search" placeholder="Search products…" oninput="rulePickRender(this.value)" style="margin-bottom:8px">
+        <div id="rl_list" style="max-height:280px;overflow-y:auto;border:1.5px solid var(--line);border-radius:10px;padding:4px"></div>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="b b-ghost" onclick="closeModal()">Cancel</button><button class="b b-green" onclick="saveAIRule(${i==null?'null':i})">Save rule</button></div>`;
+  openModal();
+  rulePickRender('');
+}
+function rulePickRender(q){
+  q = String(q||'').toLowerCase().trim();
+  const list = products.filter(p=> !q || ((p.name||'')+' '+(p.brand||'')).toLowerCase().includes(q))
+    .sort((a,b)=> _rulePick.has(b.id) - _rulePick.has(a.id)).slice(0,120);
+  document.getElementById('rl_list').innerHTML = list.map(p=>`
+    <label class="msd-item ${_rulePick.has(p.id)?'on':''}" style="gap:10px">
+      <input type="checkbox" ${_rulePick.has(p.id)?'checked':''} onchange="this.checked?_rulePick.add(${p.id}):_rulePick.delete(${p.id});this.closest('.msd-item').classList.toggle('on',this.checked);document.getElementById('rl_count').textContent='('+_rulePick.size+' selected)'" style="width:16px;height:16px;accent-color:var(--leaf)">
+      ${thumb(p)}<span style="flex:1;min-width:0">${esc(p.name)}<div class="tag-mini">${money(p.price)}${inStockP(p)?'':' · out of stock'}</div></span>
+    </label>`).join('') || '<div class="empty" style="padding:16px">No products found</div>';
+  document.getElementById('rl_count').textContent = `(${_rulePick.size} selected)`;
+}
+function saveAIRule(i){
+  const keywords = document.getElementById('rl_kw').value.split(',').map(s=>s.trim()).filter(Boolean).join(', ');
+  if(!keywords){ alert('অন্তত একটা keyword দিন।'); return; }
+  if(!_rulePick.size){ alert('অন্তত একটা প্রোডাক্ট select করুন।'); return; }
+  const rule = { keywords: keywords.slice(0,300), note: document.getElementById('rl_note').value.trim().slice(0,300), products: [..._rulePick].slice(0,6) };
+  const rules = (aiCfg.rules||[]).map(r=>({ keywords:r.keywords, note:r.note||'', products:r.products||[] }));
+  if(i!=null) rules[i] = rule; else rules.push(rule);
+  window.fdb.ref('aiConfig/rules').set(rules).then(()=>{ closeModal(); atoast('Rule saved ✓'); })
+    .catch(e=> alert('Save failed: '+e.message + (e.code==='PERMISSION_DENIED' ? '\n\nনতুন firebase-rules.json Publish করুন।' : '')));
+}
+function delAIRule(i){
+  if(!confirm('Delete this rule?')) return;
+  const rules = (aiCfg.rules||[]).filter((_,j)=>j!==i).map(r=>({ keywords:r.keywords, note:r.note||'', products:r.products||[] }));
+  window.fdb.ref('aiConfig/rules').set(rules.length ? rules : null).catch(e=>alert(e.message));
+}
+function exportAILogs(){
+  const name = id => products.find(p=>String(p.id)===String(id))?.name || id;
+  const rows = aiLogs.map(l=>[new Date(num(l.ts)).toISOString(), l.q, l.mode, String(l.products||'').split(',').filter(Boolean).map(name).join(' | ')].map(csvCell).join(','));
+  download(`ai-questions-${new Date().toISOString().slice(0,10)}.csv`, '﻿' + ['Time,Question,Mode,Suggested products', ...rows].join('\n'), 'text/csv;charset=utf-8');
+}
+function clearAILogs(){
+  if(!confirm('Delete all saved customer questions? This cannot be undone.')) return;
+  window.fdb.ref('aiLogs').remove().then(()=>atoast('Questions cleared')).catch(e=>alert(e.message));
+}
+
+/* ========================= COURIER =========================
+   Firebase: couriers/{key}  →  {name, phone, area}
+   Firebase: pickups/{key}   →  {orderId, orderKey, courier, requestedAt, status}
+   =========================================================== */
+const COURIERS_DEFAULT = [
+  { id:'pathao',   name:'Pathao Courier',   phone:'16579', area:'Dhaka & nationwide' },
+  { id:'redx',     name:'RedX',             phone:'16556', area:'Dhaka & nationwide' },
+  { id:'steadfast',name:'Steadfast',        phone:'16568', area:'Dhaka & outskirts' },
+  { id:'paperfly', name:'Paperfly',         phone:'09611-677776', area:'Nationwide' },
+  { id:'sundarban',name:'Sundarban Courier', phone:'09612-121212', area:'Nationwide' },
+];
+let couriers = [...COURIERS_DEFAULT];
+let pickups  = [];
+
+function attachCourierListeners(){
+  window.fdb.ref('couriers').on('value', snap=>{
+    const val = snap.val();
+    couriers = val ? Object.values(val) : [...COURIERS_DEFAULT];
+    if(curTab==='courier') renderCourier();
+  });
+  window.fdb.ref('pickups').on('value', snap=>{
+    const val = snap.val();
+    pickups = val ? Object.entries(val).map(([k,v])=>({_key:k,...v})) : [];
+    pickups.sort((a,b)=>new Date(b.requestedAt||0)-new Date(a.requestedAt||0));
+    if(curTab==='courier') renderCourier();
+  });
+}
+
+function renderCourier(){
+  const pending   = pickups.filter(p=>p.status==='pending');
+  const completed = pickups.filter(p=>p.status!=='pending');
+  document.getElementById('content').innerHTML = `
+    <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+      <div class="stat"><div class="lbl">Courier partners</div><div class="val">${couriers.length}</div></div>
+      <div class="stat amber"><div class="lbl">Pending pickups</div><div class="val">${pending.length}</div></div>
+      <div class="stat green"><div class="lbl">Completed</div><div class="val">${completed.length}</div></div>
+    </div>
+
+    <div class="panel" style="margin-bottom:20px">
+      <div class="panel-head">
+        <h2>Courier Partners</h2>
+        <button class="b b-green b-sm" onclick="openAddCourier()">+ Add Courier</button>
+      </div>
+      <div style="padding:14px 16px">
+        ${couriers.map(c=>`
+        <div class="courier-card">
+          <div class="cc-logo">${esc((c.name||'?').trim().charAt(0).toUpperCase())}</div>
+          <div class="cc-info">
+            <div class="cc-name">${esc(c.name)}</div>
+            <div class="cc-phone">${esc(c.phone)} &nbsp;·&nbsp; ${esc(c.area||'')}</div>
+          </div>
+          <div class="cc-acts">
+            <a href="tel:${esc(c.phone)}" class="call-btn">Call</a>
+            <button class="b b-rose b-sm" onclick="delCourier(${jsq(c.id)})">✕</button>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>Pickup Requests</h2></div>
+      ${pending.length ? `
+      <div class="table-wrap">
+        <table><thead><tr><th>Order</th><th>Customer</th><th>Courier</th><th>Requested</th><th>Status</th><th></th></tr></thead><tbody>
+          ${pending.map(pk=>{
+            const o = orders.find(x=>x._key===pk.orderKey)||{};
+            const c = couriers.find(x=>x.id===pk.courierId)||{name:pk.courierId};
+            return `<tr>
+              <td><b>${esc(pk.orderId||o.id||'-')}</b></td>
+              <td>${esc(o.customer?.name||'-')}<div class="tag-mini">${esc(o.customer?.phone||'')}</div></td>
+              <td><b>${esc(c.name)}</b>${pk.consignment_id?`<div class="tag-mini">CN# ${esc(String(pk.consignment_id))}${pk.tracking_code?' · '+esc(pk.tracking_code):''}</div>`:''}</td>
+              <td class="tag-mini">${fmtDate(pk.requestedAt)}</td>
+              <td><span class="stock-badge low">Pending</span></td>
+              <td><div class="row-acts">
+                <button class="b b-green b-sm" onclick="pickupDone(${jsq(pk._key)})">Done</button>
+                <button class="b b-rose b-sm" onclick="pickupDel(${jsq(pk._key)})">✕</button>
+              </div></td>
+            </tr>`;
+          }).join('')}
+        </tbody></table>
+      </div>
+      <div class="m-card-list">
+        ${pending.map(pk=>{
+          const o=orders.find(x=>x._key===pk.orderKey)||{};
+          const c=couriers.find(x=>x.id===pk.courierId)||{name:pk.courierId};
+          return `<div class="m-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+              <div><div style="font-weight:800;font-size:15px">${esc(pk.orderId||o.id||'-')}</div>
+              <div class="tag-mini">${fmtDate(pk.requestedAt)}</div></div>
+              <span class="stock-badge low">Pending</span>
+            </div>
+            <div class="m-card-body">
+              <div class="m-card-row"><span>Customer</span><b>${esc(o.customer?.name||'-')}</b></div>
+              <div class="m-card-row"><span>Phone</span><b>${esc(o.customer?.phone||'-')}</b></div>
+              <div class="m-card-row" style="border:none"><span>Courier</span><b>${esc(c.name)}</b></div>
+            </div>
+            <div class="m-card-acts">
+              <button class="b b-green b-sm" onclick="pickupDone(${jsq(pk._key)})">Done</button>
+              <button class="b b-rose b-sm" onclick="pickupDel(${jsq(pk._key)})">Cancel</button>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+      ` : `<div class="empty">কোনো pending pickup নেই।</div>`}
+    </div>
+
+    ${completed.length ? `
+    <div class="panel" style="margin-top:20px">
+      <div class="panel-head"><h2>Completed Pickups (${completed.length})</h2></div>
+      <div class="table-wrap">
+        <table><thead><tr><th>Order</th><th>Courier</th><th>Date</th><th></th></tr></thead><tbody>
+          ${completed.slice(0,20).map(pk=>{
+            const c=couriers.find(x=>x.id===pk.courierId)||{name:pk.courierId};
+            return `<tr>
+              <td><b>${esc(pk.orderId||'-')}</b></td>
+              <td>${esc(c.name)}</td>
+              <td class="tag-mini">${fmtDate(pk.requestedAt)}</td>
+              <td><button class="b b-rose b-sm" onclick="pickupDel(${jsq(pk._key)})">✕</button></td>
+            </tr>`;
+          }).join('')}
+        </tbody></table>
+      </div>
+    </div>` : ''}`;
+}
+
+function openAddCourier(){
+  document.getElementById('modal').innerHTML = `
+    <div class="modal-head"><h3>নতুন Courier যোগ করো</h3><button onclick="closeModal()">×</button></div>
+    <div class="modal-body">
+      <div class="fld"><label>Courier এর নাম *</label><input id="cr_name" placeholder="e.g. Steadfast Courier"></div>
+      <div class="fld"><label>Phone / Hotline *</label><input id="cr_phone" type="tel" placeholder="e.g. 16568"></div>
+      <div class="fld"><label>এলাকা / Coverage</label><input id="cr_area" placeholder="e.g. Dhaka & nationwide"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="b b-ghost" onclick="closeModal()">Cancel</button>
+      <button class="b b-green" onclick="saveCourier()">Add Courier</button>
+    </div>`;
+  openModal();
+}
+function saveCourier(){
+  const name  = document.getElementById('cr_name').value.trim();
+  const phone = document.getElementById('cr_phone').value.trim();
+  if(!name||!phone){ alert('নাম আর Phone দিতে হবে।'); return; }
+  const id = 'cr_'+Date.now();
+  const data = { id, name, phone, area: document.getElementById('cr_area').value.trim() };
+  /* default list Firebase-e na thakle prothome default gula save kori — na hole notun ta add korle baki gula hariye jay */
+  const base = {};
+  couriers.forEach(c=>{ base[c.id] = c; });
+  base[id] = data;
+  window.fdb.ref('couriers').update(base)
+    .then(()=>closeModal())
+    .catch(e=>alert('Save failed: '+e.message));
+}
+function delCourier(id){
+  if(!confirm('এই courier সরিয়ে দেবো?')) return;
+  const rest = {};
+  couriers.filter(c=>c.id!==id).forEach(c=>{ rest[c.id] = c; });
+  window.fdb.ref('couriers').set(Object.keys(rest).length ? rest : null).catch(e=>alert(e.message));
+}
+
+/* ---- PICKUP REQUEST (Orders page থেকে) ---- */
+function openPickupModal(orderKey){
+  const o = orders.find(x=>x._key===orderKey); if(!o) return;
+  const opts = couriers.map(c=>`<option value="${esc(c.id)}">${esc(c.name)} — ${esc(c.phone)}</option>`).join('');
+  const cod = (o.payment==='cod' && o.paymentStatus!=='paid') ? num(o.total) : 0;  // prepaid hole 0
+  document.getElementById('modal').innerHTML = `
+    <div class="modal-head"><h3>Pickup Request — ${esc(o.id)}</h3><button onclick="closeModal()">×</button></div>
+    <div class="modal-body">
+      <div style="background:#f6faf5;border-radius:12px;padding:14px 16px;margin-bottom:16px">
+        <div class="od-row"><span style="color:var(--muted)">Customer</span><b>${esc(o.customer?.name||'-')}</b></div>
+        <div class="od-row"><span style="color:var(--muted)">Phone</span><b>${esc(o.customer?.phone||'-')}</b></div>
+        <div class="od-row"><span style="color:var(--muted)">Address</span><b style="text-align:right;max-width:60%">${esc(o.customer?.address||'')}, ${esc(o.customer?.district||'')}</b></div>
+        <div class="od-row"><span style="color:var(--muted)">Order total</span><b>${money(o.total)}</b></div>
+      </div>
+      <div class="fld"><label>Courier বেছে নাও *</label>
+        <select id="pu_courier">${opts}</select>
+      </div>
+      <div class="fld"><label>Collect from customer (COD ৳)</label>
+        <input id="pu_cod" type="number" min="0" value="${cod}">
+        <div class="hint">bKash/Nagad-এ আগেই পেমেন্ট করে থাকলে 0 দিন।</div>
+      </div>
+      <div class="fld"><label>Note (optional)</label>
+        <textarea id="pu_note" placeholder="বিশেষ কোনো নির্দেশনা…" style="min-height:52px"></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="b b-ghost" onclick="closeModal()">Cancel</button>
+      <button class="b b-green" onclick="submitPickup(${jsq(orderKey)},${jsq(o.id||'')})">Pickup Request দাও</button>
+    </div>`;
+  openModal();
+}
+async function submitPickup(orderKey, orderId){
+  const courierId = document.getElementById('pu_courier').value;
+  const note      = document.getElementById('pu_note').value.trim();
+  const codAmount = Math.max(0, num(document.getElementById('pu_cod').value));
+  const o = orders.find(x=>x._key===orderKey);
+  const btn = document.querySelector('.modal-foot .b-green');
+  const reset = ()=>{ if(btn){ btn.disabled=false; btn.textContent='Pickup Request দাও'; } };
+  if(btn){ btn.disabled=true; btn.textContent='পাঠানো হচ্ছে…'; }
+
+  let consignment_id=null, tracking_code=null, courierStatus='manual';
+
+  /* API courier hole Worker diye DIRECT parcel; custom courier hole sudhu local record */
+  if(o && API_COURIERS.includes(courierId)){
+    if(courierId === 'steadfast' && (!COURIER_KEYS.sfKey || !COURIER_KEYS.sfSecret)){
+      reset();
+      return alert('Steadfast Api-Key/Secret-Key boshano nei.\nSettings → Courier API te key boshiye Save koro, tarpor abar try koro.');
+    }
+    try {
+      const addr = [o.customer?.address, o.customer?.district, o.customer?.division].filter(Boolean).join(', ');
+      const res  = await fetch(COURIER_WORKER, {
+        method:'POST',
+        headers:{ 'Content-Type':'application/json' },
+        body: JSON.stringify({
+          courier: courierId,
+          api_key:    COURIER_KEYS.sfKey,
+          secret_key: COURIER_KEYS.sfSecret,
+          invoice: orderId,
+          recipient_name:  o.customer?.name  || '',
+          recipient_phone: o.customer?.phone || '',
+          recipient_address: addr,
+          cod_amount: codAmount,
+          note
+        })
+      });
+      const data = await res.json().catch(()=>({}));
+      if(data.ok){
+        consignment_id = data.consignment_id;
+        tracking_code  = data.tracking_code;
+        courierStatus  = data.status || 'sent';
+      } else {
+        reset();
+        return alert(courierId+' এ parcel পাঠাতে পারলাম না:\n'
+          + (data.error || data.message || 'Unknown error')
+          + '\n\n(Internet / Worker-er API key check করো, নাহলে courier app এ manually add করো।)');
+      }
+    } catch(err){
+      reset();
+      return alert('Worker call fail হলো: ' + err.message + '\nInternet check করো।');
+    }
+  }
+
+  const key  = 'pu_' + Date.now();
+  const data = { orderId, orderKey, courierId, note, codAmount, consignment_id, tracking_code,
+                 status:'pending', courierStatus, requestedAt:new Date().toISOString() };
+  try {
+    await window.fdb.ref('pickups/'+key).set(data);
+    const upd = { status:'shipped', courier: courierId };
+    upd['statusHistory/shipped'] = Date.now();
+    if(!o?.statusHistory?.confirmed) upd['statusHistory/confirmed'] = Date.now();
+    if(consignment_id) upd.consignment_id = consignment_id;
+    if(tracking_code)  upd.tracking_code  = tracking_code;
+    await window.fdb.ref(ADMIN.ordersKey+'/'+orderKey).update(upd);
+    syncInventory(orderKey, 'shipped').catch(()=>{});
+    closeModal();
+    alert(consignment_id
+      ? `Steadfast এ parcel create হলো!\nConsignment: ${consignment_id}\nTracking: ${tracking_code||'-'}\n\nOrder status → Shipped`
+      : 'Pickup request saved! Order status → Shipped. Courier tab এ দেখো।');
+  } catch(e){
+    reset();
+    alert('Firebase save failed: ' + e.message);
+  }
+}
+function pickupDone(key){
+  window.fdb.ref('pickups/'+key+'/status').set('done').catch(e=>alert(e.message));
+}
+function pickupDel(key){
+  if(!confirm('এই pickup request মুছে দেবো?')) return;
+  window.fdb.ref('pickups/'+key).remove().catch(e=>alert(e.message));
+}
+
+/* ============================ ORDERS ============================ */
+let orderFilter = 'all', orderSearch = '', orderRange = 'all';
+function filteredOrders(){
+  const q = orderSearch.trim().toLowerCase();
+  const qPhone = normPhone(q);
+  const since = orderRange==='today' ? new Date(new Date().setHours(0,0,0,0)).getTime()
+              : orderRange==='7' ? Date.now()-7*864e5 : orderRange==='30' ? Date.now()-30*864e5 : 0;
+  return orders.filter(o=>{
+    if(orderFilter!=='all' && (o.status||'pending')!==orderFilter) return false;
+    if(since && new Date(o.placedAt).getTime() < since) return false;
+    if(q){
+      const hay = ((o.id||'')+' '+(o.customer?.name||'')+' '+(o.customer?.district||'')+' '+(o.paymentInfo?.trxId||'')).toLowerCase();
+      if(!hay.includes(q) && !(qPhone.length>=4 && normPhone(o.customer?.phone).includes(qPhone))) return false;
+    }
+    return true;
+  });
+}
+function renderOrders(){
+  const list = filteredOrders();
+  const counts = {}; orders.forEach(o=>{ const s=o.status||'pending'; counts[s]=(counts[s]||0)+1; });
+  const statusSel = o => `<select class="status" data-s="${esc(o.status||'pending')}" onclick="event.stopPropagation()" onchange="setStatus(${jsq(o._key)},this.value)">
+      ${STATUSES.map(s=>`<option value="${s}" ${(o.status||'pending')===s?'selected':''}>${s}</option>`).join('')}</select>`;
+  document.getElementById('content').innerHTML = `
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Orders (${list.length}${list.length!==orders.length?' of '+orders.length:''})</h2>
+        <div class="panel-tools">
+          <input id="orderSearchBox" placeholder="Search ID, name, phone, TrxID…" value="${esc(orderSearch)}" oninput="orderSearch=this.value;renderOrders();const i=document.getElementById('orderSearchBox');i.focus();i.setSelectionRange(i.value.length,i.value.length)">
+          <select onchange="orderFilter=this.value;renderOrders()">
+            <option value="all">All statuses (${orders.length})</option>
+            ${STATUSES.map(s=>`<option value="${s}" ${orderFilter===s?'selected':''}>${s[0].toUpperCase()+s.slice(1)} (${counts[s]||0})</option>`).join('')}
+          </select>
+          <select onchange="orderRange=this.value;renderOrders()">
+            <option value="all">All time</option>
+            <option value="today" ${orderRange==='today'?'selected':''}>Today</option>
+            <option value="7" ${orderRange==='7'?'selected':''}>Last 7 days</option>
+            <option value="30" ${orderRange==='30'?'selected':''}>Last 30 days</option>
+          </select>
+          <button class="b b-ghost b-sm" onclick="exportOrders(filteredOrders())">Export CSV</button>
+        </div>
+      </div>
+      ${list.length ? `
+      <div class="table-wrap">
+        <table><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Pay</th><th>Status</th><th></th></tr></thead><tbody>
+          ${list.map(o=>`<tr>
+            <td><b>${esc(o.id)}</b><div class="tag-mini">${fmtDate(o.placedAt)}</div></td>
+            <td>${esc(o.customer?.name||'-')}<div class="tag-mini">${esc(o.customer?.phone||'')} · ${esc(o.customer?.district||'')}</div></td>
+            <td>${itemCount(o)} items</td>
+            <td><b>${money(o.total)}</b></td>
+            <td class="tag-mini">${esc((o.payment||'').toUpperCase())}<div>${payTag(o)}</div></td>
+            <td>${statusSel(o)}</td>
+            <td><div class="row-acts">
+              <button class="b b-ghost b-sm" onclick="viewOrder(${jsq(o._key)})">View</button>
+              <button class="b b-green b-sm" onclick="openPickupModal(${jsq(o._key)})">Pickup</button>
+              <button class="b b-ghost b-sm" onclick="printInvoice(${jsq(o._key)})" title="Print invoice">🖨</button>
+            </div></td>
+          </tr>`).join('')}
+        </tbody></table>
+      </div>
+      <div class="m-card-list">
+        ${list.map(o=>`<div class="m-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+            <div>
+              <div style="font-weight:800;font-size:15px;font-family:var(--display)">${esc(o.id)}</div>
+              <div class="tag-mini">${fmtDate(o.placedAt)}</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-weight:800;font-size:16px;font-family:var(--display)">${money(o.total)}</div>
+              <div class="tag-mini">${esc((o.payment||'').toUpperCase())} ${payTag(o)}</div>
+            </div>
+          </div>
+          <div class="m-card-body">
+            <div class="m-card-row"><span>Customer</span><b>${esc(o.customer?.name||'-')}</b></div>
+            <div class="m-card-row"><span>Phone</span><b><a href="tel:${esc(o.customer?.phone||'')}">${esc(o.customer?.phone||'-')}</a></b></div>
+            <div class="m-card-row"><span>Items</span><b>${itemCount(o)} items</b></div>
+            <div class="m-card-row" style="border-bottom:none;padding-top:10px"><span>Status</span>${statusSel(o)}</div>
+          </div>
+          <div class="m-card-acts">
+            <button class="b b-ghost b-sm" onclick="viewOrder(${jsq(o._key)})">View</button>
+            <button class="b b-green b-sm" onclick="openPickupModal(${jsq(o._key)})">Pickup</button>
+            <button class="b b-ghost b-sm" onclick="printInvoice(${jsq(o._key)})">Invoice</button>
+          </div>
+        </div>`).join('')}
+      </div>
+      ` : `<div class="empty">No orders match${orderSearch?' “'+esc(orderSearch)+'”':''}.</div>`}
+    </div>`;
+}
+function setStatus(key, status){
+  if(!STATUSES.includes(status)) return;
+  const upd = { status };
+  upd['statusHistory/'+status] = Date.now();
+  window.fdb.ref(ADMIN.ordersKey+'/'+key).update(upd)
+    .then(()=> syncInventory(key, status))
+    .catch(e=>alert(e.message));
+}
+/* STOCK QUANTITY — order confirm/ship/deliver hole product-er qty kome,
+   cancel/return hole ferot ase. Shudhu jei product-e qty deya ache (number). Ekbar-i hoy (stockDeducted flag). */
+async function syncInventory(key, status){
+  const o = orders.find(x=>x._key===key); if(!o) return;
+  const wantTake = ['confirmed','shipped','delivered'].includes(status);
+  const wantGive = ['cancelled','returned'].includes(status);
+  if(!wantTake && !wantGive) return;
+  /* flag-ta database-e transaction diye "claim" kori — tara-tari duibar click korleo stock ekbar-i kombe/barbe */
+  const claim = await window.fdb.ref(ADMIN.ordersKey+'/'+key+'/stockDeducted').transaction(cur => {
+    if(wantTake && !cur) return true;
+    if(wantGive && cur) return false;
+    return;   // kichu korar nai — abort
+  });
+  if(!claim || !claim.committed) return;
+  const take = wantTake;
+  const sign = take ? -1 : 1;
+  const touched = [];
+  for(const it of (o.items||[])){
+    const p = products.find(x=>x.id===num(it.id));
+    if(!p || typeof p.qty !== 'number') continue;
+    await window.fdb.ref(ADMIN.productsKey+'/'+p.id+'/qty').transaction(q => typeof q === 'number' ? Math.max(0, q + sign*num(it.qty)) : q);
+    touched.push(p.name);
+  }
+  if(touched.length) atoast(take ? `Stock reduced for ${touched.length} product(s)` : `Stock returned for ${touched.length} product(s)`);
+}
+function delOrder(key){
+  const o = orders.find(x=>x._key===key);
+  if(!confirm(`Permanently delete order ${o?.id||''}?\nTip: use status "cancelled" instead to keep a record.`)) return;
+  window.fdb.ref(ADMIN.ordersKey+'/'+key).remove().then(closeModal).catch(e=>alert(e.message));
+}
+function setPaid(key, paid){
+  window.fdb.ref(ADMIN.ordersKey+'/'+key+'/paymentStatus').set(paid ? 'paid' : 'unpaid')
+    .then(()=> viewOrder(key)).catch(e=>alert(e.message));
+}
+function saveAdminNote(key){
+  const v = document.getElementById('od_note').value.trim().slice(0,1000);
+  window.fdb.ref(ADMIN.ordersKey+'/'+key+'/adminNote').set(v).then(()=>atoast('Note saved ✓')).catch(e=>alert(e.message));
+}
+function viewOrder(key){
+  const o = orders.find(x=>x._key===key); if(!o) return;
+  const c = o.customer||{};
+  const ph = normPhone(c.phone);
+  const prevOrders = orders.filter(x=>x._key!==key && normPhone(x.customer?.phone)===ph).length;
+  const hist = o.statusHistory || {};
+  const waMsg = `Hi ${c.name||''}, this is ${storeSettings.brand||'My Health'}. Your order ${o.id} (${money(o.total)}) `;
+  document.getElementById('modal').innerHTML = `
+    <div class="modal-head"><h3>Order ${esc(o.id)}</h3><button onclick="closeModal()">×</button></div>
+    <div class="modal-body">
+      <div class="od-row"><span style="color:var(--muted)">Placed</span><b>${fmtDate(o.placedAt)}</b></div>
+      <div class="od-row"><span style="color:var(--muted)">Status</span>
+        <select class="status" data-s="${esc(o.status||'pending')}" onchange="setStatus(${jsq(o._key)},this.value);this.dataset.s=this.value">
+          ${STATUSES.map(s=>`<option value="${s}" ${(o.status||'pending')===s?'selected':''}>${s}</option>`).join('')}</select></div>
+      ${Object.keys(hist).length ? `<div class="tag-mini" style="text-align:right">${STATUSES.filter(s=>hist[s]).map(s=>`${s}: ${fmtDate(hist[s])}`).join(' · ')}</div>` : ''}
+
+      <h3 class="od-sec">Customer</h3>
+      <div class="od-row"><span style="color:var(--muted)">Name</span><b>${esc(c.name)}</b></div>
+      <div class="od-row"><span style="color:var(--muted)">Phone</span><b>${esc(c.phone)}${prevOrders?` <span class="pill goal">${prevOrders} previous order${prevOrders>1?'s':''}</span>`:''}</b></div>
+      ${c.email?`<div class="od-row"><span style="color:var(--muted)">Email</span><b>${esc(c.email)}</b></div>`:''}
+      <div class="od-row"><span style="color:var(--muted)">Address</span><b style="text-align:right;max-width:60%">${esc(c.address)}, ${esc(c.district)}, ${esc(c.division)}</b></div>
+      ${c.note?`<div class="od-row"><span style="color:var(--muted)">Note</span><b style="text-align:right;max-width:60%">${esc(c.note)}</b></div>`:''}
+      <div class="od-acts">
+        <a class="b b-ghost b-sm" href="tel:${esc(c.phone)}">📞 Call</a>
+        <a class="b b-ghost b-sm" target="_blank" rel="noopener" href="https://wa.me/88${encodeURIComponent(ph)}?text=${encodeURIComponent(waMsg)}">WhatsApp</a>
+      </div>
+
+      <h3 class="od-sec">Items</h3>
+      <div class="od-items">${(o.items||[]).map(i=>`<div class="it"><span>${esc(i.name)} × ${num(i.qty)}</span><b>${money(num(i.price)*num(i.qty))}</b></div>`).join('')}</div>
+      <div class="od-row"><span style="color:var(--muted)">Subtotal</span><span>${money(o.subtotal)}</span></div>
+      ${num(o.discount)?`<div class="od-row"><span style="color:var(--muted)">Discount ${o.coupon?'('+esc(o.coupon)+')':''}</span><span>-${money(o.discount)}</span></div>`:''}
+      <div class="od-row"><span style="color:var(--muted)">Delivery</span><span>${num(o.delivery)?money(o.delivery):'FREE'}</span></div>
+      <div class="od-row" style="font-size:18px;font-weight:800;font-family:var(--display);border-top:1px solid var(--line);padding-top:10px;margin-top:6px"><span>Total</span><span>${money(o.total)}</span></div>
+
+      <h3 class="od-sec">Payment</h3>
+      <div class="od-row"><span style="color:var(--muted)">Method</span><b>${esc((o.payment||'').toUpperCase())} ${payTag(o)}</b></div>
+      ${o.paymentInfo ? `
+        <div class="od-row"><span style="color:var(--muted)">Transaction ID</span><b style="font-family:monospace">${esc(o.paymentInfo.trxId)}</b></div>
+        <div class="od-row"><span style="color:var(--muted)">Sent from</span><b>${esc(o.paymentInfo.sender)}</b></div>` : ''}
+      ${o.payment && o.payment!=='cod' ? `<div class="od-acts">${o.paymentStatus==='paid'
+          ? `<button class="b b-ghost b-sm" onclick="setPaid(${jsq(o._key)}, false)">Mark as unpaid</button>`
+          : `<button class="b b-green b-sm" onclick="setPaid(${jsq(o._key)}, true)">✓ Payment verified — mark paid</button>`}</div>` : ''}
+      ${o.tracking_code || o.consignment_id ? `<h3 class="od-sec">Courier</h3>
+        <div class="od-row"><span style="color:var(--muted)">Courier</span><b>${esc(o.courier||'steadfast')}</b></div>
+        ${o.consignment_id?`<div class="od-row"><span style="color:var(--muted)">Consignment</span><b>${esc(String(o.consignment_id))}</b></div>`:''}
+        ${o.tracking_code?`<div class="od-row"><span style="color:var(--muted)">Tracking</span><b>${esc(o.tracking_code)}</b></div>`:''}` : ''}
+
+      <h3 class="od-sec">Internal note <span class="tag-mini">(only admins see this)</span></h3>
+      <textarea id="od_note" style="width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14px;min-height:60px" placeholder="e.g. Customer asked for evening delivery">${esc(o.adminNote||'')}</textarea>
+      <button class="b b-ghost b-sm" style="margin-top:6px" onclick="saveAdminNote(${jsq(o._key)})">Save note</button>
+    </div>
+    <div class="modal-foot" style="flex-wrap:wrap">
+      <button class="b b-rose" onclick="delOrder(${jsq(o._key)})" style="margin-right:auto">Delete</button>
+      <button class="b b-ghost" onclick="printInvoice(${jsq(o._key)})">🖨 Invoice</button>
+      <button class="b b-green" style="background:#1a7a35" onclick="closeModal();openPickupModal(${jsq(o._key)})">Pickup</button>
+      <button class="b b-green" onclick="closeModal()">Close</button>
+    </div>`;
+  openModal();
+}
+
+/* printable invoice — alada window e, shudhu invoice print hoy */
+function printInvoice(key){
+  const o = orders.find(x=>x._key===key); if(!o) return;
+  const c = o.customer||{}, s = storeSettings;
+  const w = window.open('', '_blank', 'width=820,height=960');
+  if(!w){ alert('Popup blocked — allow popups for this site to print invoices.'); return; }
+  const rows = (o.items||[]).map((i,n)=>`<tr><td>${n+1}</td><td>${esc(i.name)}</td><td class="r">${money(i.price)}</td><td class="r">${num(i.qty)}</td><td class="r">${money(num(i.price)*num(i.qty))}</td></tr>`).join('');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Invoice ${esc(o.id)}</title>
+  <style>
+    *{box-sizing:border-box} body{font-family:Arial,Helvetica,sans-serif;color:#222;margin:0;padding:32px;font-size:13px}
+    .top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #EA7317;padding-bottom:16px}
+    .brand{font-size:26px;font-weight:800;color:#2B1810}.brand span{color:#EA7317}
+    .muted{color:#777} h2{margin:0;font-size:22px;letter-spacing:.06em;color:#EA7317}
+    .grid{display:flex;justify-content:space-between;gap:24px;margin:20px 0}
+    .box h4{margin:0 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#999}
+    table{width:100%;border-collapse:collapse;margin-top:6px} th{background:#f6f1ea;text-align:left;padding:9px 10px;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+    td{padding:9px 10px;border-bottom:1px solid #eee} .r{text-align:right}
+    .tot{width:280px;margin-left:auto;margin-top:12px} .tot div{display:flex;justify-content:space-between;padding:5px 0}
+    .tot .g{font-size:17px;font-weight:800;border-top:2px solid #222;margin-top:6px;padding-top:9px}
+    .foot{margin-top:40px;text-align:center;color:#888;font-size:12px;border-top:1px dashed #ccc;padding-top:14px}
+    .stamp{display:inline-block;border:2px solid #1a7a35;color:#1a7a35;font-weight:800;padding:4px 12px;border-radius:6px;transform:rotate(-6deg);margin-top:8px}
+    @media print{ body{padding:12px} .noprint{display:none} }
+  </style></head><body>
+  <div class="noprint" style="text-align:right;margin-bottom:14px"><button onclick="window.print()" style="padding:8px 18px;font-weight:700;cursor:pointer">Print</button></div>
+  <div class="top">
+    <div><div class="brand">${(()=>{ const p=(s.brand||'My Health').split(' '); return `<span>${esc(p[0])}</span> ${esc(p.slice(1).join(' '))}`; })()}</div>
+      <div class="muted">${esc(s.address||'')}<br>${esc(s.hotline||'')}${s.email?' · '+esc(s.email):''}${s.tradeLicense?'<br>Trade Licence: '+esc(s.tradeLicense):''}</div></div>
+    <div style="text-align:right"><h2>INVOICE</h2><div><b>${esc(o.id)}</b></div><div class="muted">${fmtDate(o.placedAt)}</div></div>
+  </div>
+  <div class="grid">
+    <div class="box"><h4>Bill / Ship to</h4><b>${esc(c.name)}</b><br>${esc(c.phone)}<br>${esc(c.address)}<br>${esc(c.district)}, ${esc(c.division)}${c.note?'<br><i>Note: '+esc(c.note)+'</i>':''}</div>
+    <div class="box" style="text-align:right"><h4>Payment</h4>${esc(({cod:'Cash on Delivery',bkash:'bKash',nagad:'Nagad'})[o.payment]||o.payment||'')}
+      ${o.paymentInfo?'<br>TrxID: '+esc(o.paymentInfo.trxId):''}
+      ${o.paymentStatus==='paid' ? '<br><span class="stamp">PAID</span>' : (o.payment==='cod' ? '<br><b>Collect: '+money(o.total)+'</b>' : '')}</div>
+  </div>
+  <table><thead><tr><th>#</th><th>Item</th><th class="r">Price</th><th class="r">Qty</th><th class="r">Amount</th></tr></thead><tbody>${rows}</tbody></table>
+  <div class="tot">
+    <div><span>Subtotal</span><span>${money(o.subtotal)}</span></div>
+    ${num(o.discount)?`<div><span>Discount ${o.coupon?'('+esc(o.coupon)+')':''}</span><span>-${money(o.discount)}</span></div>`:''}
+    <div><span>Delivery</span><span>${num(o.delivery)?money(o.delivery):'FREE'}</span></div>
+    <div class="g"><span>Total</span><span>${money(o.total)}</span></div>
+  </div>
+  <div class="foot">Thank you for shopping with ${esc(s.brand||'us')}!</div>
+  <script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script>
+  </body></html>`);
+  w.document.close();
+}
+
+/* ============================ SETTINGS ============================ */
+function renderSettings(){
+  const s = storeSettings;
+  const f = (id, label, ph, hint, type) => `<div class="fld"><label for="st_${id}">${label}</label><input id="st_${id}" type="${type||'text'}" value="${esc(s[id]??'')}" placeholder="${esc(ph||'')}">${hint?`<div class="hint">${hint}</div>`:''}</div>`;
+  document.getElementById('content').innerHTML = `
+    ${permWarn('settings')}
+    <div class="panel" style="max-width:760px">
+      <div class="panel-head"><h2>Store Settings</h2><span class="tag-mini">website-e sathe sathe update hoy</span></div>
+      <div style="padding:20px">
+        <div class="form-sec">Brand</div>
+        <div class="g2">${f('brand','Store name *','My Health')}${f('tagline','Tagline','Health, Beauty & Wellness')}</div>
+        ${f('siteUrl','Website URL','https://www.yourshop.com','Your real domain (no / at the end) — used for Google (SEO) links and the sitemap.')}
+        ${f('announcement','Top bar announcement','e.g. 🎉 Eid sale — 20% off with code EID20','Leave empty to show the free-delivery message.')}
+        <div class="fld"><label for="st_footerAbout">Footer about text</label><textarea id="st_footerAbout">${esc(s.footerAbout||'')}</textarea></div>
+
+        <div class="form-sec">Contact</div>
+        <div class="g2">${f('hotline','Hotline / phone','09XXXXXXXXX')}${f('whatsapp','WhatsApp number','8801XXXXXXXXX','Start with 880, no + sign. Enables the WhatsApp button & "Order on WhatsApp".')}</div>
+        <div class="g2">${f('email','Support email','support@yourshop.com')}${f('tradeLicense','Trade licence no.','')}</div>
+
+        <div class="form-sec">Theme color</div>
+        <p style="color:var(--muted);font-size:13px;margin:-4px 0 12px">Website-er button, price, menu ityadir rong. Logo-r rong (orange) bodlabe na.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          ${[['#3BB77E','Fresh green (default)'],['#EA7317','Logo orange'],['#0EA5A4','Teal'],['#2563EB','Blue'],['#7C3AED','Purple'],['#DB2777','Pink']].map(([hex,name])=>`
+            <button type="button" class="b b-ghost b-sm" onclick="document.getElementById('st_themeColor').value='${hex}';applyAdminTheme('${hex}')" title="${name}"
+              style="gap:8px"><span style="width:16px;height:16px;border-radius:50%;background:${hex};display:inline-block"></span>${name}</button>`).join('')}
+          <input type="color" id="st_themeColor" value="${esc(/^#[0-9a-f]{6}$/i.test(s.themeColor||'') ? s.themeColor : '#3BB77E')}" oninput="applyAdminTheme(this.value)"
+            style="width:46px;height:36px;border:1.5px solid var(--line);border-radius:9px;padding:2px;cursor:pointer" title="Custom color">
+        </div>
+        ${f('address','Shop address','House, Road, Area, Dhaka')}
+
+        <div class="form-sec">Delivery charges (৳)</div>
+        <div class="g3">${f('deliveryFee','Inside Dhaka','60','', 'number')}${f('deliveryFeeOuter','Outside Dhaka','120','', 'number')}${f('freeDeliveryOver','Free delivery over','5000','0 = no free delivery','number')}</div>
+        <div class="g3">${f('usdRate','USD rate (৳ per $1)','e.g. 123','0 = hide USD price. Shows e.g. "($11.69)" under prices.','number')}
+          <div class="fld"><label for="st_socialProof">Live purchase popup</label><select id="st_socialProof"><option value="on" ${s.socialProof!=='off'?'selected':''}>On</option><option value="off" ${s.socialProof==='off'?'selected':''}>Off</option></select>
+            <div class="hint">"Someone in Sylhet ordered…" — shows only REAL orders from the last 7 days (district + product, never name/phone).</div></div></div>
+
+        <div class="form-sec">bKash / Nagad payment</div>
+        <p style="color:var(--muted);font-size:13px;margin:-4px 0 12px">Number দিলে checkout-এ customer-কে নম্বর দেখাবে এবং Transaction ID চাইবে। খালি রাখলে bKash/Nagad বাছলে আপনি ফোনে পেমেন্ট ডিটেইলস দেবেন।</p>
+        <div class="g2">${f('bkash','bKash number','01XXXXXXXXX')}
+          <div class="fld"><label for="st_bkashType">bKash account type</label><select id="st_bkashType"><option ${s.bkashType!=='Merchant'?'selected':''}>Personal</option><option ${s.bkashType==='Merchant'?'selected':''}>Merchant</option></select><div class="hint">Personal = "Send Money", Merchant = "Payment"</div></div></div>
+        <div class="g2">${f('nagad','Nagad number','01XXXXXXXXX')}
+          <div class="fld"><label for="st_nagadType">Nagad account type</label><select id="st_nagadType"><option ${s.nagadType!=='Merchant'?'selected':''}>Personal</option><option ${s.nagadType==='Merchant'?'selected':''}>Merchant</option></select></div></div>
+
+        <div class="form-sec">Social links</div>
+        <div class="g2">${f('facebook','Facebook page URL','https://facebook.com/yourpage')}${f('instagram','Instagram URL','https://instagram.com/yourshop')}</div>
+        <div class="g2">${f('youtube','YouTube URL','https://youtube.com/@yourshop')}${f('tiktok','TikTok URL','https://tiktok.com/@yourshop')}</div>
+
+        <div class="form-sec">Marketing</div>
+        <div class="g2">${f('fbPixel','Facebook Pixel ID','1234567890','Tracks ViewContent, AddToCart, InitiateCheckout & Purchase for Facebook ads.')}${f('gaId','Google Analytics 4 ID','G-XXXXXXXXXX')}</div>
+
+        <div id="stMsg" style="display:none;font-size:13px;margin:6px 0 12px"></div>
+        <button class="b b-green" onclick="saveStoreSettings()" id="stSaveBtn">Save store settings</button>
+      </div>
+    </div>
+
+    <div class="panel" style="max-width:760px">
+      <div class="panel-head"><h2>Account</h2></div>
+      <div style="padding:20px">
+        <div class="od-row"><span style="color:var(--muted)">Logged in as</span><b>${esc(window.ADMIN_EMAIL||'')}</b></div>
+        <p style="color:var(--muted);font-size:13px;margin:10px 0 16px">Password বদলাতে নিচের বাটনে চাপুন — আপনার ইমেইলে reset link যাবে।</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="b b-ghost" onclick="window.fauth.sendPasswordResetEmail(window.ADMIN_EMAIL).then(()=>alert('Password reset email sent to '+window.ADMIN_EMAIL)).catch(e=>alert(e.message))">Change password</button>
+          <a class="b b-ghost" href="index.html" target="_blank" rel="noopener">View store</a>
+          <button class="b" style="background:var(--rose);color:#fff" onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel" style="max-width:760px">
+      <div class="panel-head"><h2>Courier API (Steadfast)</h2></div>
+      <div style="padding:20px">
+        <p style="color:var(--muted);font-size:13px;margin:0 0 14px">
+          Steadfast merchant panel → <b>Settings → API</b> থেকে Api-Key আর Secret-Key নিয়ে এখানে বসান।
+          Save করলে Pickup request থেকে <b>সরাসরি Steadfast-এ parcel</b> তৈরি হবে।
+        </p>
+        <div class="fld"><label>Steadfast Api-Key</label>
+          <input id="sfApiKey" placeholder="${COURIER_KEYS.sfKey ? '•••••••• (saved · '+esc(COURIER_KEYS.sfKey.slice(-4))+')' : 'Paste Api-Key'}" autocomplete="off"></div>
+        <div class="fld"><label>Steadfast Secret-Key</label>
+          <input id="sfApiSecret" placeholder="${COURIER_KEYS.sfSecret ? '•••••••• (saved · '+esc(COURIER_KEYS.sfSecret.slice(-4))+')' : 'Paste Secret-Key'}" autocomplete="off"></div>
+        <div id="sfKeyMsg" style="display:none;font-size:13px;margin:6px 0 12px"></div>
+        <button class="b b-green" onclick="saveCourierKeys()">Save Keys</button>
+        <p style="color:var(--muted);font-size:12px;margin-top:12px">Keys are stored admin-only in Firebase. Leave a box empty to keep the saved key.</p>
+      </div>
+    </div>
+    <div class="panel" style="max-width:760px">
+      <div class="panel-head"><h2>Image Upload (ImgBB)</h2></div>
+      <div style="padding:20px">
+        <p style="color:var(--muted);font-size:13px;margin:0 0 14px">
+          <a href="https://api.imgbb.com/" target="_blank" rel="noopener" style="text-decoration:underline">api.imgbb.com</a> থেকে free account খুলে <b>API Key</b> নিয়ে এখানে বসান।
+          তারপর Product/Banner form-এ "Upload" বাটনে সরাসরি ছবি আপলোড করা যাবে।
+        </p>
+        <div class="fld"><label>ImgBB API Key</label>
+          <input id="imgbbApiKey" placeholder="${IMGBB_KEY ? '•••••••• (saved · '+esc(IMGBB_KEY.slice(-4))+')' : 'Paste API key'}" autocomplete="off"></div>
+        <div id="imgbbKeyMsg" style="display:none;font-size:13px;margin:6px 0 12px"></div>
+        <button class="b b-green" onclick="saveImgbbKey()">Save Key</button>
+      </div>
+    </div>
+    <div class="panel" style="max-width:760px">
+      <div class="panel-head"><h2>Data &amp; backup</h2></div>
+      <div style="padding:20px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="b b-ghost" onclick="exportProducts()">Backup product.js</button>
+        <button class="b b-ghost" onclick="exportOrders(orders)">Export all orders (CSV)</button>
+        <button class="b b-ghost" onclick="downloadSitemap()">Download sitemap.xml</button>
+        <button class="b b-green" onclick="addMissingProducts()">product.js থেকে নতুন প্রোডাক্ট মার্জ করো</button>
+        <button class="b b-rose" onclick="syncWithProductJs()">Firebase-কে product.js এর সাথে Sync করো</button>
+      </div>
+      <p style="color:var(--muted);font-size:12px;padding:0 20px 16px;margin:0">
+        <b>Merge</b> — product.js-এ নতুন প্রোডাক্ট থাকলে শুধু সেগুলো Firebase-এ যোগ হবে (বাকিগুলো ছোঁবে না)।
+        <b>Sync</b> — Firebase-কে হুবহু product.js-এর মতো করে দেবে (অতিরিক্তগুলো delete হবে) — সাবধানে ব্যবহার করুন।
+        <b>sitemap.xml</b> — নতুন প্রোডাক্ট যোগ করার পর মাসে একবার ডাউনলোড করে হোস্টিংয়ের root-এ আপলোড করুন।
+      </p>
+    </div>`;
+}
+/* website-er moto admin-eo theme color (app.js applyTheme er sathe mil) */
+function applyAdminTheme(hex){
+  const m = /^#?([0-9a-f]{6})$/i.exec(String(hex||'').trim()); if(!m) return;
+  const n = parseInt(m[1],16), rgb = [n>>16&255, n>>8&255, n&255];
+  const mix = (t,w) => '#' + rgb.map(c=>Math.round(c+(t-c)*w).toString(16).padStart(2,'0')).join('');
+  const r = document.documentElement.style;
+  r.setProperty('--leaf', '#'+m[1]); r.setProperty('--leaf-d', mix(0,.14)); r.setProperty('--leaf-dd', mix(0,.38));
+  r.setProperty('--leaf-l', mix(255,.84)); r.setProperty('--leaf-ll', mix(255,.94)); r.setProperty('--brand-rgb', rgb.join(','));
+}
+async function saveStoreSettings(){
+  const v = id => (document.getElementById('st_'+id)?.value || '').trim();
+  const msg = document.getElementById('stMsg');
+  const show = (t,ok)=>{ msg.style.display='block'; msg.style.color=ok?'#1a7a35':'#c0392b'; msg.textContent=t; };
+  const data = {};
+  Object.keys(DEFAULT_SETTINGS).forEach(k=>{
+    const el = document.getElementById('st_'+k); if(!el) return;
+    data[k] = typeof DEFAULT_SETTINGS[k] === 'number' ? Math.max(0, num(el.value)) : el.value.trim();
+  });
+  if(!data.brand){ show('Store name is required.', false); return; }
+  data.siteUrl = data.siteUrl.replace(/\/+$/,'');
+  if(data.whatsapp && !/x/i.test(data.whatsapp)){
+    let w = data.whatsapp.replace(/[^0-9]/g,'');
+    if(/^01\d{9}$/.test(w)) w = '88' + w;            // 01XXXXXXXXX -> 8801XXXXXXXXX
+    if(!/^8801\d{9}$/.test(w)){ show('WhatsApp number must look like 8801XXXXXXXXX', false); return; }
+    data.whatsapp = w;
+  }
+  for(const k of ['facebook','instagram','youtube','tiktok']){
+    if(data[k] && !/^https?:\/\//i.test(data[k])){ show(`${k} link must start with https://`, false); return; }
+  }
+  if(!/^#[0-9a-f]{6}$/i.test(data.themeColor)) data.themeColor = DEFAULT_SETTINGS.themeColor;
+  if(data.gaId && !/^G-[A-Z0-9]+$/i.test(data.gaId)){ show('Google Analytics ID must look like G-XXXXXXXXXX', false); return; }
+  if(data.fbPixel && !/^[0-9]{6,20}$/.test(data.fbPixel)){ show('Facebook Pixel ID must be numbers only', false); return; }
+  for(const k of ['bkash','nagad']){
+    if(data[k] && !/^01[0-9]{9}$/.test(data[k].replace(/\D/g,''))){ show(`${k} number must be an 11-digit mobile number (01XXXXXXXXX)`, false); return; }
+    data[k] = data[k].replace(/\D/g,'');
+  }
+  const btn = document.getElementById('stSaveBtn'); btn.disabled = true;
+  try{
+    await window.fdb.ref('settings').set(data);
+    show('Saved ✓ — the website now uses these settings.', true);
+    atoast('Store settings saved ✓');
+  }catch(e){
+    show('Save failed: '+e.message + (e.code==='PERMISSION_DENIED' ? ' — publish the new firebase-rules.json first (see SETUP-GUIDE.md).' : ''), false);
+  }finally{ btn.disabled = false; }
+}
+
+async function saveCourierKeys(){
+  const k = (document.getElementById('sfApiKey').value||'').trim();
+  const s = (document.getElementById('sfApiSecret').value||'').trim();
+  const msg = document.getElementById('sfKeyMsg');
+  const show = (t,ok)=>{ msg.style.display='block'; msg.style.color=ok?'#1a7a35':'#c0392b'; msg.textContent=t; };
+  if(!k && !s){ show('Paste a key first.', false); return; }
+  const payload = {};
+  if(k) payload.sfKey = k;
+  if(s) payload.sfSecret = s;
+  try{
+    await window.fdb.ref('adminConfig/courierKeys').update(payload);
+    if(k) COURIER_KEYS.sfKey = k;
+    if(s) COURIER_KEYS.sfSecret = s;
+    renderSettings();
+    atoast('Steadfast keys saved ✓');
+  }catch(e){ show('Save failed: '+e.message, false); }
+}
+async function saveImgbbKey(){
+  const k = (document.getElementById('imgbbApiKey').value||'').trim();
+  const msg = document.getElementById('imgbbKeyMsg');
+  const show = (t,ok)=>{ msg.style.display='block'; msg.style.color=ok?'#1a7a35':'#c0392b'; msg.textContent=t; };
+  if(!k){ show('Paste a key first.', false); return; }
+  try{
+    await window.fdb.ref('adminConfig/imgbbKey').set(k);
+    IMGBB_KEY = k;
+    renderSettings();
+    atoast('ImgBB key saved ✓ — Upload buttons are ready');
+  }catch(e){ show('Save failed: '+e.message, false); }
+}
+
+/* ============================ EXPORTS ============================ */
+function siteBase(){ const u = (storeSettings.siteUrl||'').trim(); return (u && !/YOUR-DOMAIN/i.test(u) ? u : SITE_BASE_URL).replace(/\/+$/,''); }
+function downloadSitemap(){
+  const base = siteBase();
+  const today = new Date().toISOString().slice(0,10);
+  const staticPages = ['', 'category.html?goal=all', 'category.html?goal=all&tag=flash', 'blog.html', 'health-tools.html', 'compare.html', 'track.html',
+    'page.html?p=about', 'page.html?p=contact', 'page.html?p=delivery',
+    'page.html?p=return', 'page.html?p=privacy', 'page.html?p=terms', 'page.html?p=faq'];
+  const xmlEsc = s => String(s).replace(/&/g,'&amp;');
+  let xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
+  const add = p => { xml += `  <url><loc>${xmlEsc(base+'/'+p)}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq></url>\n`; };
+  staticPages.forEach(add);
+  TOP_CATEGORIES.forEach(c=> add('category.html?goal='+encodeURIComponent(c.id)));
+  CATEGORY_TREE.forEach(c=> (c.subs||[]).forEach(s=> add('category.html?goal='+encodeURIComponent(s.id))));
+  products.forEach(p=> add('product.html?id='+p.id));
+  posts.filter(p=>p.published!==false).forEach(p=> add('blog.html?id='+encodeURIComponent(p._key)));
+  xml += '</urlset>\n';
+  download('sitemap.xml', xml, 'application/xml;charset=utf-8');
+  alert(`sitemap.xml ডাউনলোড হচ্ছে (${products.length}টি প্রোডাক্ট)।\nএবার ফাইলটা হোস্টিংয়ের root ফোল্ডারে আপলোড করো।`
+    + (/YOUR-DOMAIN/i.test(base) ? '\n\n⚠️ Website URL এখনো সেট করা নেই — Settings → Store Settings → Website URL-এ আসল ডোমেইন দিয়ে আবার ডাউনলোড করো!' : ''));
+}
+function download(name, text, type){
+  const blob = new Blob([text], {type:type||'text/plain'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+}
+/* CSV cell — Excel formula injection (=, +, -, @) atkate ' prefix */
+const csvCell = v => { let s = String(v==null?'':v); if(/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replace(/"/g,'""')}"`; };
+function exportProducts(){
+  const header = `/* ${storeSettings.brand||'MY HEALTH'} — product.js backup (admin theke export)
+   Use korte: ei file-er bhitor-er sob copy kore product.js e paste koro (ba file rename kore product.js koro). */\n\n`;
+  download('product.js.txt', header + 'const PRODUCTS = ' + JSON.stringify(products, null, 2) + ';\n', 'text/plain');
+}
+function exportOrders(list){
+  const head = ['Order ID','Date','Name','Phone','Email','Division','District','Address','Note','Items','Subtotal','Discount','Coupon','Delivery','Total','Payment','TrxID','Payment status','Status','Tracking'];
+  const rows = (list||orders).map(o=>{
+    const c=o.customer||{};
+    const items=(o.items||[]).map(i=>`${i.name} x${num(i.qty)}`).join(' | ');
+    return [o.id, o.placedAt, c.name, c.phone, c.email, c.division, c.district, c.address, c.note, items, o.subtotal, o.discount, o.coupon, o.delivery, o.total, o.payment, o.paymentInfo?.trxId, o.paymentStatus, o.status, o.tracking_code]
+      .map(csvCell).join(',');
+  });
+  download(`orders-${new Date().toISOString().slice(0,10)}.csv`, '﻿' + [head.join(','), ...rows].join('\n'), 'text/csv;charset=utf-8');
+}
+function exportCustomers(){
+  const head = ['Name','Phone','Email','District','Orders','Total spent','Last order'];
+  const rows = customerList().map(c=>[c.name,c.phone,c.email,c.district,c.orders,c.spent,c.last].map(csvCell).join(','));
+  download(`customers-${new Date().toISOString().slice(0,10)}.csv`, '﻿' + [head.join(','), ...rows].join('\n'), 'text/csv;charset=utf-8');
+}
+function exportSubscribers(){
+  const rows = subscribers.map(s=>[s.email, new Date(num(s.ts)).toISOString()].map(csvCell).join(','));
+  download('subscribers.csv', '﻿' + ['Email,Subscribed', ...rows].join('\n'), 'text/csv;charset=utf-8');
+}
+
+/* ============================ MODAL ============================ */
+function openModal(){ document.getElementById('modalBg').classList.add('open'); }
+function closeModal(){
+  document.getElementById('modalBg').classList.remove('open');
+  document.removeEventListener('click', msdOutside);
+}
+document.getElementById('modalBg').addEventListener('click', e=>{ if(e.target.id==='modalBg') closeModal(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+window.addEventListener('hashchange', ()=>{ const h = location.hash.slice(1); if(appStarted && h !== curTab && TABS.some(t=>t[0]===h)) go(h); });
+</script>
+</body>
+</html>
