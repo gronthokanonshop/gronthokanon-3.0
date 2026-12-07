@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>অর্ডার প্যানেল | গ্রন্থ-কানন</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5efe3;--tx:#1d1a16;--card:#fffaf0;--ln:#e6dac2;--mut:#6c6254;--nv:#13243d;--gd:#f4b942;--rs:#e2472b;--gr:#1d7a42}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;font-size:16px}
+img{display:block;max-width:100%}
+.w{width:min(980px,100% - 24px);margin:auto}
+header{background:var(--nv);color:#f0e9da;position:sticky;top:0;z-index:10}
+header .w{display:flex;justify-content:space-between;align-items:center;height:56px}
+header b{font-size:18px}
+button,input,select{font:inherit}
+.btn{border:0;border-radius:10px;padding:8px 14px;font-weight:600;cursor:pointer;background:var(--gd);color:#2b1b03}
+.btn.o{background:none;border:1.5px solid currentColor;color:inherit}
+.btn.r{background:var(--rs);color:#fff}
+.btn.s{padding:5px 10px;font-size:14px}
+input,select{padding:10px 12px;border:1.5px solid var(--ln);border-radius:10px;background:#fff;color:var(--tx);min-height:44px}
+#login{min-height:100vh;display:grid;place-items:center;padding:16px}
+#login form{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:24px;width:min(360px,100%);display:grid;gap:12px}
+#login h1{font-size:22px}
+#err{color:var(--rs);font-size:14px;min-height:20px}
+#app{display:none}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.st div{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:10px;text-align:center}
+.st b{display:block;font-size:24px;color:var(--rs)}
+.st small{color:var(--mut)}
+.tb{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.tb input{flex:1;min-width:180px}
+.o{background:var(--card);border:1px solid var(--ln);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.o.new{border-color:var(--rs);box-shadow:0 0 0 2px #e2472b22}
+.oh{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 14px;background:#f1e8d3;flex-wrap:wrap;cursor:pointer}
+.oh b{font-size:17px}
+.tag{padding:1px 10px;border-radius:99px;font-size:13px;font-weight:700;color:#fff}
+.tag.new{background:var(--rs)}.tag.confirmed{background:#2a6fdb}.tag.shipped{background:var(--gr)}.tag.cancelled{background:#777}
+.ob{padding:12px 14px;display:none;gap:14px}
+.o.open .ob{display:grid}
+.cu{display:grid;gap:2px;font-size:15px}
+.cu a{color:#1a56b8;font-weight:600;text-decoration:none}
+.it{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px dashed var(--ln)}
+.it img{width:48px;height:68px;object-fit:cover;border-radius:4px;box-shadow:0 3px 6px #0003;background:#e9e0cc;flex:none}
+.it .ph{width:48px;height:68px;border-radius:4px;background:#e9c06a;flex:none}
+.it div{flex:1;min-width:0}
+.it small{color:var(--mut)}
+.it span{font-weight:700;white-space:nowrap}
+.sm{display:grid;gap:2px;font-size:15px;justify-self:end;text-align:right}
+.sm .t{font-weight:700;font-size:19px;color:var(--rs)}
+.ac{display:flex;gap:8px;flex-wrap:wrap}
+.em{text-align:center;color:var(--mut);padding:40px 0}
+.tabs{display:flex;gap:8px;margin:12px 0}
+.tabs button{flex:1;padding:10px;border:1.5px solid var(--ln);border-radius:12px;background:var(--card);font-weight:700;cursor:pointer;color:var(--tx)}
+.tabs button.on{background:var(--nv);color:#fff;border-color:var(--nv)}
+.rg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.rg div{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:10px 12px}
+.rg small{color:var(--mut);display:block}
+.rg b{font-size:22px;color:var(--nv)}
+.rg .big{grid-column:1/-1;background:var(--nv);border-color:var(--nv)}
+.rg .big b{color:var(--gd);font-size:32px}
+.rg .big small{color:#cfc7b5}
+.bx{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.bx h3{font-size:16px;margin-bottom:8px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{padding:6px 4px;border-bottom:1px dashed var(--ln);text-align:left}
+.tbl th{color:var(--mut);font-weight:600}
+.tbl td:not(:first-child),.tbl th:not(:first-child){text-align:right;white-space:nowrap}
+.sc{max-height:340px;overflow:auto}
+.bars{display:flex;gap:4px;height:170px;overflow-x:auto}
+.bc{flex:1;min-width:26px;display:flex;flex-direction:column;align-items:center}
+.bw{flex:1;display:flex;align-items:flex-end;width:100%}
+.bw i{display:block;width:100%;background:var(--rs);border-radius:4px 4px 0 0;min-height:2px}
+.bc span{font-size:10px;color:var(--mut);white-space:nowrap}
+.rt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rt input{min-height:40px}
+@media(min-width:720px){.rg{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:720px){.ob{grid-template-columns:1fr 1.4fr}.ob .full{grid-column:1/-1}}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <form id="lf">
+    <h1>অর্ডার প্যানেল</h1>
+    <input id="em" type="email" placeholder="ইমেইল" required autocomplete="username">
+    <input id="pw" type="password" placeholder="পাসওয়ার্ড" required autocomplete="current-password">
+    <p id="err"></p>
+    <button class="btn" type="submit">লগইন</button>
+  </form>
+</div>
+
+<div id="app">
+  <header><div class="w"><b>গ্রন্থ-কানন · অর্ডার</b><button class="btn o s" id="lo">লগআউট</button></div></header>
+  <div class="w">
+    <div class="tabs"><button class="on" data-v="o">অর্ডার</button><button data-v="r">হিসাব</button></div>
+    <div id="vo">
+    <div class="st">
+      <div><b id="sa">0</b><small>মোট অর্ডার</small></div>
+      <div><b id="sn">0</b><small>নতুন</small></div>
+      <div><b id="sr">৳০</b><small>মোট বিক্রি (বাতিল বাদে)</small></div>
+    </div>
+    <div class="tb">
+      <input id="q" type="search" placeholder="নাম, মোবাইল বা অর্ডার নম্বর খুঁজুন">
+      <select id="f">
+        <option value="">সব স্ট্যাটাস</option>
+        <option value="new">নতুন</option>
+        <option value="confirmed">কনফার্মড</option>
+        <option value="shipped">পাঠানো হয়েছে</option>
+        <option value="cancelled">বাতিল</option>
+      </select>
+    </div>
+    <div id="list"></div>
+    </div>
+    <div id="vr" style="display:none">
+      <div class="rt">
+        <select id="rr">
+          <option value="today">আজ</option>
+          <option value="yest">গতকাল</option>
+          <option value="7">শেষ ৭ দিন</option>
+          <option value="30" selected>শেষ ৩০ দিন</option>
+          <option value="month">এই মাস</option>
+          <option value="all">সব সময়</option>
+          <option value="custom">তারিখ বেছে নিন</option>
+        </select>
+        <span id="rcu" style="display:none"><input type="date" id="rf"> থেকে <input type="date" id="rt"></span>
+        <button class="btn s" id="csv">CSV ডাউনলোড</button>
+      </div>
+      <div id="rc"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+<script>
+// ====== এখানে নিজের Firebase config বসাও ======
+const firebaseConfig = {
+  apiKey: "AIzaSyB4TKRBKpFOnkJrp6Mi7caGgfpLPYm6Csw",
+  authDomain: "joyotik39.firebaseapp.com",
+  databaseURL: "https://joyotik39-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "joyotik39"
+};
+// ===============================================
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth(), db = firebase.database();
+const $ = i => document.getElementById(i);
+const ST = {new:"নতুন", confirmed:"কনফার্মড", shipped:"পাঠানো হয়েছে", cancelled:"বাতিল"};
+const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https:\/\//.test(u || "") ? esc(u) : "";
+
+let ORDERS = [], open = new Set(), ref = null, firstLoad = true;
+
+$("lf").addEventListener("submit", e => {
+  e.preventDefault();
+  $("err").textContent = "";
+  auth.signInWithEmailAndPassword($("em").value.trim(), $("pw").value)
+    .catch(() => $("err").textContent = "ইমেইল বা পাসওয়ার্ড ভুল");
+});
+$("lo").onclick = () => auth.signOut();
+
+auth.onAuthStateChanged(u => {
+  $("login").style.display = u ? "none" : "grid";
+  $("app").style.display = u ? "block" : "none";
+  if (ref) { ref.off(); ref = null; }
+  if (u) {
+    firstLoad = true;
+    ref = db.ref("orders").orderByChild("ts").limitToLast(2000);
+    ref.on("value", snap => {
+      const arr = [];
+      snap.forEach(c => { arr.push(Object.assign({key: c.key}, c.val())); });
+      arr.sort((a, b) => b.ts - a.ts);
+      if (!firstLoad && arr.length > ORDERS.length) beep();
+      firstLoad = false;
+      ORDERS = arr;
+      render();
+    }, err => alert("ডেটা পড়া যায়নি: " + err.message));
+  }
+});
+
+function beep() {
+  try {
+    const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator();
+    o.connect(c.destination); o.frequency.value = 880; o.start(); o.stop(c.currentTime + .25);
+  } catch (e) {}
+}
+
+function render() {
+  const q = $("q").value.trim().toLowerCase(), f = $("f").value;
+  const list = ORDERS.filter(o =>
+    (!f || (o.status || "new") === f) &&
+    (!q || [o.id, o.name, o.phone].join(" ").toLowerCase().includes(q))
+  );
+  const nw = ORDERS.filter(o => (o.status || "new") === "new").length;
+  $("sa").textContent = bn(ORDERS.length);
+  $("sn").textContent = bn(nw);
+  $("sr").textContent = "৳" + bn(ORDERS.filter(o => o.status !== "cancelled").reduce((a, o) => a + (+o.total || 0), 0));
+  document.title = (nw ? "(" + nw + ") " : "") + "অর্ডার প্যানেল | গ্রন্থ-কানন";
+  $("list").innerHTML = list.length ? list.map(card).join("") : '<div class="em">কোনো অর্ডার নেই</div>';
+  renderReport();
+}
+
+function card(o) {
+  const s = o.status || "new", items = Array.isArray(o.items) ? o.items : [];
+  const wa = "https://wa.me/88" + esc(o.phone);
+  const dt = new Date(o.ts).toLocaleString("bn-BD", {dateStyle: "medium", timeStyle: "short"});
+  return `<div class="o ${s === "new" ? "new" : ""} ${open.has(o.key) ? "open" : ""}" data-k="${esc(o.key)}">
+  <div class="oh" data-t="1">
+    <div><b>${esc(o.name)}</b> · ${esc(o.id)}<br><small>${esc(dt)}</small></div>
+    <div><span class="tag ${s}">${ST[s]}</span> <b>৳${bn(o.total || 0)}</b></div>
+  </div>
+  <div class="ob">
+    <div class="cu">
+      <b>${esc(o.name)}</b>
+      <a href="tel:${esc(o.phone)}">📞 ${esc(o.phone)}</a>
+      <a href="${wa}" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <span>📍 ${esc(o.address)}</span>
+      <span>🚚 ${esc(o.delivery)}</span>
+      ${o.gift ? `<span style="color:var(--rs);font-weight:700">🎁 উপহার: ${esc(o.gift)}</span>` : ""}
+    </div>
+    <div>${items.map(i => `<div class="it">
+      ${safeUrl(i.img) ? `<a href="${safeUrl(i.img)}" target="_blank" rel="noopener"><img src="${safeUrl(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"></a>` : '<div class="ph"></div>'}
+      <div><b>${esc(i.n)}</b><br><small>${esc(i.a)} · ছাপা ৳${bn(i.m || 0)}</small></div>
+      <span>৳${bn(i.p || 0)}</span></div>`).join("")}
+      <div class="sm">
+        <span>বই মূল্য: ৳${bn(o.sub || 0)}</span>
+        <span>ডেলিভারি: ৳${bn(o.fee || 0)}</span>
+        <span class="t">মোট: ৳${bn(o.total || 0)}</span>
+      </div>
+    </div>
+    <div class="ac full">
+      ${s !== "confirmed" ? `<button class="btn s" data-s="confirmed">কনফার্ম</button>` : ""}
+      ${s !== "shipped" ? `<button class="btn s" data-s="shipped">পাঠানো হয়েছে</button>` : ""}
+      ${s !== "cancelled" ? `<button class="btn o s" data-s="cancelled">বাতিল</button>` : ""}
+      <button class="btn r s" data-del="1">ডিলিট</button>
+    </div>
+  </div></div>`;
+}
+
+$("list").addEventListener("click", e => {
+  const c = e.target.closest(".o"); if (!c) return;
+  const k = c.dataset.k, b = e.target.closest("button");
+  if (b && b.dataset.s) { db.ref("orders/" + k + "/status").set(b.dataset.s); return; }
+  if (b && b.dataset.del) { if (confirm("এই অর্ডার মুছে ফেলবেন?")) db.ref("orders/" + k).remove(); return; }
+  if (e.target.closest("a")) return;
+  if (e.target.closest("[data-t]")) { open.has(k) ? open.delete(k) : open.add(k); c.classList.toggle("open"); }
+});
+const DAY = 864e5;
+const dk = t => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+function bounds() {
+  const r = $("rr").value, n = new Date(), sod = new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime();
+  if (r === "today") return [sod, sod + DAY];
+  if (r === "yest") return [sod - DAY, sod];
+  if (r === "7") return [sod - 6 * DAY, sod + DAY];
+  if (r === "30") return [sod - 29 * DAY, sod + DAY];
+  if (r === "month") return [new Date(n.getFullYear(), n.getMonth(), 1).getTime(), sod + DAY];
+  if (r === "custom") {
+    const a = $("rf").value, b = $("rt").value;
+    return [a ? new Date(a + "T00:00:00").getTime() : 0, b ? new Date(b + "T00:00:00").getTime() + DAY : Infinity];
+  }
+  return [0, Infinity];
+}
+const sum = (arr, f) => arr.reduce((x, o) => x + (+f(o) || 0), 0);
+const itemsOf = o => Array.isArray(o.items) ? o.items : [];
+function inRange() { const [a, b] = bounds(); return ORDERS.filter(o => o.ts >= a && o.ts < b); }
+
+function renderReport() {
+  if ($("vr").style.display === "none") return;
+  $("rcu").style.display = $("rr").value === "custom" ? "inline" : "none";
+  const L = inRange(), ok = L.filter(o => o.status !== "cancelled");
+  const total = sum(ok, o => o.total), sub = sum(ok, o => o.sub), fee = sum(ok, o => o.fee);
+  let books = 0, mrp = 0; const bk = {};
+  ok.forEach(o => itemsOf(o).forEach(i => {
+    const q = +i.q || 1, k = i.n || "?";
+    books += q; mrp += (+i.m || 0) * q;
+    const r = bk[k] || (bk[k] = {n: k, a: i.a || "", q: 0, r: 0});
+    r.q += q; r.r += (+i.p || 0) * q;
+  }));
+  const disc = Math.max(0, mrp - sub), avg = ok.length ? Math.round(total / ok.length) : 0;
+  const canc = L.filter(o => o.status === "cancelled");
+  const shipped = L.filter(o => o.status === "shipped");
+
+  const stRows = Object.keys(ST).map(k => {
+    const x = L.filter(o => (o.status || "new") === k);
+    return `<tr><td>${ST[k]}</td><td>${bn(x.length)}</td><td>৳${bn(sum(x, o => o.total))}</td></tr>`;
+  }).join("");
+
+  const dl = {};
+  ok.forEach(o => { const k = o.delivery || "অজানা"; const r = dl[k] || (dl[k] = {n: k, c: 0, t: 0}); r.c++; r.t += +o.total || 0; });
+  const dlRows = Object.values(dl).sort((x, y) => y.t - x.t).map(r => `<tr><td>${esc(r.n)}</td><td>${bn(r.c)}</td><td>৳${bn(r.t)}</td></tr>`).join("");
+
+  const top = Object.values(bk).sort((x, y) => y.q - x.q || y.r - x.r).slice(0, 15)
+    .map((r, i) => `<tr><td>${bn(i + 1)}. ${esc(r.n)}</td><td>${bn(r.q)} টি</td><td>৳${bn(r.r)}</td></tr>`).join("");
+
+  const dd = {};
+  ok.forEach(o => { const k = dk(o.ts); const r = dd[k] || (dd[k] = {k, c: 0, t: 0, b: 0}); r.c++; r.t += +o.total || 0; r.b += itemsOf(o).reduce((x, i) => x + (+i.q || 1), 0); });
+  const days = Object.values(dd).sort((x, y) => x.k < y.k ? -1 : 1);
+  const last = days.slice(-30), mx = Math.max(1, ...last.map(d => d.t));
+  const bars = last.map(d => {
+    const p = d.k.split("-");
+    return `<div class="bc" title="${esc(d.k)}: ${d.c}টি অর্ডার, ৳${d.t}"><div class="bw"><i style="height:${Math.round(d.t / mx * 100)}%"></i></div><span>${bn(+p[2])}/${bn(+p[1])}</span></div>`;
+  }).join("");
+  const dRows = days.slice().reverse().map(d => {
+    const p = d.k.split("-");
+    return `<tr><td>${bn(+p[2])}/${bn(+p[1])}/${bn(p[0])}</td><td>${bn(d.c)}</td><td>${bn(d.b)}</td><td>৳${bn(d.t)}</td></tr>`;
+  }).join("");
+
+  $("rc").innerHTML = `
+  <div class="rg">
+    <div class="big"><small>মোট বিক্রি (বাতিল বাদে)</small><b>৳${bn(total)}</b></div>
+    <div><small>অর্ডার সংখ্যা</small><b>${bn(ok.length)}</b></div>
+    <div><small>বই বিক্রি</small><b>${bn(books)} টি</b></div>
+    <div><small>বই বাবদ আয়</small><b>৳${bn(sub)}</b></div>
+    <div><small>ডেলিভারি চার্জ</small><b>৳${bn(fee)}</b></div>
+    <div><small>গড় অর্ডার মূল্য</small><b>৳${bn(avg)}</b></div>
+    <div><small>ছাপা মূল্য থেকে ছাড়</small><b>৳${bn(disc)}</b></div>
+    <div><small>পাঠানো হয়েছে</small><b>${bn(shipped.length)} · ৳${bn(sum(shipped, o => o.total))}</b></div>
+    <div><small>উপহার দিতে হবে</small><b>${bn(ok.filter(o => o.gift).length)} টি অর্ডার</b></div>
+    <div><small>বাতিল অর্ডার</small><b>${bn(canc.length)} · ৳${bn(sum(canc, o => o.total))}</b></div>
+  </div>
+  <div class="bx"><h3>দৈনিক বিক্রি (শেষ ${bn(last.length)} দিন)</h3>${last.length ? `<div class="bars">${bars}</div>` : '<div class="em">এই সময়ে কোনো বিক্রি নেই</div>'}</div>
+  <div class="bx"><h3>স্ট্যাটাস অনুযায়ী</h3><table class="tbl"><tr><th>স্ট্যাটাস</th><th>অর্ডার</th><th>টাকা</th></tr>${stRows}</table></div>
+  <div class="bx"><h3>ডেলিভারি এলাকা অনুযায়ী</h3>${dlRows ? `<table class="tbl"><tr><th>এলাকা</th><th>অর্ডার</th><th>টাকা</th></tr>${dlRows}</table>` : '<div class="em">তথ্য নেই</div>'}</div>
+  <div class="bx"><h3>সবচেয়ে বেশি বিক্রি হওয়া বই</h3>${top ? `<div class="sc"><table class="tbl"><tr><th>বই</th><th>সংখ্যা</th><th>টাকা</th></tr>${top}</table></div>` : '<div class="em">তথ্য নেই</div>'}</div>
+  <div class="bx"><h3>দিন ধরে হিসাব</h3>${dRows ? `<div class="sc"><table class="tbl"><tr><th>তারিখ</th><th>অর্ডার</th><th>বই</th><th>টাকা</th></tr>${dRows}</table></div>` : '<div class="em">তথ্য নেই</div>'}</div>`;
+}
+
+document.querySelector(".tabs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+  $("vo").style.display = b.dataset.v === "o" ? "block" : "none";
+  $("vr").style.display = b.dataset.v === "r" ? "block" : "none";
+  renderReport();
+});
+["rr", "rf", "rt"].forEach(i => $(i).addEventListener("change", renderReport));
+
+$("csv").onclick = () => {
+  const safe = v => { v = String(v == null ? "" : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+  const rows = [["অর্ডার নং", "তারিখ", "নাম", "মোবাইল", "ঠিকানা", "ডেলিভারি", "স্ট্যাটাস", "বই", "বই মূল্য", "ডেলিভারি চার্জ", "মোট"]];
+  inRange().slice().sort((x, y) => x.ts - y.ts).forEach(o => rows.push([
+    o.id, dk(o.ts), o.name, o.phone, o.address, o.delivery, ST[o.status || "new"],
+    itemsOf(o).map(i => i.n + (+i.q > 1 ? " x" + i.q : "")).join(" | "), o.sub || 0, o.fee || 0, o.total || 0
+  ]));
+  const blob = new Blob(["\ufeff" + rows.map(r => r.map(safe).join(",")).join("\n")], {type: "text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "hisab-" + dk(Date.now()) + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+};
+
+$("q").addEventListener("input", render);
+$("f").addEventListener("change", render);
+</script>
+</body>
+</html>
