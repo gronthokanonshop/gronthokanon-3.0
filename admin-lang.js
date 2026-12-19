@@ -1589,7 +1589,8 @@ window.GK_ADMIN_EN_T=[
     ['alert', 'confirm'].forEach(function (f) {
         var o = window[f]; if (!o) return;
         var w = function (msg) { return o.call(window, trMsg(msg)); };
-        try { Object.defineProperty(window, f, { configurable: true, get: function () { return w; }, set: function (v) { o = v; } }); } catch (e) { window[f] = w; }
+        /* সাধারণ assign — getter/setter নয়। আগে setter অন্য স্ক্রিপ্টের wrapper-কে `o` বানিয়ে দিত, আর সেই wrapper আবার w-কে ডাকলে অসীম লুপ হতো */
+        window[f] = w;
     });
     var op = window.prompt;
     window.prompt = function (msg, def) { return op.call(window, trMsg(msg), def); };
